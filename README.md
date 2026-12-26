@@ -5,9 +5,9 @@
 **[Paper](paper/)** · **[Formal statement](formal/Challenge.lean)** · **[Lean proof](formal/)** · **[Check it yourself](#check-it-yourself)** · **[Cite](#citation)**
 
 Some indivisible goods are to be divided among several people who value them differently. An allocation is *envy-free up to
-any good* (EFX) if nobody prefers the bundle of another person after the removal of any single good from it. It is not known
-whether such an allocation of all the goods always exists; for additive valuations, where the values of the goods in a bundle
-are added up, the question is open already for four agents.
+any good* (EFX) if nobody prefers the bundle of another person after the removal of any single good from it. For additive
+valuations, where the values of the goods in a bundle are added up, it is not known whether such an allocation of all the
+goods always exists; the question is open already for four agents.
 
 This repository contains a paper and a complete proof in Lean 4 for the case in which the goods are of three types, such as
 any number of apples, pears and plums:

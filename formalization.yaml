@@ -40,8 +40,8 @@ classification:
 
 status:
   scope: >-
-    The main theorem is formalized completely. Nothing is claimed about four or more types of goods, algorithms, running time or
-    Pareto optimality.
+    The main theorem is formalized completely. Nothing is claimed about four or more types of goods, algorithms, running
+    time or Pareto optimality.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -67,17 +67,17 @@ automation:
       tool_setup: "The AI system found the proof and wrote the complete formalization, the scripts and the paper."
   notes: >-
     The human author set the goal and the rules for the work, agreed to the directions proposed by the system and decided
-    that the proof should be formalized. The author did not write parts of the formalization and did not check the proof line by line. Section 12 of the
-    paper gives the full account.
+    that the proof should be formalized. The author did not write parts of the formalization and did not check the proof
+    line by line. Section 12 of the paper gives the full account.
 
 fidelity:
   divergences: >-
-    The formal statement corresponds to Theorem 1.1 of the paper; no divergence is known. The formal proof deviates from the written proof in some places,
-    which are listed in Section 11 of the paper.
+    The formal statement corresponds to Theorem 1.1 of the paper; no divergence is known. The formal proof deviates from
+    the written proof in some places, which are listed in Section 11 of the paper.
 
 review:
   status: "agent-reviewed"
   reviewers: ["Gemini 4 Neon"]
   notes: >-
-    Nine rounds of critical review by separate AI sessions during the project, two of them about this theorem. There has been no peer review by
-    humans.
+    Nine rounds of critical review by separate AI sessions during the project, two of them about this theorem. There has
+    been no peer review by humans.
