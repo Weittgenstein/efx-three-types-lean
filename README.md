@@ -132,3 +132,10 @@ Please also give the commit that you used. GitHub offers the same data under "Ci
 
 Reports of errors and of unclear passages are welcome, in the paper as well as in the Lean files. Please open an
 [issue](https://github.com/Weittgenstein/efx-three-types-lean/issues) and name the section or the Lean declaration.
+
+## License
+
+The paper, that is, everything in the folder [`paper/`](paper/), is licensed under [CC BY 4.0](paper/LICENSE). Everything else
+in this repository, in particular the Lean files and the scripts, is licensed under the [Apache License 2.0](LICENSE).
+
+Copyright 2026 Linwei Song.

@@ -11,7 +11,7 @@ project:
     value zero. This answers a question of Gorantla, Marwaha and Velusamy (SODA 2023) for three types of goods.
   authors: ["Linwei Song"]
   responsible_maintainers: ["Linwei Song"]
-  license: "NOASSERTION"
+  license: "Apache-2.0"
 
 sources:
   - title: "EFX Allocations Exist for Three Types of Goods"

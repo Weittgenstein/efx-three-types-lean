@@ -6,6 +6,7 @@ authors:
   - family-names: Song
     given-names: Linwei
     affiliation: "University of New South Wales (UNSW Sydney)"
+# Licences: Apache-2.0; CC BY 4.0 for the paper (folder paper).
 repository-code: "https://github.com/Weittgenstein/efx-three-types-lean"
 abstract: >-
   Paper and formal proof in Lean 4 of the following theorem: for any number of agents with additive nonnegative valuations
