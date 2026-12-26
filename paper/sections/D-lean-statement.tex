@@ -50,4 +50,6 @@ The script (\lean{python3 scripts/check\_lean.py}, in the main folder) performs 
 \item it exports both theorems with all their dependencies and lets \lean{nanoda} and \lean{con-leche} check the result; both programs must report that they have checked as many declarations as expected;
 \item as a test of the procedure itself, it checks that a damaged proof, a proof with \lean{sorry}, and a proof with an additional axiom are rejected.
 \end{enumerate}
-In our run of this script all checks were passed. The exported file has 237 megabytes; its SHA-256 hash is given in the file \lean{formal/README.md} of the sources, so that readers can compare their own export with ours. \todo{add the URL and the commit of the published sources}
+In our run of this script all checks were passed. The exported file has 237 megabytes; its SHA-256 hash is given in the file \lean{formal/README.md} of the sources, so that readers can compare their own export with ours. 
+This paper belongs to version \lean{v1.0.0} of the sources, which is available at
+\begin{center}\url{https://github.com/Weittgenstein/efx-three-types-lean/releases/tag/v1.0.0}.\end{center}

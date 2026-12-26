@@ -98,7 +98,8 @@ $a$, $b^4$, $c^2$, $b^4$ form a complete \EFXo{} allocation.
  \foreach \y/\n/\d in {4/1/{$b$-token},3/2/{$b$-stack},2/3/{$c$-stack},1/4/{$b$-stack}}
   {\draw[gray!60] (0,\y) -- (7.0,\y); \node[left,font=\small] at (-0.35,\y) {agent \n\ (\d)};}
  \draw[very thick,gray!55] (0,4) -- (5,4);
- \node[font=\small,fill=white,inner sep=1.5pt] at (1.55,4) {has $a$, pauses until $D=5$};
+ \node[diamond,draw=yellow!45!black,fill=yellow!30,inner sep=1pt,font=\scriptsize] at (0,4) {$a$};
+ \node[font=\small,fill=white,inner sep=1.5pt] at (1.7,4) {pauses until $D=5$};
  \foreach \x in {5,6} \node[circle,draw=blue!60!black,fill=white,inner sep=1.4pt,font=\scriptsize] at (\x,4) {$b$};
  \foreach \y in {3,1} {
   \foreach \x in {0,1,2,3} \node[circle,draw=blue!60!black,fill=blue!22,inner sep=1.4pt,font=\scriptsize] at (\x,\y) {$b$};
@@ -111,7 +112,7 @@ $a$, $b^4$, $c^2$, $b^4$ form a complete \EFXo{} allocation.
  \foreach \x in {0,1,...,6} {\draw (\x,0.42) -- (\x,0.28); \node[below,font=\scriptsize] at (\x,0.28) {\x};}
 \end{tikzpicture}
 \caption{The timetable of \cref{ex:running} at price $E=5/2$. Shaded goods have been bought when the purchases at time $3$ are
-done: eight goods $b$ and two goods $c$. The next good $b$ is due at time $4$, the next good $c$ at time $5$.}
+done: the good $a$, eight goods $b$ and two goods $c$. The next good $b$ is due at time $4$, the next good $c$ at time $5$.}
 \label{fig:clock}
 \end{figure}
 

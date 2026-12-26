@@ -2,7 +2,7 @@
 
 [![Lean proof](https://github.com/Weittgenstein/efx-three-types-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Weittgenstein/efx-three-types-lean/actions/workflows/lean.yml)
 
-**[Paper](paper/)** · **[Formal statement](formal/Challenge.lean)** · **[Lean proof](formal/)** · **[Check it yourself](#check-it-yourself)** · **[Cite](#citation)**
+**[Paper (PDF)](https://github.com/Weittgenstein/efx-three-types-lean/releases/latest/download/efx-three-types.pdf)** · **[Formal statement](formal/Challenge.lean)** · **[Lean proof](formal/)** · **[Check it yourself](#check-it-yourself)** · **[Cite](#citation)**
 
 Some indivisible goods are to be divided among several people who value them differently. An allocation is *envy-free up to
 any good* (EFX) if nobody prefers the bundle of another person after the removal of any single good from it. For additive
@@ -122,11 +122,12 @@ full account, including the errors that were found on the way.
   title        = {{EFX} Allocations Exist for Three Types of Goods},
   year         = {2026},
   howpublished = {\url{https://github.com/Weittgenstein/efx-three-types-lean}},
-  note         = {Paper and formal proof in Lean 4}
+  note         = {Paper and formal proof in Lean 4, version 1.0.0}
 }
 ```
 
-Please also give the commit that you used. GitHub offers the same data under "Cite this repository".
+Please give the version that you used; the [releases](https://github.com/Weittgenstein/efx-three-types-lean/releases) list all versions. GitHub offers the same data under
+"Cite this repository".
 
 ## Questions and errors
 

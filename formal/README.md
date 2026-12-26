@@ -26,7 +26,8 @@ bytes with the SHA-256 hash
 054d57ecff8af503e4213d0b15c5b4632d72603ce7c27b177f472d1066c54653
 ```
 
-The script prints the size and the hash of the exported file. They do not depend on comments in the sources.
+The script prints the size and the hash of the exported file. They do not depend on comments in the sources. A run on the
+servers of GitHub, which built the proof from scratch, gave the same file.
 
 ## Names in the Lean files
 

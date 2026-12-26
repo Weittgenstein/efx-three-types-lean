@@ -9,7 +9,7 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{listings}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,shapes.geometric}
 \usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 
@@ -43,13 +43,16 @@
 \newcommand{\Conem}{\mathrm{C}_1^{-}}
 \newcommand{\Ctwo}{\mathrm{C}_2}
 \newcommand{\lean}[1]{\texttt{\small #1}}
-\newcommand{\todo}[1]{\textcolor{red!70!black}{[#1]}}
 \newcommand{\step}[1]{\medskip\noindent\textbf{#1}\ }
 \newenvironment{proofof}[1]{\begin{proof}[Proof of #1]}{\end{proof}}
 
 \title{EFX Allocations Exist for Three Types of Goods}
 \author{Linwei Song\\ \small University of New South Wales (UNSW Sydney)\\ \small\href{mailto:linwei.song@student.unsw.edu.au}{\texttt{linwei.song@student.unsw.edu.au}}}
 \date{December 2026}
+
+\hypersetup{pdftitle={EFX Allocations Exist for Three Types of Goods},pdfauthor={Linwei Song},
+  pdfsubject={Fair division of indivisible goods},
+  pdfkeywords={EFX, envy-freeness up to any good, fair division, additive valuations, Lean 4, formal verification}}
 
 \begin{document}
 \maketitle

@@ -10,4 +10,6 @@
 /paper/*.toc
 /formal/.lake/
 /.build/
+# files prepared for a release on GitHub (PDF, release notes)
+/release/
 __pycache__/
