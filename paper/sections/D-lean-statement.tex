@@ -28,17 +28,17 @@ theorem EFX.Clock.three_types_goods {n : $\mathbb{N}$} (hn : 0 < n)
 
 \subsection{Checking the proof}
 
-The sources contain the 27 modules, the files that fix the versions of Lean and Mathlib, and a script for the checks. With an installation of the Lean version manager \lean{elan}, the commands
+The folder \lean{formal} of the sources contains the 27 modules and the files that fix the versions of Lean and Mathlib; the script \lean{scripts/check\_lean.py} runs the checks described below. With an installation of the Lean version manager \lean{elan}, the commands
 \begin{lstlisting}
 cd formal
 lake exe cache get
-lake build Formal.ThreeTypes
+lake build
 \end{lstlisting}
 download the compiled version of Mathlib and build the proof. The axioms can be displayed by adding the line
 \begin{lstlisting}
 #print axioms EFX.Clock.three_types
 \end{lstlisting}
-to a file that imports \lean{Formal.ThreeTypes}. The script performs the following checks:
+to a file that imports \lean{Formal.ThreeTypes}. The script (\lean{python3 scripts/check\_lean.py}, in the main folder) performs the following checks:
 \begin{enumerate}
 \item it determines the modules on which the theorem depends, and checks that they only import each other and Mathlib;
 \item it checks that both theorems use no axioms other than the three standard axioms named in \cref{sec:lean};
@@ -46,4 +46,4 @@ to a file that imports \lean{Formal.ThreeTypes}. The script performs the followi
 \item it exports both theorems with all their dependencies and lets \lean{nanoda} and \lean{con-leche} check the result; both programs must report that they have checked as many declarations as expected;
 \item as a test of the procedure itself, it checks that a damaged proof, a proof with \lean{sorry}, and a proof with an additional axiom are rejected.
 \end{enumerate}
-In our run all checks were passed; the exported file has 237 megabytes. \todo{The published version of the sources will be checked again before submission; add URL and hash.}
+In our run of this script all checks were passed. The exported file has 237 megabytes; its SHA-256 hash is given in the file \lean{README.md} of the sources, so that readers can compare their own export with ours. \todo{add the URL and the commit of the published sources}

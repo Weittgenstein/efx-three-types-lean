@@ -8,3 +8,6 @@
 /paper/*.log
 /paper/*.out
 /paper/*.toc
+/formal/.lake/
+/.build/
+__pycache__/
