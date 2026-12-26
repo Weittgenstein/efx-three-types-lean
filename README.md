@@ -111,7 +111,7 @@ Section 11 of the paper lists, step by step, where each part of the written proo
 ## The role of AI
 
 The proof, its formalization, the scripts and the text of the paper were produced by an AI system (Claude, Anthropic).
-The human author set the goal and the rules, arranged for critical reviews by AI models of another company, decided what
+The human author set the goal and the rules, arranged for critical reviews by an AI model of another company, decided what
 to formalize and publish, and takes responsibility for the publication, but did not check the proof line by line. The
 paper has not been peer reviewed. This is why the formal proof and the ways to check it have so much weight here.
 Section 12 of the paper gives the full account, including the errors that were found on the way.
