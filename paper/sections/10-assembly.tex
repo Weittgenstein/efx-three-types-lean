@@ -1,0 +1,31 @@
+\section{Proof of the main theorem}\label{sec:assembly}
+
+We collect the parts of the proof; \cref{fig:overview} shows how they depend on each other.
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{sec:generic} we may assume that the values are generic. By \cref{lem:rounds} we may take away rounds of favourite goods as long as possible. Then either at most two types are left, and \cref{thm:two} gives a complete \EFXo{} allocation, or some type is contested. We call it $a$, so that \eqref{eq:contested} holds. By \cref{cor:remaining} there are two situations to be considered. If there is an exchange event at a price $E>1$ with $D>E$, then \cref{prop:exchange} gives a complete \EFXo{}
+allocation. If the world at price $F$ satisfies (P) and $N_c\ge|C|$, then \cref{prop:second} does.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,fill=gray!7},
+ sol/.style={draw=green!45!black,rounded corners=2pt,align=center,inner sep=4pt,fill=green!9}]
+ \node[box] (start) at (0,0) {rounds of favourites removed\\ (\cref{lem:rounds})};
+ \node[sol] (two) at (5.2,0) {two types\\ (\cref{thm:two})};
+ \node[box] (first) at (0,-1.7) {contested type $a$: raise the price $E$\\ (\cref{sec:two-regimes})};
+ \node[sol] (comp) at (-5.0,-3.6) {compatible price\\ (\cref{lem:tri})};
+ \node[sol] (one) at (-1.75,-3.6) {one-agent event\\ (\cref{prop:one})};
+ \node[box] (ex) at (1.65,-3.6) {exchange event\\ (\cref{sec:exchange})};
+ \node[sol] (second) at (5.2,-3.6) {second regime\\ (\cref{prop:second})};
+ \node[sol] (w1) at (-1.75,-5.5) {windows 1, 2, 3\\ (\cref{app:K1,app:K2b})};
+ \node[sol] (last) at (3.2,-5.5) {last case\\ (\cref{sec:last})};
+ \draw[->] (start) -- (two); \draw[->] (start) -- (first);
+ \draw[->] (first) -- (comp); \draw[->] (first) -- (one); \draw[->] (first) -- (ex); \draw[->] (first) -- (second);
+ \draw[->] (ex) -- (w1); \draw[->] (ex) -- (last);
+ \draw[->] (first.east) .. controls (4.6,-1.2) and (4.6,-2.2) .. node[right,align=left] {rename $a\leftrightarrow c$\\ (at most once)} (first.south east);
+\end{tikzpicture}
+\caption{The structure of the proof.}
+\label{fig:overview}
+\end{figure}

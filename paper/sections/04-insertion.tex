@@ -1,0 +1,150 @@
+\section{Inserting the leftover goods}\label{sec:insertion}
+
+Suppose we have an \EFXo{} allocation of a part of the goods, and the remaining goods are all of one type $g\in\{b,c\}$. In this section we
+study what happens if they are handed out one at a time.
+
+\subsection{The procedure}
+
+We start from an \EFXo{} allocation, called the \emph{base}, and $\Lambda$ further goods of type $g$. During the procedure
+the bundles of the base grow and change hands. A bundle keeps its identity: if $X$ is a bundle of the base,
+we write $q_X$ for the number of goods that have been added to it so far, and we speak of its \emph{base owner}
+and its present \emph{holder}.\footnote{A holder of a bundle has nothing to do with the holders of tokens in \cref{def:world}; the meaning will always
+be clear from the context.} When we need to distinguish, $X$ denotes the base bundle and $X+q_Xg$ the present one.
+
+Agent $j$ \emph{sees} a bundle if every good in it is worth at least as much to $j$ as a good $g$. Adding goods $g$
+does not change this. If $j$ sees $X$, then $g$ is a cheapest good of $X+g$ for $j$, and hence
+\begin{equation}\label{eq:sees}
+ \tr j{X+g}=V_j(X).
+\end{equation}
+Agent $j$ \emph{envies} $X$ if she sees $X$ and values it strictly more than the bundle she holds. So in this paper
+envy is only counted if the envious agent sees the bundle. A bundle that nobody envies is a \emph{source}. We
+repeat the following step until all goods are handed out.
+\begin{itemize}
+\item If there is a cycle of agents, each of whom envies the bundle of the next one, then each of them receives the
+ bundle that she envies.
+\item Otherwise, if there is a bundle $X$ such that no agent except its holder objects to $X+g$, add a good $g$ to such a bundle.
+\item Otherwise we are \emph{stuck}.
+\end{itemize}
+
+\begin{lemma}\label{lem:procedure}
+All allocations that occur are \EFXo, the utility of an agent never decreases, and the procedure ends after finitely many steps. If it is
+stuck, then goods are left over, there is no cycle of envy \textup(so there is at least one source\textup), and every source $X$ is \emph{blocked}: some agent who
+does not see $X$ and does not hold it objects to $X+g$.
+\end{lemma}
+\begin{proof}
+After an exchange along a cycle the bundles are the same, the agents on the cycle are strictly better off and the others are as before,
+so nobody objects to a bundle that she did not hold before, and an agent on the cycle does not object to her former bundle, which
+is worth less to her than her new one. A good is only added if nobody
+objects. Between two additions the sum of the utilities strictly increases with every exchange, and only finitely many
+allocations are possible; so the procedure ends. If it is stuck and $X$ is a source, then some agent $l$ who does not hold $X$
+objects to $X+g$. If $l$ saw $X$, then $V_l(X)=\tr l{X+g}$ would be larger than her utility by \eqref{eq:sees}, so she would envy $X$, but $X$ is a source.
+\end{proof}
+
+At a given moment we say that agent $j$ \emph{uses} a bundle $X$ if she holds it or envies it. The following
+observation is used many times.
+
+\begin{lemma}\label{lem:uses}
+If $j$ uses a bundle $X$ that is not her own base bundle, then $j$ sees $X$, and the present value of $X$ for $j$ is
+strictly larger than her utility in the base.
+\end{lemma}
+\begin{proof}
+If $j$ envies $X$, this is clear since her utility never decreases. If she holds $X$, then she received it in an exchange, when she envied it; afterwards
+the bundle has only grown.
+\end{proof}
+
+The procedure is the envy-cycle procedure of Lipton et al.~\cite{LMMS04} with a restricted notion of envy. The original procedure is never stuck, but it only guarantees envy-freeness up to one good. Here is
+the smallest example of a base for which ours is stuck.
+
+\begin{example}\label{ex:stuck}
+Two agents have $\alpha_1=1/2$, $\rho_1=2/5$ and $\alpha_2=10$, $\rho_2=2$. In the base agent~1 has a good $a$, agent~2
+has a good $c$, and one good $b$ is to be added. Agent~2 envies the bundle $a$, and agent~1 does not envy the bundle
+$c$, so there is no cycle, and $c$ is the only source. It is blocked: agent~1 does not see it, because $c$ is worth less to
+her than $b$, and $\tr1{cb}=1$ is larger than her utility $1/2$. If the two agents start with the bundles of each other, there is no problem. So whether the
+procedure succeeds depends on a good base, and this is what the timetables provide.
+\end{example}
+
+\subsection{The covering lemma}
+
+In this subsection the inserted goods are of type $b$, so each of them adds $1$ to the value of a bundle for every agent. If
+the base comes from a timetable, then there is a common scale on which the bundles can be compared, for example their
+prices. The covering lemma says that a stuck procedure has used many goods, measured on this scale.
+
+\begin{lemma}[Covering lemma]\label{lem:cover}
+Suppose that the insertion of goods $b$ is stuck. Let $e_X$ be a real number for each base bundle $X$, and let $X_0$ be a base bundle.
+Assume that
+\begin{equation}\label{eq:cover-cond}
+ V_r(X')\le V_r(X)-(e_X-e_{X'})
+\end{equation}
+holds for the values in the base, whenever $r$ is the base owner of a bundle $X$ with $e_X>e_{X_0}$ and uses a bundle $X'$ with $e_{X'}<e_X$. Let $Y$
+be a source for which $e_Y$ is minimal. Then for every $\theta$ with $e_{X_0}<\theta\le e_Y$ there are bundles $X,X'$ such that the base owner of $X$ uses $X'$ and
+\[ e_{X'}<\theta\le e_X,\qquad \theta<e_{X'}+q_{X'} . \]
+In particular $\sum_{X\ne Y}q_X\ge e_Y-e_{X_0}$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal U$ be the set of bundles $X$ with $e_X\ge\theta$. It contains all sources but not $X_0$. We claim that the
+base owner of some bundle in $\mathcal U$ uses a bundle outside $\mathcal U$. Suppose not. Then the base owners of the bundles in $\mathcal U$ hold
+exactly the bundles in $\mathcal U$, and they do not envy any bundle outside. Since $X_0$ is not a source, somebody
+envies it; she holds a bundle outside $\mathcal U$. This bundle is not a source either, so somebody envies it, and she holds a
+bundle outside $\mathcal U$ as well. Continuing like this we find a cycle of envy, but there is none when the procedure is stuck.
+
+So let $r$ be the base owner of $X$ with $e_X\ge\theta$, and suppose that $r$ uses $X'$ with $e_{X'}<\theta$. By
+\cref{lem:uses} the present value $V_r(X')+q_{X'}$ is larger than $V_r(X)$, and by \eqref{eq:cover-cond} this gives
+$q_{X'}>e_X-e_{X'}\ge\theta-e_{X'}$.
+
+For the last claim note that $X'\ne Y$ because $e_{X'}<\theta\le e_Y$. So the intervals $(e_X,e_X+q_X]$ with $X\ne Y$ cover the interval $(e_{X_0},e_Y]$, and their
+total length is at least $e_Y-e_{X_0}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=0.62cm,>=Stealth]
+ \draw[->] (-0.4,0) -- (6.6,0) node[right,font=\small] {scale $e$ (price minus $t$)};
+ \foreach \x/\l in {0/{$X_0$},0.8/{$X_1$},2.5/{$X_2$},3.1/{$X_3$},5.2/{$Y$}}
+  {\fill (\x,0) circle (2pt); \node[below,font=\small] at (\x,-0.15) {\l};}
+ \draw[very thick,blue!60!black,|-|] (0,1) -- (1,1); \node[font=\scriptsize,above] at (0.5,1) {$q_{X_0}=1$};
+ \draw[very thick,blue!60!black,|-|] (0.8,2.1) -- (2.8,2.1); \node[font=\scriptsize,above] at (1.8,2.1) {$q_{X_1}=2$};
+ \draw[very thick,blue!60!black,|-|] (2.5,1) -- (3.5,1); \node[font=\scriptsize,above] at (3.0,1) {$q_{X_2}=1$};
+ \draw[very thick,blue!60!black,|-|] (3.1,3.2) -- (6.1,3.2); \node[font=\scriptsize,above] at (4.6,3.2) {$q_{X_3}=3$};
+ \draw[dashed] (0,-0.1) -- (0,4.2); \draw[dashed] (5.2,-0.1) -- (5.2,4.2);
+ \draw[<->,thick,red!65!black] (0,4.1) -- (5.2,4.1);
+ \node[font=\small,red!55!black,fill=white,inner sep=1.5pt] at (2.3,4.1) {must be covered};
+\end{tikzpicture}
+\caption{The covering lemma (schematic). Each bundle $X$ that has received $q_X$ goods covers an interval of length $q_X$ that starts
+at $e_X$. If the procedure is stuck and $Y$ is the cheapest source, the whole interval from $e_{X_0}$ to $e_Y$ is covered.}
+\label{fig:cover}
+\end{figure}
+
+\subsection{Blocked sources are expensive}
+
+Now let the base be, up to one exceptional bundle, a state of a timetable. The next lemma is the second half of the
+counting argument. It says that a blocked source has a high price, or has already received many goods.
+
+\begin{lemma}\label{lem:blocked}
+Let $E\ge1$, and let $T=0$ or $D\ge E$. Consider the insertion of goods $b$ into a base in which every bundle has at most one good $a$ and every
+agent $l$ has utility at least $U_l(t)$. If the source $Y$ is blocked and has base price $t+e_Y$, then
+\begin{equation}\label{eq:blocked}
+ 1+q_Y+e_Y>E .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $l$ be the agent who objects to $Y+b$ and does not see it. For her the cheapest good in $Y+b$ is worth less than a good $b$, so it is a good $a$ or $c$, and its
+price is $p\ge E$. By \cref{lem:price} the rest is worth at most $\lambda_l(t+e_Y+q_Y+1-p)+u_l$ to her. As she
+objects, this is larger than $U_l(t)=\lambda_lt+u_l$, and hence $e_Y+q_Y+1>p\ge E$.
+\end{proof}
+
+\begin{lemma}\label{lem:due}
+Under the assumptions of \cref{lem:blocked}, if the present price of a bundle $X$ is at most $t$, then nobody
+objects to $X+b$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:price}, $\tr l{X+b}\le\lambda_l(\pi(X)+1-1)+u_l\le U_l(t)$ for every agent $l$.
+\end{proof}
+
+If their assumptions are satisfied, \cref{lem:cover,lem:blocked} together give the following principle, which we will use in several variations. Let $X_0$ be a
+bundle with $e_{X_0}=0$, that is, with price $t$. If the procedure is stuck and $Y$ is a source with minimal $e_Y\geq 0$, then the number
+$\Lambda$ of leftover goods satisfies
+\begin{equation}\label{eq:principle}
+ \Lambda\ \ge\ 1+q_Y+\sum_{X\ne Y}q_X\ \ge\ 1+q_Y+e_Y\ >\ E ,
+\end{equation}
+where the summand $1$ is for the good that could not be placed. So \emph{if fewer than $E$ goods $b$ are left over, the procedure is
+never stuck.}

@@ -1,0 +1,185 @@
+\section{Two agents exchange a token}\label{sec:exchange}
+
+We now begin with the hardest part of the proof, the exchange events of \cref{cor:remaining}~(i). In this section we set up the notation, describe three ways to divide the leftover goods, and
+explain how they are combined.
+
+\subsection{Two worlds and what they have in common}\label{sec:two-worlds}
+
+Let $E>1$ be the critical price, $D>E$, and let $S_1,S_2$ be the two worlds of an exchange event with agents $i_0$ and $l_0$ (\cref{lem:events}):
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+& agent $i_0$, $\rho_{i_0}<E$ & agent $l_0$, $\rho_{l_0}>E$ & \\
+\midrule
+$S_1$ & $b$-token & $c$-stack & (P): $c$ runs out first\\
+$S_2$ & $b$-stack & $c$-token & (Q): $b$ runs out first\\
+\bottomrule
+\end{tabular}
+\end{center}
+We have $\beta_{i_0}=\beta_{l_0}=D$, hence $\alpha_{i_0}=D$, $\alpha_{l_0}=\lambda_{l_0}D$ and $u_{i_0}=u_{l_0}=0$. There is no agent with $\rho_l=E$ and no third agent with bid $D$. We
+call an agent $l$
+\begin{center}
+ \emph{poor} if $\rho_l<1$,\qquad \emph{flexible} if $1<\rho_l<E$.
+\end{center}
+So the $b$-side consists of the poor and the flexible agents, and the other agents form the $c$-side. Poor agents value a good $c$ less than a good $b$, and this will be the main source of trouble.
+
+\step{The common part.} We take $i_0$ and $l_0$ out and let the other $n-2$ agents buy according to their common timetable. Let $f$ and $w$ be the numbers of goods $b$ and $c$ that are left. In addition we
+follow two \emph{virtual tokens}: $\by$ is the number of goods $b$ that a $b$-token has bought (that is, $i_0$ in $S_1$), and $\bx$ is the number of goods $c$ that a $c$-token has bought (that is, $l_0$ in
+$S_2$). These purchases are only counted; they do not change $f$ and $w$. We put
+\[ h=f-\by,\qquad v=w-\bx . \]
+If $i_0$ really receives her token bundle $ab^{\by}$, then $h$ goods $b$ and $w$ goods $c$ are left; if $l_0$ really receives $ac^{\bx}$, then $f$ goods $b$ and $v$ goods $c$ are left.
+
+If several goods are due at the same time, all goods $b$ are bought before the goods $c$, and the virtual purchase of $c$ is the last one. A \emph{moment} is a state that occurs in the course of this
+process together with its level $t$.
+
+By definition of the virtual tokens, $\by=\bx=0$ for $t<D$, and $D+\by-1\le t\le D+\by$ if $\by\ge1$, $D+E(\bx-1)\le t\le D+E\bx$ if $\bx\ge1$. This gives the following inequalities at every moment, where $\rho$ is a real number:
+\begin{equation}\label{eq:counts}
+ \rho(\bx-1)\le\by\ \text{ for } 0\le\rho\le E,\qquad\qquad \by-1\le\rho\bx\ \text{ for }\rho\ge E .
+\end{equation}
+Indeed, if $\bx\ge1$, then $E(\bx-1)\le t-D\le\by$, and if $\by\ge1$, then $\by-1\le t-D\le E\bx$.
+
+\begin{lemma}\label{lem:PQ}
+At every moment the following holds.
+\begin{enumerate}
+\item If $h\le0$, then $w<t/E$. In particular $\rho_lw<U_l(t)$ for every agent $l$ on the $c$-side.
+\item If $v\le0$, then $f<t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) In $S_1$ the goods $b$ are bought by the common agents and by the token of $i_0$. At this moment these have bought $N_b-f+\by\ge N_b$ goods $b$, so $\tau_b(N_b)\le t$ in $S_1$. By (P) we have $\tau_c(N_c+1)<t$, that is, at least $N_c+1$
+goods $c$ are due before time $t$ in $S_1$. At most $N_c-w$ of them are bought by the common agents, and $\ceil{t/E}$ of them by the $c$-stack of $l_0$. So $N_c-w+\ceil{t/E}\ge N_c+1$, that is, $w\le\ceil{t/E}-1<t/E$. For $l$ on the $c$-side,
+$\rho_lw<\rho_lt/E=\lambda_lt\le U_l(t)$.
+
+(ii) In $S_2$ at least $N_c$ goods $c$ have been bought at time $t$ by the common agents and the token of $l_0$. So $\tau_c(N_c)\le t$, and by (Q) at least $N_b+1$ goods $b$ are due before time $t$ in $S_2$, at most $N_b-f$ by the common agents and $\ceil t$
+by the $b$-stack of $i_0$. Hence $f\le\ceil t-1<t$.
+\end{proof}
+
+\subsection{Who can live on the leftover goods?}\label{sec:conditions}
+
+There are two natural ways to finish. In the first one $i_0$ gets the token, and the $h$ goods $b$ and $w$ goods $c$ that are left must satisfy somebody on the $c$-side: either $l_0$ herself, or another agent
+on the $c$-side, whose position $l_0$ then takes. In the second one $l_0$ gets the token, and $f$ goods $b$ and $v$ goods $c$ must satisfy somebody on the $b$-side. So we consider
+the following conditions on a moment.
+\begin{itemize}
+\item[$\Cone$:] $h\ge0$, and some agent $l$ on the $c$-side has $h+\rho_lw\ge U_l(t)$.
+\item[$\Conem$:] $h\ge0$, $w\ge1$, and some agent $l$ on the $c$-side has $h+\rho_l(w-1)\ge U_l(t)$.
+\item[$\Ctwo$:] $f\ge0$, $v\ge0$, and some agent $g$ on the $b$-side has $f+\rho_gv\ge U_g(t)$.
+\end{itemize}
+Here $l=l_0$ and $g=i_0$ are allowed. Clearly $\Conem$ implies $\Cone$. During the process $f,h,w,v$ never increase, and
+$U_l(t)$ never decreases. So each condition, once it fails, fails forever. In the beginning, at $t=0$ before the first purchase, $\Conem$ holds with $l=l_0$ and $\Ctwo$ holds with $g=i_0$, because $U_{l_0}(0)=U_{i_0}(0)=0$ and $N_c\ge1$.
+
+\begin{lemma}\label{lem:short}
+\begin{enumerate}
+\item If $\Ctwo$ holds at a moment and a good $b$ is due for a common agent, then $f\ge1$. If $\Ctwo$ holds and a good $c$ is due, for a common agent or the virtual token, then $v\ge1$.
+\item If $\Conem$ holds and a good $b$ is due, for a common agent or the virtual token, then $h\ge1$.
+\item If $\Cone$ holds, then $w\ge\max(\bx,1)$.
+\end{enumerate}
+In particular, as long as $\Conem$ or $\Ctwo$ holds, no common agent wants to buy a good that is not there.
+\end{lemma}
+\begin{proof}
+(i) Suppose that $\Ctwo$ holds with the agent $g$, and $f=0$. Then $h\le0$, so $w<t/E$ by \cref{lem:PQ}, and $\rho_gv\le Ew<t\le U_g(t)$, a contradiction. If $\Ctwo$ holds and $v=0$, then
+$f\ge U_g(t)\ge t$, which contradicts \cref{lem:PQ}. These statements do not depend on which good is due.
+
+(ii) If $\Conem$ holds with $l$ and $h=0$, then $\rho_l(w-1)\ge U_l(t)\ge\rho_lt/E$, so $w-1\ge t/E$, which contradicts \cref{lem:PQ}.
+
+(iii) Let $\Cone$ hold with $l$. Suppose first that $w=\bx=0$. Then $h\ge U_l(t)\ge t$, but $h\le f<t$ by \cref{lem:PQ}. Now suppose that $w<\bx$. Again $v\le0$, so $f<t$. We have
+$Ew\le E(\bx-1)\le t-D$ and hence $h\ge\lambda_lt-\rho_lw=\lambda_l(t-Ew)\ge\lambda_lD\ge D$. But $h=f-\by<t-\by\le D$.
+\end{proof}
+
+\subsection{Three windows}\label{sec:windows}
+
+At a suitable moment we stop the process and divide the leftover goods. We use three constructions, which we call windows. In each of them the agent who lives on the leftover goods is chosen such that she needs as few goods $b$ as possible.
+
+\begin{description}[leftmargin=0.6em]
+\item[Window 1] (at a moment with $\Cone$). Agent $i_0$ receives the token bundle $ab^{\by}$. Let $\kappa$ be the agent on the $c$-side for whom $U_l(t)-\rho_lw$ is minimal. She receives
+ \[ W=c^wb^p,\qquad p=\cceil{U_\kappa(t)-\rho_\kappa w}\le h, \]
+ and if $\kappa\ne l_0$, then $l_0$ receives the previous bundle of $\kappa$. The common agents other than $\kappa$ keep their bundles. There remain $h-p$ goods $b$, which are inserted by the procedure of \cref{sec:insertion}.
+\item[Window 2] (at a moment with $\Ctwo$). Agent $l_0$ receives the token bundle $ac^{\bx}$. Let $\gamma$ be the agent on the $b$-side for whom $U_g(t)-\rho_gv$ is minimal. She receives
+ \[ W=c^vb^p,\qquad p=\cceil{U_\gamma(t)-\rho_\gamma v}\le f, \]
+ and if $\gamma\ne i_0$, then $i_0$ receives the previous bundle of $\gamma$. There remain $f-p$ goods $b$, which are inserted.
+\item[Window 3] (at a moment with $\Ctwo$). As window~2, but $\gamma$ is any agent on the $b$-side with $f+\rho_\gamma v\ge U_\gamma(t)$, and she receives all the leftover goods, $W=c^vb^f$. Nothing remains.
+\end{description}
+
+The allocation before the insertion is the \emph{base} of the window. All its bundles except $W$ occur in states at level $t$ of $S_1$ or $S_2$. Since $u_{i_0}=u_{l_0}=0$ and $l_0$ and $\kappa$ are on the same side, as are $i_0$ and $\gamma$,
+\cref{lem:level} shows that every owner $l$ of a bundle $X\ne W$ has utility exactly $\lambda_l\pi(X)+u_l\ge U_l(t)$, and that $\tr l{X}\le U_l(t)$ for all agents $l$. The owner of $W$ has utility at least $U_\kappa(t)$, or $U_\gamma(t)$, by the choice of $p$. So the
+base is \EFXo{} if $\tr l{W}\le U_l(t)$ for all agents $l$. In this section and the next one, we say that \emph{$l$ objects to $W$} if $\tr lW>U_l(t)$, and we call the window \emph{valid} if nobody objects to $W$.
+
+For the insertion to succeed we need that the window is opened late enough. This is expressed by the following inequalities, in which $l$ runs through the $c$-side and $g$ through the $b$-side:
+\begin{align}
+ h+\rho_l(w-1)&\le U_l(t)\quad\text{for all }l, \label{eq:H2}\\
+ f+\rho_gv&\le U_g(t)\quad\text{for all }g, \label{eq:H3}\\
+ f+\rho_g(v-1)&\le U_g(t)\quad\text{for all }g. \label{eq:H4}
+\end{align}
+The first one says essentially that $\Conem$ has just ended, the second one that $\Ctwo$ has ended, and the third one that $\Ctwo$ would end with the next purchase of a good $c$.
+
+\begin{proposition}[Window 1]\label{prop:K1}
+Suppose that at some moment $\Cone$ and \eqref{eq:H2} hold, that window~1 is valid, and that
+\begin{itemize}
+\item either \eqref{eq:H3} holds,
+\item or \eqref{eq:H4} holds, $v\ge1$, and the next purchase of the process is that of a good $c$ by a common agent at time $t$.
+\end{itemize}
+Then the insertion in window~1 is never stuck, so there is a complete \EFXo{} allocation.
+\end{proposition}
+
+\begin{proposition}[Window 2]\label{prop:K2b}
+Suppose that at some moment $\Ctwo$ and \eqref{eq:H4} hold, $v\ge1$, and that a good $c$ is due at time $t$, for a common agent or for the virtual token. Suppose further that one of the following conditions holds.
+\begin{itemize}
+\item[$(\alpha)$] $\Cone$ does not hold.
+\item[$(\beta)$] $U_l(t)-\rho_lv>U_\gamma(t)-\rho_\gamma v$ for all agents $l$ on the $c$-side.
+\end{itemize}
+Then window~2 is valid and the insertion is never stuck, so there is a complete \EFXo{} allocation.
+\end{proposition}
+
+The proofs are given in \cref{app:K1,app:K2b}. They follow the principle \eqref{eq:principle}. For window~2 this is quite direct: fewer than $E$ goods are left over, and there is a bundle of price exactly $t$. For window~1 more than $E$ goods may be left over. There one has to show
+first that only very special bundles can be blocked, by very special agents, and then compare the number of leftover goods with \eqref{eq:H2}.
+
+Window~3 needs no proof: it gives a complete \EFXo{} allocation whenever it is valid. There is one situation in which none of the windows works.
+
+\begin{proposition}[The last case]\label{prop:last}
+Suppose that at some moment $f\ge1$ and $v\ge1$, and that
+\begin{align}
+ f-1+\rho_gv&<U_g(t)\quad\text{for all agents $g$ on the $b$-side,}\label{eq:W1}\\
+ f-1+\rho_lv&\le U_l(t)\quad\text{for all agents $l$ on the $c$-side,}\label{eq:W2}\\
+ f+\rho_kv-\rho_k&>U_k(t)\quad\text{for some poor agent $k$.}\label{eq:W3}
+\end{align}
+Then there is a complete \EFXo{} allocation.
+\end{proposition}
+
+By \eqref{eq:W3} condition $\Ctwo$ holds at this moment, and by \eqref{eq:W1} it ends with the next purchase of a good $b$. Moreover \eqref{eq:W3} says that the poor agent $k$ objects to the bundle $c^vb^f$ of window~3; for a poor agent a good $c$ is cheaper than a good $b$, so she
+considers the bundle without one good $c$. \Cref{prop:last} is proved in \cref{sec:last}.
+
+\subsection{Which window to use}\label{sec:which}
+
+\begin{proposition}\label{prop:exchange}
+For every exchange event at a price $E>1$ with $D>E$ there is a complete \EFXo{} allocation.
+\end{proposition}
+
+To prove this, one compares the last moments at which $\Conem$ and $\Ctwo$ hold. Such a condition can end in two ways: either
+\emph{tightly}, that is, no purchase is due and it holds with equality, but not at any later time; or it is \emph{destroyed} by the next purchase. \Cref{tab:cases} shows which window is used in each case. The verification uses only the
+inequalities above. It is carried out completely in \cref{app:table}.
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+& what happens & solution\\
+\midrule
+A & $\Ctwo$ ends before $\Conem$ & window 1 when $\Conem$ has ended\\
+A$'$ & $\Conem$ and $\Ctwo$ are destroyed by the same purchase, of a good $c$ & window 1 after the purchase; if it is not valid, window~2~$(\beta)$ before the purchase\\
+B1 & $\Ctwo$ ends last, tightly & window 3; if an agent on the $c$-side objects, window~1 at the same moment\\
+B2 & $\Ctwo$ ends last, destroyed by a common agent who buys $c$ & window 1 before the purchase, if $\Cone$ holds and it is valid; otherwise window 2 before the purchase\\
+B3 & $\Ctwo$ ends last, destroyed by the virtual purchase of $c$ & window 1 after the purchase, if $\Cone$ holds and it is valid; otherwise window 2 before the purchase\\
+B4 & $\Ctwo$ is destroyed by a purchase of $b$, and $\Conem$ ends earlier or with the same purchase & window 3 before the purchase; if an agent on the $c$-side objects, window~1 after the purchase, or before it with $p=h$; if only poor agents object, the last case (\cref{prop:last})\\
+\bottomrule
+\end{tabularx}
+\caption{The cases of an exchange event.}
+\label{tab:cases}
+\end{table}
+
+\begin{example}\label{ex:exchange}
+Let $E=2$ and let there be three agents: $i_0$ with $(\alpha,\rho)=(4,1/2)$, $l_0$ with $(8,4)$, and a poor agent $k$ with $(2,3/5)$. There are one good $a$, five goods $b$ and one good $c$. The bids are $4,4,2$, so $D=4$. In $S_1$ the second good $c$ would be due at time $2$, before the
+fifth good $b$ at time $4$, so (P) holds. In $S_2$ the first good $c$ is due at time $4$, but the sixth good $b$ at time $2$, so (Q) holds. The only common agent is $k$, with a $b$-stack. Before time $D$ we have $\by=\bx=0$, so $h=f$ and $v=w=1$. Condition $\Conem$ is $f\ge U_{l_0}(t)=2t$. It ends tightly at time
+$3/2$ with $f=3$. After the purchase at time $2$ we have $f=2$. Now $\Ctwo$ is $2+3/5\ge t$, with $g=k$. It ends tightly at $t=13/5$. This is case~B1. In window~3 agent $k$ receives $W=c\,b^2$, the token goes to $l_0$, and $i_0$ takes the $b$-stack of $k$, which contains $b^3$. The result is
+the complete \EFXo{} allocation with bundles $b^3$, $a$, $c\,b^2$ for $i_0$, $l_0$, $k$.
+\end{example}

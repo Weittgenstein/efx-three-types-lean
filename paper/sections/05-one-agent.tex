@@ -1,0 +1,82 @@
+\section{One agent changes her type}\label{sec:one}
+
+\begin{proposition}\label{prop:one}
+Let $S_1,S_2$ be the worlds of a one-agent event at a price $E\ge1$, and let $T=0$ or $D\ge E$. Then there is a complete \EFXo{} allocation.
+\end{proposition}
+\begin{proof}
+Let $j$ be the agent with $\rho_j=E$, who buys $c$ in $S_1$ and $b$ in $S_2$, and let $s_j\in\{0,D\}$ be her
+starting time. We have $\lambda_j=1$, so at these prices $j$ does not care whether she spends her money on $b$ or on $c$. We take $j$ out and let the other
+agents buy according to the timetable, one good after the other. At any moment let $f$ and $w$ be the numbers of goods $b$ and $c$ that are left. Consider the condition
+\begin{equation}\label{eq:one-C}
+ f+Ew\ge t-s_j,
+\end{equation}
+which says that all the leftover goods together (and a good $a$ if $j$ is a holder) satisfy $j$ at level $t$. It holds in the beginning, and it
+fails when $t$ is large.
+
+\step{No shortage.} We claim that as long as \eqref{eq:one-C} holds, no agent wants to buy a good that is not there. Suppose that
+somebody wants to buy a good $b$ at time $t$, but $f=0$. Then $Ew\ge t-s_j$. In $S_1$ agent $j$ buys
+$\cceil{(t-s_j)/E}\le w$ goods $c$ before time $t$, and the other agents have bought at most $N_c-w$ until now. So in $S_1$ at most $N_c$
+goods $c$ are bought before time $t$, that is, $\tau_c(N_c+1)\ge t$. On the other hand the other agents have already bought all $N_b$ goods $b$, so
+$\tau_b(N_b)\le t$. This contradicts (P). If somebody wants to buy a good $c$ but $w=0$, then $f\ge t-s_j$, and the same argument
+for $S_2$ gives $\tau_b(N_b+1)\ge t\ge\tau_c(N_c)$, which contradicts (Q).
+
+So \eqref{eq:one-C} fails for the first time either between two purchases, because $t$ grows, or as the result of a
+purchase. We consider the last state in which it holds. Let $t$ be its level.
+
+\step{Case 1: equality, or a purchase of $b$.} In the first case $f+Ew=t-s_j$. In the second case somebody is about to buy a
+good $b$ at time $t$, and $f+Ew\ge t-s_j>f-1+Ew$ with $f\ge1$. Agent $j$ receives all the leftover goods, that is, the bundle $X=c^wb^f$, together with
+a good $a$ if she is a holder. She has $V_j(X)=\pi(X)+u_j\ge U_j(t)$ by \eqref{eq:one-C}. In the first case $\pi(X)=t$, in the second case $\pi(X)-1<t$. So by \cref{lem:price}
+$\tr l{X}\le U_l(t)$ for all agents~$l$. The bundles of the other agents belong to a state at level $t$, so \cref{lem:level} shows that
+the allocation is \EFXo. It is complete.
+
+\step{Case 2: a purchase of $c$.} Some agent $L$ on the $c$-side is about to buy a good $c$ at time $t$, and
+\[ w\ge1,\qquad f+Ew\ge t-s_j>f+E(w-1). \]
+Agent $j$ receives the bundle $W=c^wb^q$ with $q=\cceil{t-s_j-Ew}$, together with a good $a$ if she is a holder. By~\eqref{eq:one-C} $q\le f$, so there are enough goods
+$b$. There remain
+\[ \Lambda=f-q<E \]
+goods $b$. Consider the allocation in which $j$ has $W$ and the other agents have their bundles in the state at level $t$, before the purchase of $L$. This
+is \EFXo: if $q\ge1$, then $\pi(W)-1<t$ and \cref{lem:price} shows that nobody objects to $W$. If $q=0$, then
+$s_j+E(w-1)<t$, and $W$ is a bundle that also occurs for a $c$-position at level $t$ (it need not be the position of $j$ in one of the two worlds, but the proof of
+\cref{lem:level} applies). We insert the $\Lambda$ goods $b$ into this base.
+
+For a base bundle $X$ let $e_X=\pi(X)-t\ge0$. The base owner $r$ of $X$ has utility exactly $\lambda_r\pi(X)+u_r$. For $r\neq j$ this is
+\cref{lem:level}, and for $j$ it holds since $\lambda_j=1$ and $\rho_j=E$. By \cref{lem:price} every other base bundle $X'$ with $e_{X'}<e_X$ satisfies
+\[ V_r(X')\le\lambda_r\pi(X')+u_r=V_r(X)-\lambda_r(e_X-e_{X'})\le V_r(X)-(e_X-e_{X'}) , \]
+which is \eqref{eq:cover-cond}. The position $L$ is due to buy at time $t$, so its bundle has price exactly $t$, and we can take it for $X_0$, with $e_{X_0}=0$. Since $\Lambda<E$,
+\eqref{eq:principle} shows that the insertion is never stuck. It ends with a complete \EFXo{} allocation.
+\end{proof}
+
+\begin{example}\label{ex:solved}
+We solve the instance of \cref{ex:critical}, with $j=4$, $s_j=0$, $E=12/5$. The other three agents buy as follows, where
+the pairs are the leftover goods $(f,w)$ after the purchases at the given time:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+time & $0$ & $1$ & $2$ & $12/5$ & $3$ & $4$\\
+\midrule
+bought & $b$ and $c$ & $b$ & $b$ & $c$ & $b$ & $b$\\
+$(f,w)$ & $(8,2)$ & $(7,2)$ & $(6,2)$ & $(6,1)$ & $(5,1)$ & $(4,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At time $t=24/5$ agent~3 wants to buy the last good $c$. Before this purchase $f+Ew=4+12/5\ge t$, but afterwards only $4$ is left, which is less than
+$24/5$. So we are in Case~2, and agent~4 receives $W=c\,b^q$ with $q=\ceil{24/5-12/5}=3$. The base consists of the bundles
+$a$, $b^5$, $c^2$ and $cb^3$, and $\Lambda=1<E$ good $b$ is left. It can be added to the bundle of agent~1. The result is $ab$, $b^5$, $c^2$, $cb^3$.
+\end{example}
+
+\begin{theorem}\label{thm:two}
+For two types of goods, any number of goods of each type, any number of agents and all nonnegative additive valuations there is a
+complete \EFXo{} allocation.
+\end{theorem}
+\begin{proof}
+As in \cref{sec:generic} we may assume that the values are generic. If one type has no goods, distribute the goods of the other type as evenly
+as possible. Otherwise call the types $b$ and $c$, with $N_b,N_c\ge1$, and let $T=0$. A
+world at a price $E>0$ is given by the sides. For $E<\min_l\rho_l$ nobody buys $b$, so $\tau_b(N_b)=\infty$ and (P) holds. For
+$E>\max_l\rho_l$ nobody buys $c$ and (Q) holds. By \cref{lem:pair} there is a compatible world at some price, or there are two worlds at the same price
+$E$, one with (P) and one with (Q). In the second case, \cref{lem:events} (whose proof does not use $E\ge1$) shows that we have
+a one-agent event.
+
+If $E<1$, exchange the names of $b$ and $c$, and measure values and time in units of the new type $b$. Then the price of the new type $c$ is
+$1/E>1$, the timetable is the same up to the unit of time, and (P) and (Q) change places. The agent $j$ of a one-agent event still buys the new type $c$ in the world with (P) and
+the new type $b$ in the world with (Q). So we may assume $E\ge1$. Now \cref{lem:tri} or \cref{prop:one} gives the allocation.
+\end{proof}

@@ -1,0 +1,26 @@
+\section{Window 2}\label{app:K2b}
+
+In this appendix we prove \cref{prop:K2b}. For all agents $l$ let $\nu_l=U_l(t)-\rho_lv$. This is the amount of goods $b$ that $l$ needs in addition to $v$ goods $c$. So $\nu_\gamma$ is minimal among the $\nu_g$ with $g$ on the $b$-side, $W=c^vb^p$ with $p=\cceil{\nu_\gamma}$, and by \eqref{eq:H4} for $g=\gamma$ we have $f\le\nu_\gamma+\rho_\gamma$. Therefore
+\[ \Lambda=f-p\le\rho_\gamma<E . \]
+
+\step{A consequence of $(\alpha)$.} If $\Cone$ does not hold, then $h+\rho_lw<U_l(t)$ for all $l$ on the $c$-side; for $h<0$ this follows from \cref{lem:PQ}~(i). Hence by \eqref{eq:counts} $f+\rho_lv=h+\rho_lw+\by-\rho_l\bx<U_l(t)+1$, that is,
+\begin{equation}\label{eq:B9}
+ f-1+\rho_lv<U_l(t)\qquad\text{for all $l$ on the $c$-side.}
+\end{equation}
+
+\step{The window is valid.} We show that nobody objects to $W$. If $l$ is poor, then $\tr lW=\rho_l(v-1)+p\le\rho_l(v-1)+f\le U_l(t)$ by \eqref{eq:H4}. If $l$ is flexible and $p\ge1$, then $\tr lW=\rho_lv+p-1<\rho_lv+\nu_\gamma\le U_l(t)$. If $l$ is flexible and $p=0$, then $\tr lW=\rho_l(v-1)\le U_l(t)$ by \eqref{eq:H4}. Now let $l$ be on the $c$-side. If $p\ge1$, then $\tr lW=\rho_lv+p-1$. In case $(\alpha)$ this is
+smaller than $U_l(t)$ by \eqref{eq:B9}, and in case $(\beta)$ because $p-1<\nu_\gamma<\nu_l$. If $p=0$, then $\tr lW=\rho_l(v-1)$. In case $(\alpha)$ this is smaller than $U_l(t)$ by \eqref{eq:B9}, because $\rho_l>1$ and $f\ge0$. In case $(\beta)$ we have $U_l(t)-\rho_l(v-1)=\nu_l+\rho_l>\nu_\gamma+\rho_\gamma\ge f\ge0$.
+
+\step{The covering lemma.} By assumption a good $c$ is due at time $t$, for a common agent or for the virtual token. The bundle of this agent, or the bundle $ac^{\bx}$ of $l_0$, has price exactly $t$. We call it $X_0$. For base bundles $X\ne W$ let $e_X=\pi(X)-t\ge0$; in particular $e_{X_0}=0$. For $W$ let $e_W=p-\nu_\gamma\ge0$. This means
+\[ V_\gamma(W)=U_\gamma(t)+e_W . \]
+We check condition \eqref{eq:cover-cond}. Suppose that the procedure is stuck. Let $r$ be the base owner of $X$, and suppose that she uses $X'$ with $e_{X'}<e_X$.
+\begin{itemize}
+\item If $X,X'\ne W$, then \eqref{eq:cover-cond} follows from \cref{lem:level,lem:price} as in the proof of \cref{prop:one}.
+\item If $X=W$, then $r=\gamma$ and $\lambda_\gamma=1$, and $V_\gamma(X')\le t+e_{X'}+u_\gamma=V_\gamma(W)-(e_W-e_{X'})$.
+\item If $X'=W$ and $r$ is on the $b$-side, then $\nu_r\ge\nu_\gamma$ and $V_r(W)=U_r(t)+p-\nu_r\le U_r(t)+e_W$. Since $V_r(X)=U_r(t)+e_X$, this is \eqref{eq:cover-cond}.
+\item If $X'=W$ and $r$ is on the $c$-side, then in case $(\beta)$ we have $\nu_r>\nu_\gamma$ and $V_r(X)=U_r(t)+\lambda_re_X\ge U_r(t)+e_X$, so \eqref{eq:cover-cond} holds as before. In case $(\alpha)$ this situation does not occur: as long as goods are left over, $W$ contains at most $f-1$ goods $b$, so by \eqref{eq:B9} its value for $r$ is smaller than $U_r(t)$. By \cref{lem:uses} $r$ does not use $W$.
+\end{itemize}
+
+\step{The procedure is not stuck.} The bundle $W$ is not blocked: an agent $l$ who does not see it is poor, and $W$ with one more good $b$ contains at most $f$ goods $b$, so its trimmed value is at most $\rho_l(v-1)+f\le U_l(t)$ by \eqref{eq:H4}. If the procedure is stuck, let $Y$ be a source with minimal $e_Y$. Then $Y\ne W$, and $1+q_Y+e_Y>E$ by \cref{lem:blocked}. \Cref{lem:cover} gives
+\[ \Lambda\ge1+q_Y+\sum_{X\ne Y}q_X\ge1+q_Y+e_Y>E , \]
+which contradicts $\Lambda<E$. This proves \cref{prop:K2b}.\qed

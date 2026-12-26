@@ -1,0 +1,23 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Relation to market equilibria}\label{sec:market}
+
+In a Fisher market, agents have budgets, goods have prices, and in an equilibrium all goods are sold and every agent only buys goods with the maximum value per unit of money. Barman, Krishnamurthy and Vaish~\cite{BKV18} use integral equilibria of such markets for indivisible goods: if the amount that an agent spends is at least the amount spent by any other agent, up to the price of one good, then the allocation is envy-free up to one good. Fisher markets have also been used for EFX when the goods take only two different values~\cite{GM23,LZ26}.
+
+In our timetables, too, every agent buys $b$ or $c$ according to the best value per unit of money, and the bundles have the same price up to the last good. For two types of goods, a compatible world is in fact an equilibrium for the budgets that are spent. The following points are different.
+\begin{itemize}
+\item \emph{Rationing.} The good $a$ is not sold to everybody who wants it at its price. Each agent gets at most one, and exactly $T$ agents do. A holder with $\alpha_l>\lambda_lD$ would like to spend more money on goods $a$. Instead she spends the rest on her second choice, and keeps a surplus $u_l$. So our states are not equilibria.
+\item \emph{Sensitivity to the last good.} For \EFXo{} it is not enough that the amounts spent are equal up to \emph{some} good; they have to be equal up to the \emph{cheapest} good in the eyes of every other agent. This is guaranteed by the clock, which buys the goods in the order of time, together with $D\ge E\ge1$.
+\item \emph{Indivisibility.} Roughly speaking, with divisible goods one could solve a critical event by splitting the purchases of one agent between $b$ and $c$, or by splitting a good $a$ between two agents. The events in \cref{sec:one,sec:exchange} are what remains of this in the indivisible setting, and most of the work in this paper is spent on them.
+\end{itemize}
+
+\subsection{Open problems}
+
+\paragraph{Four and more types.} Whether \EFXo{} allocations exist for $t\ge4$ types of goods is open, as far as we know. Our proof uses $t=3$ in several ways. After one type has been identified as contested, only one relative price is left, and a critical price is found by a connectedness argument on an interval. At this price two timetables differ for at most two agents. With four types there are at least two relative prices, and one would need a two-dimensional substitute for \cref{lem:pair}, with more
+complicated critical events. Moreover several types can be contested at the same time in more complicated ways. We do not know whether these are obstacles of the method or of the problem. For chores, three types already admit instances without EFX allocations~\cite{HT26}.
+
+\paragraph{Algorithms.} Our theorem is about existence. The proof uses limits for non-generic values and extremal choices, for example of the parameter $\theta$ in \cref{sec:path}. The prices at which critical events can occur form an explicit finite set, given by the values, and it is conceivable that the proof can be turned into an efficient algorithm. We have not analysed this, and in particular we do not claim a polynomial running time. For two types there are efficient algorithms~\cite{GMV23,DDIS26}.
+
+\paragraph{Efficiency.} For two types and positive valuations there are always EFX allocations that are Pareto optimal~\cite{DDIS26}. We do not know if this is true for three types. Our construction does not give any such guarantee, since the insertion procedure ignores efficiency.
+
+\paragraph{A simpler proof.} The proof for two types is short, and so is the treatment of one-agent events. The exchange of a token takes most of the space. It would be desirable to have a more uniform argument for it, perhaps one in which the cases in \cref{tab:cases} are instances of a single choice.

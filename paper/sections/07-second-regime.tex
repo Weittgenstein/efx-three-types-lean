@@ -1,0 +1,105 @@
+\section{The second regime}\label{sec:second}
+
+We now treat the situation of \cref{cor:remaining}~(ii): the world at price $F$ satisfies (P), and $N_c\ge|C|$. We use the sets $H$ and $C$
+from \cref{lem:first}. For $E>F$ the threshold $D$ may be smaller than $E$, and then the states of the timetable are no longer \EFXo. Therefore we change the timetable. In
+a first round each agent in $H$ receives a good $a$ and each agent in $C$ receives a good $c$, and \emph{all these goods are paid for with the same price $F$}, although a good $c$
+that is bought later costs $E$.
+
+\subsection{The modified timetable}
+
+The agents in $H\cup C$ are called \emph{winners}. Let $g_l$ be the good that the winner $l$ receives in the first round ($a$ or~$c$), and let
+$M_l=\max(\alpha_l,\rho_l)$ be its value for her. By \cref{lem:first},
+\begin{equation}\label{eq:M}
+ M_l\ge F\ \text{ for winners},\qquad \max(\alpha_l,\rho_l)<F\ \text{ for all other agents.}
+\end{equation}
+There remain $N_b$ goods $b$ and $N_c':=N_c-|C|\ge0$ goods $c$. For a price $E\ge F$ we use the following timetable. The agents who are not winners buy a good $b$ at the times $0,1,2,\dots$. A winner starts at time $F$.
+If $\rho_l<E$, she buys goods $b$, at the times $F,F+1,\dots$; if $\rho_l>E$, she buys goods $c$, at the times $F,F+E,F+2E,\dots$. If $\rho_l=E$, both are allowed. States and the conditions (P) and (Q) are defined as in
+\cref{sec:clocks}, with $N_c'$ in place of $N_c$. The first round is not counted here. For $t\ge0$ let
+\[ U_l(t)=\begin{cases} M_l+\lambda_l\pos{t-F} & \text{if $l$ is a winner},\\ t & \text{otherwise,}\end{cases}\qquad\text{where }\lambda_l=\max(1,\rho_l/E). \]
+We have $\lambda_l=1$ if $l$ is not a winner, and $U_l(t)\ge t$ for all $l$.
+
+\begin{lemma}\label{lem:level2}
+For $E\ge F$ every state at level $t$ of this timetable is \EFXo{}. More precisely, the owner $l$ of a bundle has utility at least $U_l(t)$, and $\tr lX\le U_l(t)$ for all agents $l$ and all bundles $X$ of the state.
+\end{lemma}
+\begin{proof}
+The first claim is clear from the definition, because $\rho_l=\lambda_lE$ if $l$ buys $c$. The bundles of a state are the following, where $g\in\{a,c\}$ is a good of the first round, whose value satisfies
+$V_l(g)\le M_l$ if $l$ is a winner, and $V_l(g)<F$ otherwise.
+
+\emph{Bundles $b^y$ with $y-1\le t$.} Here $\tr l{b^y}\le y-1\le t\le U_l(t)$.
+
+\emph{A single good $g$.} The trimmed value is $0$.
+
+\emph{Bundles $g\,b^y$ with $y\ge1$ and $F+y-1\le t$.} If a good $b$ is removed, the rest is worth $V_l(g)+y-1\le V_l(g)+t-F$,
+which is at most $U_l(t)$ in both cases. If $g$ is removed, the rest is worth $y\le t-F+1\le t$.
+
+\emph{Bundles $g\,c^x$ with $x\ge1$ and $F+E(x-1)\le t$.} For every agent $V_l(g)+\rho_l(x-1)\le U_l(t)$. For a winner this holds because $\rho_l\le\lambda_lE$, and for the
+others because $\rho_l<F\le E$ and $V_l(g)<F$. This settles the case that a good $c$ is removed. If $g$ is removed, the rest is worth $\rho_lx=\rho_l+\rho_l(x-1)$. This is at most $U_l(t)$ by the
+same computation, since $\rho_l\le M_l$ for winners and $\rho_l<F$ for the others.
+\end{proof}
+
+\begin{proposition}\label{prop:second}
+If the world at price $F$ satisfies \textup{(P)} and $N_c\ge|C|$, then there is a complete \EFXo{} allocation.
+\end{proposition}
+
+The proof takes up the rest of this section. At $E=F$ the modified timetable is the same as the one in \cref{lem:first}~(ii). Indeed there $D=F$, so the agents in $H$ start at time $F$, and the agents in $C$ buy
+their first good $c$ at time $0$ and the later ones at the times $F,2F,\dots$. So at $E=F$ condition (P) holds for the modified timetable. If $E>\max_l\rho_l$, then nobody buys goods $c$ after the first round, so $\tau_c(N_c'+1)=\infty$, and (P) does not hold.
+If at some price $E\ge F$ there is a compatible world, then \cref{lem:tri,lem:level2} give a complete \EFXo{} allocation. Otherwise \cref{lem:pair} gives a price $E$ and two
+worlds, one with (P) and one with (Q). They differ only in the type that is bought by one winner $j$, with $\rho_j=E$, since the numbers $\rho_l$ are different. As in the proof of \cref{lem:events} the
+world $S_1$ with (P) is the one in which $j$ buys $c$. In the world $S_2$ with (Q) she buys $b$.
+
+\subsection{The critical event}
+
+We take $j$ out, except that she keeps her first good $g_j$, and let the other agents buy one good after the other. Let $f$ and $w$ be the numbers of goods $b$ and $c$ that are left. We consider the condition
+\begin{equation}\label{eq:C2nd}
+ f+Ew\ge t-F .
+\end{equation}
+Since $\lambda_j=1$ and $\rho_j=E$, it says that $g_j$ and all the leftover goods satisfy $j$ at level $t$. As in the proof of \cref{prop:one}, with $s_j=F$, conditions (P) for $S_1$ and
+(Q) for $S_2$ imply that no agent wants to buy a good that is not there as long as \eqref{eq:C2nd} holds. Consider the last state in which \eqref{eq:C2nd} holds, and let $t$ be its level. We have $t\ge F$.
+
+\step{Case 1: equality, $f+Ew=t-F$.} Agent $j$ receives $X=g_jc^wb^f$. Every agent $l$ has $V_l(X)\le V_l(g_j)+\lambda_l(Ew+f)=V_l(g_j)+\lambda_l(t-F)\le U_l(t)$ by~\eqref{eq:M}, so nobody objects.
+
+\step{Case 2: a purchase of $b$.} Now $f\ge1$ and $f+Ew\ge t-F>f-1+Ew$, and $j$ again receives $X=g_jc^wb^f$. The other agents have their bundles at level $t$, before the purchase. Let $l$ be an agent.
+If a good $b$ is removed from $X$, the rest is worth $V_l(g_j)+\rho_lw+f-1\le V_l(g_j)+\lambda_l(f-1+Ew)<V_l(g_j)+\lambda_l(t-F)\leq U_l(t)$.
+A good $c$ is a cheapest good only if $\rho_l<1$. Then, if it is removed, the rest is worth $V_l(g_j)+\rho_l(w-1)+f\le V_l(g_j)+(f-1+Ew)+1-E$, and since $E\ge1$ and $\lambda_l=1$, this is again smaller than $U_l(t)$. If $g_j$ is removed, the rest is worth
+$\rho_lw+f\leq\lambda_l(f+Ew)<\lambda_l(t-F+1)$. If $l$ is not a winner, this is at most $t$. If $l$ is a winner, it is at most $U_l(t)=M_l+\lambda_l(t-F)$, because $M_l\ge\max(F,\rho_l)\ge\lambda_l$. So nobody objects to $X$.
+
+In both cases all goods have been handed out, and the allocation is \EFXo{} by \cref{lem:level2}.
+
+\step{Case 3: a purchase of $c$.} Here $w\ge1$ and $f+Ew\ge t-F>f+E(w-1)$, and some winner is about to buy a good $c$. So $t=F+kE$ for some integer $k\ge0$, and $f+E(w-1)<kE$ shows that
+$1\le w\le k$. Agent $j$ receives
+\[ W=g_jc^wb^q\qquad\text{with } q=\ceil{E(k-w)}\le f . \]
+So no good $c$ is left, and there remain $\Lambda=f-q<E$ goods $b$. Consider the winners on the $c$-side, except~$j$. Those who have made their purchase at time $t$ have a bundle $g\,c^{k+1}$; we call them \emph{served}. The others have a bundle
+$g\,c^k$; we call them \emph{unserved}. There is at least one unserved winner. Instead of the general insertion procedure
+we now simply go on with the timetable of $b$, for levels $t'\in[t,t+E)$:
+\begin{itemize}
+\item the agents who buy $b$ go on according to the timetable;
+\item an unserved winner has $g\,c^kb^{y}$ with $y=\ceil{t'-t}$ (goods $b$ at the times $t,t+1,\dots$);
+\item agent $j$ has $g_jc^wb^{q'}$ with $q'=\ceil{t'-F-Ew}$;
+\item the served winners do not get anything.
+\end{itemize}
+As before, goods that are due exactly at time $t'$ may or may not have been bought. When $t'$ approaches $t+E$, a single unserved winner alone has bought $\ceil E\ge E>\Lambda$ goods. So at some
+$t'\in[t,t+E)$ all the goods have been handed out. It remains to show that the allocation is \EFXo.
+
+\begin{lemma}\label{lem:level3}
+Let $U'_l=U_l(t)+(t'-t)$. In every such state each agent $l$ has utility at least $U'_l$ and $\tr lX\le U_l'$ for every bundle $X$.
+\end{lemma}
+\begin{proof}
+\emph{Utilities.} A served winner has $M_l+\rho_l(k+1)=U_l(t)+\rho_l>U_l(t)+E>U'_l$. For an unserved winner and for $j$ the claim is clear, since
+$\rho_l=\lambda_lE$ and $t-F=kE$. The other agents have $\lambda_l=1$ and follow the timetable.
+
+\emph{Bundles.} Let $l$ be an agent. We have $U'_l\ge t'$. The bundles $b^y$, $g\,b^y$ of the agents who buy $b$ are treated as in the proof of \cref{lem:level2}, with $t'$ in place of $t$. The bundle $g\,c^{k+1}$ of a
+served winner occurs in a state at level $t$, so $\tr l{gc^{k+1}}\le U_l(t)$, and the same holds for $g\,c^k$.
+
+\emph{Unserved winners:} $X=g\,c^kb^y$ with $y\ge1$ and $y-1\le t'-t$. We have $V_l(g)+\rho_lk\le U_l(t)$: for winners this holds since $\rho_lk\le\lambda_lEk$, and for the others since $V_l(g)+\rho_lk<F+Ek=t$. If a good
+$b$ is removed, the rest is worth $V_l(g)+\rho_lk+y-1\le U'_l$. If a good $c$ with $\rho_l<1$ is removed, the rest is worth
+\[ V_l(g)+\rho_l(k-1)+y\le V_l(g)+E(k-1)+1+(t'-t)\le V_l(g)+Ek+(t'-t)\le U'_l . \]
+If $g$ is removed, the rest is worth $\rho_lk+y\le\rho_lk+1+(t'-t)$, which is at most $U'_l$ because $1\le F\le M_l$ for winners, and $\rho_lk+1\le Ek+F=t$ for the others.
+
+\emph{Agent $j$:} $W'=g_jc^wb^{q'}$ with $1\le w\le k$. If $q'=0$, then as in \cref{lem:level2} $\tr l{W'}\le U_l(t)$, because $g_jc^w$ with $w\le k$ occurs in a state at a level $\leq t$. Let $q'\ge1$. Then $q'-1\le t'-F-Ew$. If a good $b$ is removed, the rest is
+worth at most $V_l(g_j)+\rho_lw+t'-F-Ew$. For $\rho_l\le E$ this is at most $V_l(g_j)+t'-F\le U'_l$. For $\rho_l>E$ the agent is a winner, and $(\rho_l-E)w\le(\rho_l-E)k$, so the rest is worth at most
+\[ V_l(g_j)+(\rho_l-E)k+t'-F=V_l(g_j)+\rho_lk+(t'-t)\le U'_l . \]
+If a good $c$ with $\rho_l<1$ is removed, the rest is worth at most $V_l(g_j)+\rho_l(w-1)+1+t'-F-Ew\le V_l(g_j)+(t'-F)+1-E\le U'_l$. If $g_j$ is removed, the rest is worth at most $\rho_lw+1+t'-F-Ew$. This is estimated like
+the case of a good $b$, with $V_l(g_j)$ replaced by $1$, and $1\le F$, $1\le M_l$.
+\end{proof}
+
+This finishes the proof of \cref{prop:second}.\qed

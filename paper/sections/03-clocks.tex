@@ -1,0 +1,228 @@
+\section{Prices and clocks}\label{sec:clocks}
+
+In this section we define the timetables, show that all their states are \EFXo, and explain what happens when the price
+changes. We allow $T=0$; then there are only two types, $b$ and $c$, and everything concerning tokens is void.
+
+\subsection{Prices, bids and tokens}
+
+A good $b$ has price $1$ and a good $c$ has price $E\ge1$. For an agent $l$ let
+\[ \lambda_l=\max(1,\rho_l/E),\qquad \beta_l=\alpha_l/\lambda_l=\min(\alpha_l,\,E\alpha_l/\rho_l). \]
+So $\lambda_l$ is the best value per unit of money that $l$ can get from $b$ and $c$, and $\beta_l$, her \emph{bid},
+is the price up to which a good $a$ is at least as good a deal. If $T\ge1$, let $D$ be the $T$-th largest bid, and use $D$
+as the price of a good $a$. The \emph{surplus} of agent $l$ is
+\[ u_l=\pos{\alpha_l-\lambda_lD}, \qquad\text{and}\qquad u_l=0\ \text{ if } T=0 . \]
+
+\begin{definition}\label{def:world}
+A \emph{world} at price $E$ consists of
+\begin{itemize}
+\item a \emph{side}, $b$ or $c$, for every agent $l$, where the $b$-side is allowed if $\rho_l\le E$ and the $c$-side is
+ allowed if $\rho_l\ge E$;
+\item a set of $T$ agents, the \emph{holders}, such that $\beta_l\ge D$ for every holder $l$ and $\beta_l\le D$ for all
+ other agents.
+\end{itemize}
+Each agent has a \emph{position}, which is determined by a starting time (it is $D$ for a holder and $0$ for the others)
+and by the type she buys. The positions are called $b$-token, $c$-token (for holders), $b$-stack and $c$-stack (for the others). In the
+timetable of the world, a position with starting time $s$ buys goods of unit price $p$ at the times
+$s,\,s+p,\,s+2p,\dots$, and a holder has one good $a$ in addition. A \emph{state at level $t\ge0$} assigns to every
+position a number $k$ of goods bought such that
+\begin{equation}\label{eq:state}
+ t\le s+pk\qquad\text{and}\qquad s+p(k-1)\le t\ \text{ if } k\ge1 .
+\end{equation}
+\end{definition}
+
+So at level $t$ everything that was due before time $t$ has been bought and nothing has been bought that is due later;
+goods that are due exactly at time $t$ may or may not have been bought. In a state at level $t$ the bundles are
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+position & bundle & number of goods bought & price of the bundle\\
+\midrule
+$b$-stack & $b^{y}$ & $y-1\le t\le y$ & $y$\\
+$c$-stack & $c^{x}$ & $E(x-1)\le t\le Ex$ & $Ex$\\
+$b$-token & $a\,b^{y}$ & $D+y-1\le t\le D+y$ & $D+y$\\
+$c$-token & $a\,c^{x}$ & $D+E(x-1)\le t\le D+Ex$ & $D+Ex$\\
+\bottomrule
+\end{tabular}
+\end{center}
+where the left inequality is only required if at least one good has been bought. Before time $D$ the bundle of a holder is the single good $a$. The \emph{price} of a bundle is
+$\pi(a^sc^xb^q)=sD+xE+q$, and by~\eqref{eq:state}, all bundles in a state at level $t$ have price at least $t$. We set
+\[ U_l(t)=\lambda_lt+u_l . \]
+
+\begin{lemma}\label{lem:price}
+Let $D,E\ge1$ and let $X$ be a bundle with at most one good $a$. Then
+$V_l(X)\le\lambda_l\pi(X)+u_l$, and if a good of price $p$ is removed from $X$, then the rest is worth at most
+$\lambda_l(\pi(X)-p)+u_l$ to $l$. In particular $\tr l{X}\le\lambda_l(\pi(X)-1)+u_l$ if $X\neq\emptyset$.
+\end{lemma}
+\begin{proof}
+We have $\alpha_l\le\lambda_lD+u_l$, $\rho_l\le\lambda_lE$ and $1\le\lambda_l$. Add these inequalities over
+the goods of the bundle. All prices are at least $1$.
+\end{proof}
+
+\begin{lemma}[Every state is \EFXo]\label{lem:level}
+Let $E\ge1$, and let $T=0$ or $D\ge E$. In every state at level $t$ of a world at price $E$, the owner $l$ of a bundle $X$ has utility
+exactly $\lambda_l\pi(X)+u_l\ge U_l(t)$, and $\tr l{X}\le U_l(t)$ for every bundle $X$ and every agent
+$l$. So the state is an \EFXo{} allocation of the goods it contains.
+\end{lemma}
+\begin{proof}
+An agent on the $b$-side has $\lambda_l=1$, and an agent on the $c$-side has $\lambda_l=\rho_l/E$. A holder has
+$\alpha_l=\lambda_lD+u_l$ because $\beta_l\ge D$, and the other agents have $u_l=0$. So every owner gets value $\lambda_l$
+for each unit of money, plus $u_l$, and the price of the bundle is at least $t$.
+
+For the second claim it suffices, by \cref{lem:price}, that after the removal of any good the price of the rest is at most $t$.
+Let $p\le E$ be the unit price and $k$ the number of goods bought by the position with bundle $X$. If $k=0$, then $X$ is empty or a single good
+$a$. If $k\ge1$, removing a bought good leaves price $s+p(k-1)\le t$. Removing the good $a$ of a holder leaves price
+$pk\le t-D+p\le t-D+E\le t$.
+\end{proof}
+
+\begin{example}\label{ex:running}
+We use the following instance with four agents and one good $a$ (so $T=1$) to illustrate the definitions.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+agent & 1 & 2 & 3 & 4\\
+\midrule
+$\alpha_l$ (value of $a$) & $5$ & $3$ & $4$ & $5/2$\\
+$\rho_l$ (value of $c$) & $1/2$ & $4/5$ & $3$ & $12/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At price $E=5/2$ only agent~3 is on the $c$-side; her value per unit of money is $\lambda_3=6/5$. The
+bids are $5$, $3$, $10/3$ and $5/2$, so agent~1 is the holder and $D=5$. \Cref{fig:clock} shows the timetable. If there
+are $N_b=8$ goods $b$ and $N_c=2$ goods $c$, then at level $t=3$ all of them have been handed out, and the bundles
+$a$, $b^4$, $c^2$, $b^4$ form a complete \EFXo{} allocation.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=0.78cm,>=Stealth]
+ \foreach \y/\n/\d in {4/1/{$b$-token},3/2/{$b$-stack},2/3/{$c$-stack},1/4/{$b$-stack}}
+  {\draw[gray!60] (0,\y) -- (7.0,\y); \node[left,font=\small] at (-0.35,\y) {agent \n\ (\d)};}
+ \draw[very thick,gray!55] (0,4) -- (5,4);
+ \node[font=\small,fill=white,inner sep=1.5pt] at (1.55,4) {has $a$, pauses until $D=5$};
+ \foreach \x in {5,6} \node[circle,draw=blue!60!black,fill=white,inner sep=1.4pt,font=\scriptsize] at (\x,4) {$b$};
+ \foreach \y in {3,1} {
+  \foreach \x in {0,1,2,3} \node[circle,draw=blue!60!black,fill=blue!22,inner sep=1.4pt,font=\scriptsize] at (\x,\y) {$b$};
+  \foreach \x in {4,5,6} \node[circle,draw=blue!60!black,fill=white,inner sep=1.4pt,font=\scriptsize] at (\x,\y) {$b$};}
+ \foreach \x in {0,2.5} \node[rectangle,draw=red!65!black,fill=red!18,inner sep=2.4pt,font=\scriptsize] at (\x,2) {$c$};
+ \foreach \x in {5} \node[rectangle,draw=red!65!black,fill=white,inner sep=2.4pt,font=\scriptsize] at (\x,2) {$c$};
+ \draw[dashed,thick] (3.25,0.35) -- (3.25,4.6);
+ \node[font=\small,above] at (3.25,4.6) {after the purchases at time $3$};
+ \draw[->] (0,0.35) -- (7.2,0.35) node[right,font=\small] {time};
+ \foreach \x in {0,1,...,6} {\draw (\x,0.42) -- (\x,0.28); \node[below,font=\scriptsize] at (\x,0.28) {\x};}
+\end{tikzpicture}
+\caption{The timetable of \cref{ex:running} at price $E=5/2$. Shaded goods have been bought when the purchases at time $3$ are
+done: eight goods $b$ and two goods $c$. The next good $b$ is due at time $4$, the next good $c$ at time $5$.}
+\label{fig:clock}
+\end{figure}
+
+\subsection{Which type runs out first?}\label{sec:trichotomy}
+
+Let $\tau_b(k)$ be the time at which the $k$-th good $b$ is bought in the timetable of a given world, counting goods that are due at the same time one by one, and
+similarly $\tau_c(k)$. We set $\tau_b(0)=\tau_c(0)=-\infty$, and $\tau_b(k)=\infty$ for $k\ge1$ if nobody buys $b$, and similarly for $c$. The
+stock of $b$ consists of $N_b$ goods, so exactly this number of goods $b$ is out during the interval
+$[\tau_b(N_b),\tau_b(N_b+1)]$. The two stocks can be used up together if the corresponding intervals for $b$ and $c$
+intersect. We distinguish the following cases:
+\begin{align*}
+ (\mathrm P)&\quad \tau_b(N_b)>\tau_c(N_c+1) && \text{($c$ runs out first),}\\
+ (\mathrm Q)&\quad \tau_c(N_c)>\tau_b(N_b+1) && \text{($b$ runs out first),}
+\end{align*}
+and we call the world \emph{compatible} if neither (P) nor (Q) holds.
+
+\begin{lemma}\label{lem:tri}
+\textup{(P)} and \textup{(Q)} exclude each other. If a world is compatible, then its timetable has a state in which exactly $N_b$ goods $b$ and
+$N_c$ goods $c$ have been bought. So if the world has price $E\ge1$, and $T=0$ or $D\ge E$, a compatible world yields a complete \EFXo{} allocation.
+\end{lemma}
+\begin{proof}
+(P) and (Q) together would give $\tau_b(N_b)>\tau_c(N_c+1)\ge\tau_c(N_c)>\tau_b(N_b+1)\ge\tau_b(N_b)$. If the world is
+compatible, let $t=\max(\tau_b(N_b),\tau_c(N_c),0)$. This is finite: if, say, $\tau_c(N_c)=\infty$, then somebody buys $b$, so
+$\tau_b(N_b+1)<\infty$ and (Q) holds. Since $\tau_b(N_b)\le\tau_b(N_b+1)$ and $\tau_c(N_c)\le\tau_b(N_b+1)$, we have
+$t\le\tau_b(N_b+1)$, and similarly $t\le\tau_c(N_c+1)$. So the first $N_b$ purchases of $b$ and the first $N_c$ purchases
+of $c$ form a state at level $t$. The last claim follows from \cref{lem:level}.
+\end{proof}
+
+We will also use the following obvious remark: if a state at level $t$ contains at least $k$ goods $b$, then
+$\tau_b(k)\le t$, and if it contains at most $k$ goods $b$, then $\tau_b(k+1)\ge t$. The same holds for $c$.
+
+\subsection{Critical prices}\label{sec:critical}
+
+We now vary the price. The next lemma is stated for a general parameter $E$ because it will be used for several
+kinds of timetables.
+
+\begin{lemma}[Critical pair]\label{lem:pair}
+Let $I=[E_0,E_1]$ be an interval and $\mathcal S$ a finite set of worlds. Suppose that every $S\in\mathcal S$ is
+\emph{admissible} on a closed set $I_S\subseteq I$, that these sets cover $I$, and that on $I_S$ the starting times and the
+\textup(positive\textup) unit prices of the positions of $S$ are continuous functions of $E$. Assume that some world admissible at $E_0$ satisfies \textup{(P)}, that
+some world admissible at $E_1$ satisfies \textup{(Q)}, and that no $S\in\mathcal S$ is compatible at any $E\in I_S$. Then there are $E\in I$ and worlds
+$S_1,S_2\in\mathcal S$, both admissible at $E$, such that at $E$ the world $S_1$ satisfies \textup{(P)} and $S_2$ satisfies \textup{(Q)}.
+\end{lemma}
+\begin{proof}
+Fix $S$. The time $\tau_b(k)$ is the $k$-th smallest of finitely many continuous functions of $E\in I_S$, or constant, and the same is true for
+$\tau_c(k)$. So the sets $\mathcal P_S,\mathcal Q_S\subseteq I_S$ of parameters where $S$ satisfies (P) and (Q) are
+relatively open in $I_S$. As $S$ is never compatible, they are complements of each other in $I_S$, so they are also
+closed. Hence $\mathcal P=\bigcup_S\mathcal P_S$ and $\mathcal Q=\bigcup_S\mathcal Q_S$ are closed sets that cover
+$I$, with $E_0\in\mathcal P$ and $E_1\in\mathcal Q$. Since $I$ is connected, there is an $E\in\mathcal P\cap\mathcal Q$.
+\end{proof}
+
+For the worlds of \cref{def:world}, a world is admissible at the prices at which it satisfies the conditions of the definition. These sets are closed and cover all prices, and
+the bids and their $T$-th largest value $D$ are continuous functions of $E$. So \cref{lem:pair} applies. The next
+lemma describes the two worlds that it produces.
+
+\begin{lemma}[Critical events]\label{lem:events}
+Let $S_1$ and $S_2$ be worlds at the same price $E\geq 1$ such that $S_1$ satisfies \textup{(P)} and $S_2$ satisfies \textup{(Q)}. Then one of the following
+holds, and all agents who are not mentioned have the same position in $S_1$ and $S_2$.
+\begin{description}[leftmargin=1.2em]
+\item[One-agent event.] There is an agent $j$ with $\rho_j=E$ who buys $c$ in $S_1$ and $b$ in $S_2$; she is a holder in both worlds or in none of them.
+\item[Exchange event.] There are agents $i_0$ and $l_0$ with $\rho_{i_0}<E<\rho_{l_0}$ and
+ $\beta_{i_0}=\beta_{l_0}=D$. In $S_1$ agent $i_0$ has a $b$-token and $l_0$ a $c$-stack; in $S_2$ agent $i_0$ has a
+ $b$-stack and $l_0$ a $c$-token.
+\end{description}
+\end{lemma}
+\begin{proof}
+The worlds are different by \cref{lem:tri}. If the sides of an agent $j$ differ, then $\rho_j=E$, and by~\eqref{eq:gen} there is at most one such
+agent. If the sets of holders differ, then at least two agents have bid $D$. The bid of an agent who may be on the $b$-side is $\alpha_l$,
+and the bid of an agent who may be on the $c$-side is $E\alpha_l/\rho_l$. By~\eqref{eq:gen} two agents with the same bid
+cannot both be allowed on the $b$-side, nor both on the $c$-side. So exactly two agents $i_0,l_0$ have bid $D$, and
+$\rho_{i_0}<E<\rho_{l_0}$. Then $E=\alpha_{i_0}\rho_{l_0}/\alpha_{l_0}$, and by the last condition in~\eqref{eq:gen} no agent has
+$\rho_j=E$. So either exactly one agent changes sides, or $i_0$ and $l_0$ exchange a token, and not both.
+
+It remains to see which of the two worlds is $S_1$. Let $S'$ be the world in which $j$ buys $b$, or in which $l_0$ has the token, and let $S''$ be
+the other one. If we pass from $S'$ to $S''$, no purchase of $c$ becomes later and no purchase of $b$ becomes
+earlier: agent $j$ stops buying $b$ and buys $c$ instead, or agent $i_0$ starts buying $b$ at time $D$
+instead of $0$ and $l_0$ starts buying $c$ at time $0$ instead of $D$. So if $S'$ satisfies (P), then $S''$ satisfies (P) as well. As one of the worlds
+satisfies (P) and the other one (Q), we have $S_1=S''$ and $S_2=S'$.
+\end{proof}
+
+\begin{example}\label{ex:critical}
+Consider the instance of \cref{ex:running} with $N_b=9$ and $N_c=3$. For $1<E<3$ agent~1 is the holder and $D=5$. If $E<12/5$, then
+agents~3 and~4 buy $c$; the third and the fourth good $c$ are both due at time $E$, but the ninth good $b$ is only due at
+time $6$, so $c$ runs out first. If $12/5<E<3$, then agent~4 buys $b$; now the ninth and the tenth good $b$ are due at time $4$,
+but the third good $c$ is only due at time $2E>4$, so $b$ runs out first. The critical price is $E=12/5$, with a
+one-agent event for $j=4$; see \cref{fig:critical}. We solve this event in \cref{ex:solved}.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=3.9cm,y=0.52cm,>=Stealth]
+ \draw[->] (1,0) -- (3.2,0) node[right,font=\small] {price $E$};
+ \draw[->] (1,0) -- (1,9.6) node[above,font=\small] {time};
+ \foreach \x/\l in {1.5/{3/2},2/2,2.4/{12/5},3/3} {\draw (\x,0.1) -- (\x,-0.1); \node[below,font=\scriptsize] at (\x,-0.15) {$\l$};}
+ \foreach \y in {2,4,6,8} {\draw (1.012,\y) -- (0.988,\y); \node[left,font=\scriptsize] at (0.985,\y) {\y};}
+ \fill[blue!18] (1,6) rectangle (2.4,7);
+ \draw[blue!60!black,thick] (1,6) -- (2.4,6) (1,7) -- (2.4,7);
+ \draw[red!65!black,very thick] (1,1) -- (2.4,2.4);
+ \draw[blue!60!black,very thick] (2.4,4) -- (3,4);
+ \fill[red!14] (2.4,4.8) -- (3,6) -- (3,9) -- (2.4,7.2) -- cycle;
+ \draw[red!65!black,thick] (2.4,4.8) -- (3,6) (2.4,7.2) -- (3,9);
+ \draw[dashed] (2.4,0) -- (2.4,9.2);
+ \node[font=\small,blue!50!black] at (1.62,6.5) {exactly $9$ goods $b$ out};
+ \node[font=\small,red!55!black,align=center] at (1.86,1.05) {exactly $3$ goods $c$ out};
+ \node[font=\small,red!55!black] at (2.71,6.7) {$3$ goods $c$};
+ \node[font=\small,blue!50!black] at (2.71,3.4) {$9$ goods $b$};
+ \node[font=\small] at (1.7,8.6) {(P): $c$ runs out first};
+ \node[font=\small,anchor=west] at (2.44,1.6) {(Q): $b$ runs out first};
+\end{tikzpicture}
+\caption{The time intervals $[\tau_b(9),\tau_b(10)]$ and $[\tau_c(3),\tau_c(4)]$ in \cref{ex:critical} as functions of
+the price. Two of them are single points. A price would be compatible if the two intervals met. At $E=12/5$ both jump, because agent~4 stops
+buying $c$ and starts buying $b$.}
+\label{fig:critical}
+\end{figure}

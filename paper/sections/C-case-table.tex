@@ -1,0 +1,114 @@
+\section{The cases of an exchange event}\label{app:table}
+
+In this appendix we prove \cref{prop:exchange}, assuming \cref{prop:K1,prop:K2b,prop:last}. We use the notation of \cref{sec:exchange}; $l$ always denotes an agent on the $c$-side and $g$ an agent on the $b$-side. We begin with the question who can object to the bundle $W$ of window~1.
+
+\begin{lemma}\label{lem:valid}
+Suppose that $\Cone$ and \eqref{eq:H2} hold, and that one of the two alternatives in \cref{prop:K1} is satisfied. Then
+\begin{equation}\label{eq:poorH2}
+ h+\rho_i(w-1)\le U_i(t)\qquad\text{for all poor agents } i,
+\end{equation}
+and only flexible agents can object to the bundle $W=c^wb^p$ of window~1. If \eqref{eq:H3} holds, a flexible agent $g$ objects if and only if $p\ge1$ and $\rho_gw+p-1>U_g(t)$.
+\end{lemma}
+\begin{proof}
+Let $i$ be poor. If \eqref{eq:H3} holds, then, since $f+\rho_iv=h+\by+\rho_i(w-\bx)$,
+\[ h+\rho_i(w-1)\le U_i(t)+\rho_i(\bx-1)-\by\le U_i(t) \]
+by \eqref{eq:counts}. In the second alternative we get in the same way $h+\rho_i(w-1)\le U_i(t)+\rho_i\bx-\by$. We have to show $\rho_i\bx\le\by$, and we may assume $\bx\ge1$. The virtual purchase of $c$ is the last one at any given time, and the next purchase at time $t$ belongs to a common agent. So the last virtual
+purchase of $c$ happened before time $t$, that is, $D+E(\bx-1)<t$, and hence $\by\ge t-D>E(\bx-1)\ge\bx-1$. Since $\by$ and $\bx$ are integers, $\by\ge\bx\ge\rho_i\bx$. This proves \eqref{eq:poorH2}.
+
+By \cref{lem:short}~(iii) $w\ge1$, so $W$ contains a good $c$. For a poor agent $i$ the cheapest good of $W$ is $c$, and $\tr iW=\rho_i(w-1)+p\le\rho_i(w-1)+h\le U_i(t)$. For an agent $l$ on the $c$-side the cheapest good is $b$ if there is one. If $p\ge1$, then
+$p-1<U_\kappa(t)-\rho_\kappa w\le U_l(t)-\rho_lw$ by the choice of $\kappa$, so $\tr lW=\rho_lw+p-1<U_l(t)$. If $p=0$, then $\tr lW=\rho_l(w-1)\le U_l(t)$ by \eqref{eq:H2}.
+
+Let $g$ be flexible. If $p\ge1$, then $\tr gW=\rho_gw+p-1$. If $p=0$ and \eqref{eq:H3} holds, then $\tr gW=\rho_g(w-1)\le U_g(t)-f+\rho_g(\bx-1)\le U_g(t)$, since $f\ge\by\ge\rho_g(\bx-1)$.
+\end{proof}
+
+We will use the following remark without further mention. Suppose that $\Cone$ holds at some moment. Then $h\ge0$ and $w\ge1$ and $v\geq0$ by \cref{lem:short}, and also $f\ge h\ge0$. So if $\Conem$ does not hold at this moment, or ends tightly at it, then \eqref{eq:H2} holds; and if $\Ctwo$ does not hold at this moment, or ends tightly at it, then
+\eqref{eq:H3} holds.
+
+\begin{proofof}{\cref{prop:exchange}}
+Let $m_1$ and $m_2$ be the last moments at which $\Conem$ and $\Ctwo$ hold, respectively. In both cases let $t$ be the level.
+
+\step{Case A: $m_2$ is earlier than $m_1$.} Let $f_0,h_0,w_0,v_0,\by_0$ be the numbers at the moment $m_1$. We use window~1 at the moment $m_1$ if $\Conem$ ends tightly, and right after the purchase that destroys $\Conem$ otherwise. Let $f,h,w,v,\by$ be the numbers at the moment of
+the window. A virtual purchase of $c$ does not affect $\Conem$, so $\bx$ is the same at both moments.
+
+\emph{$\Cone$ holds.} Let $l_1$ be an agent with $h_0+\rho_{l_1}(w_0-1)\ge U_{l_1}(t)$. If $\Conem$ ends tightly, there is nothing to show. If it is destroyed by a purchase of $b$, for a common agent or for the virtual token, then $h=h_0-1\ge0$ by \cref{lem:short}, $w=w_0$ and
+$h+\rho_{l_1}w=h_0+\rho_{l_1}(w_0-1)+\rho_{l_1}-1>U_{l_1}(t)$. If it is destroyed by a purchase of $c$, then $h=h_0$, $w=w_0-1$ and $h+\rho_{l_1}w\ge U_{l_1}(t)$.
+
+So \eqref{eq:H2} and \eqref{eq:H3} hold by the remark above, because $\Ctwo$ does not hold any more. At the moment $m_1$ condition $\Cone$ holds as well and $\Ctwo$ does not, so
+\begin{equation}\label{eq:A1}
+ f_0+\rho_gv_0<U_g(t)\qquad\text{for all } g .
+\end{equation}
+
+\emph{The window is valid.} By \cref{lem:valid} we only have to consider a flexible agent $g$ in the case $p\ge1$. If $\Conem$ ends tightly or is destroyed by a purchase of $b$, then $w=w_0$ and
+$p-1<U_\kappa(t)-\rho_\kappa w\le U_{l_1}(t)-\rho_{l_1}w_0\le h_0-\rho_{l_1}<h_0-E$. Since $h_0+\rho_gw_0=f_0+\rho_gv_0+\rho_g\bx-\by_0$, we get from \eqref{eq:A1} and \eqref{eq:counts}
+\[ \rho_gw+p-1<U_g(t)+\rho_g\bx-\by_0-E<U_g(t)+\rho_g(\bx-1)-\by_0\le U_g(t). \]
+If $\Conem$ is destroyed by a purchase of $c$, then $w=w_0-1$ and $p\le h=h_0$, so
+\[ \rho_gw+p-1\le h_0+\rho_gw_0-\rho_g-1<U_g(t)+\rho_g(\bx-1)-\by_0-1<U_g(t). \]
+So $g$ does not object, and \cref{prop:K1} applies.
+
+\step{Case A$'$: $m_1=m_2$, and $\Conem$ and $\Ctwo$ are destroyed by the same purchase of a good $c$.} The virtual purchases of $c$ do not affect $\Conem$, so a common agent buys a good $c$. Let $f,h,w,v$ be the numbers after the purchase. As in case~A, $\Cone$ holds after the purchase, and so do \eqref{eq:H2} and \eqref{eq:H3}. If
+window~1 is valid after the purchase, we use it. Otherwise by \cref{lem:valid} there is a flexible agent $g$ with
+\begin{equation}\label{eq:inv}
+ U_g(t)-\rho_gw<p-1<U_\kappa(t)-\rho_\kappa w\le U_l(t)-\rho_lw\qquad\text{for all } l .
+\end{equation}
+If $\bx=0$, then $v=w$ and \eqref{eq:H3} gives $\rho_gw+p-1\le\rho_gw+f-1<U_g(t)$, a contradiction. So $\bx\ge1$. We use window~2 \emph{before} the purchase. There $\Ctwo$ holds and a good $c$ is due, and the number of goods $c$ that are left for this window is $v_0=v+1=w+1-\bx$, which is at least $1$ by \cref{lem:short}. Condition
+\eqref{eq:H4} for the moment before the purchase is the same as \eqref{eq:H3} after the purchase. Finally, $(\beta)$ holds because, by \eqref{eq:inv},
+\begin{align*}
+ U_l(t)-\rho_lv_0&=U_l(t)-\rho_lw+\rho_l(\bx-1)>U_g(t)-\rho_gw+\rho_g(\bx-1)\\
+ &=U_g(t)-\rho_gv_0\ge U_\gamma(t)-\rho_\gamma v_0 .
+\end{align*}
+So \cref{prop:K2b} applies.
+
+\step{Case B: all other cases.} Then either $m_1$ is earlier than $m_2$, or $m_1=m_2$ and both conditions end tightly, or $m_1=m_2$ and both are destroyed by the same purchase of a good $b$. (Whether a condition ends tightly or is destroyed only depends on whether a purchase is due at its last moment.) From now on let
+$f,h,w,v,\by,\bx$ be the numbers at the moment $m_2$.
+
+\step{B1: $\Ctwo$ ends tightly.} Then \eqref{eq:H3} holds, with equality for some agent $\gamma$. We consider window~3 with this $\gamma$. An agent $g$ on the $b$-side does not object, because $V_g(c^vb^f)=f+\rho_gv\le U_g(t)$. So suppose that an agent $l$ on the $c$-side objects. If $f=0$, then $h\le0$ and $V_l(c^vb^f)\le\rho_lw<U_l(t)$ by
+\cref{lem:PQ}, a contradiction. So $f\ge1$, and for $l$ a good $b$ is the cheapest good, that is,
+\begin{equation}\label{eq:obj}
+ f-1+\rho_lv>U_l(t).
+\end{equation}
+Using $f=h+\by$, $v=w-\bx$ and \eqref{eq:counts} we get
+\begin{equation}\label{eq:obj2}
+ h+\rho_lw=f+\rho_lv+\rho_l\bx-\by>U_l(t)+1+\rho_l\bx-\by\ge U_l(t).
+\end{equation}
+By \cref{lem:PQ}~(i) this implies $h\ge1$. So $\Cone$ holds at the moment $m_2$. By the remark \eqref{eq:H2} holds as well, and we can use window~1 at the same moment if it is valid. Let $g$ be flexible and $p\ge1$. By the choice of $\kappa$ and \eqref{eq:obj}
+\begin{equation}\label{eq:pbound}
+ p-1<U_l(t)-\rho_lw<f-1+\rho_lv-\rho_lw=f-1-\rho_l\bx\le f-1-\rho_g\bx ,
+\end{equation}
+so $\rho_gw+p-1<f-1+\rho_gv<U_g(t)$ by \eqref{eq:H3}, and $g$ does not object.
+
+\step{B2: $\Ctwo$ is destroyed by a common agent who buys $c$.} By \cref{lem:short} $v\ge1$. After the purchase $\Ctwo$ does not hold, although $f\ge0$ and $v-1\ge0$. So \eqref{eq:H4} holds at the moment $m_2$. If $\Cone$ does not hold at this moment, we use window~2 with~$(\alpha)$. Suppose that $\Cone$ holds. Since $\Conem$ has ended before, \eqref{eq:H2} holds. If window~1
+is valid at the moment $m_2$, we can use it by the second alternative in \cref{prop:K1}. If it is not valid, then by \cref{lem:valid} a flexible agent $g$ objects. We show that $(\beta)$ holds; then we use window~2.
+
+If $p\ge1$, then \eqref{eq:inv} holds. Adding $\rho_g\bx\le\rho_l\bx$ we get $U_g(t)-\rho_gv<U_l(t)-\rho_lv$ for all $l$, and this implies $(\beta)$. If $p=0$, then $g$ objects because $\rho_g(w-1)>U_g(t)$. By \eqref{eq:H4} $\rho_g(v-1)\le U_g(t)$, so $v<w$ and $\bx\ge1$. By \eqref{eq:H2} we have
+$U_l(t)\ge\rho_l(w-1)$ and therefore
+\[ U_l(t)-\rho_lv\ge\rho_l(\bx-1)\ge\rho_g(\bx-1)=\rho_g(w-1)-\rho_gv>U_g(t)-\rho_gv\qquad\text{for all } l, \]
+which implies $(\beta)$.
+
+\step{B3: $\Ctwo$ is destroyed by the virtual purchase of $c$.} Again $v\ge1$, and \eqref{eq:H4} holds at the moment $m_2$. The purchase does not change $h$ and $w$, so it does not affect $\Cone$ and $\Conem$. If $\Cone$ does not hold, we use window~2 with $(\alpha)$ at the moment $m_2$. If $\Cone$ holds, then after the purchase $\Cone$, \eqref{eq:H2} and \eqref{eq:H3} hold. If window~1 is valid after the purchase, we use it. Otherwise by
+\cref{lem:valid} we have \eqref{eq:inv} for some flexible $g$. The numbers in \eqref{eq:inv} are not affected by the purchase, so we can add $\rho_g\bx\le\rho_l\bx$ with the value of $\bx$ at the moment $m_2$. As in B2 we obtain $(\beta)$ and use window~2 at the moment $m_2$.
+
+\step{B4: $\Ctwo$ is destroyed by a purchase of $b$.} The virtual purchases of $b$ do not affect $\Ctwo$, so a common agent buys $b$. By \cref{lem:short} $f\ge1$. After the purchase $\Ctwo$ does not hold, so
+\begin{equation}\label{eq:B4}
+ f-1+\rho_gv<U_g(t)\qquad\text{for all } g .
+\end{equation}
+Also $\Conem$ does not hold after the purchase. We consider window~3 at the moment $m_2$, before the purchase. Flexible agents do not object by \eqref{eq:B4}.
+
+\emph{Suppose that an agent $l$ on the $c$-side objects.} Then \eqref{eq:obj} holds, and as in B1 we obtain \eqref{eq:obj2}, $h\ge1$ and $\Cone$ at the moment $m_2$.
+
+First suppose that $\Cone$ still holds after the purchase. We use window~1 after the purchase. There the numbers of goods $b$ are $f-1$ and $h-1$, and \eqref{eq:H2} and \eqref{eq:H3} hold because $\Conem$ and $\Ctwo$ do not hold any more. The window is valid: let $p\ge1$ be the number for this window. The first two inequalities in \eqref{eq:pbound} do not depend on
+the purchase, so $\rho_gw+p-1<f-1+\rho_gv<U_g(t)$ for flexible agents $g$ by \eqref{eq:B4}.
+
+Now suppose that $\Cone$ does not hold after the purchase. As $h-1\ge0$, this means
+\begin{equation}\label{eq:C1fails}
+ h-1+\rho_{l'}w<U_{l'}(t)\qquad\text{for all agents } l' \text{ on the $c$-side.}
+\end{equation}
+We use window~1 before the purchase. By \eqref{eq:C1fails} for $l'=\kappa$ we have $p>h-1$, so $p=h$, and all goods are handed out at once. It remains to show that nobody objects to $W=c^wb^h$. By \cref{lem:short} $w\ge1$. For $l'$ on the $c$-side we have $\tr{l'}W=\rho_{l'}w+h-1<U_{l'}(t)$. Subtracting \eqref{eq:C1fails} for $l'=l$ from \eqref{eq:obj} we get
+$0<f-h+\rho_l(v-w)=\by-\rho_l\bx$, so $\by>\rho_l\bx\ge\bx$ and hence $\by\ge\bx+1$. For a flexible agent $g$
+\[ \tr gW=\rho_gw+h-1=(f-1+\rho_gv)+\rho_g\bx-\by<U_g(t)+\rho_l\bx-\by<U_g(t) , \]
+and for a poor agent $i$
+\[ \tr iW=\rho_i(w-1)+h=(f-1+\rho_iv)+1-\by+\rho_i(\bx-1)<U_i(t), \]
+because $1+\rho_i(\bx-1)\le\max(1,\bx)\le\by$.
+
+\emph{Suppose that no agent on the $c$-side objects.} If nobody objects at all, window~3 solves the problem. Otherwise some poor agent $k$ objects to $c^vb^f$. By \eqref{eq:B4} $f-1<U_k(t)$, so $v\ge1$, and the objection means $f+\rho_k(v-1)>U_k(t)$. This is \eqref{eq:W3}. Moreover \eqref{eq:B4} is \eqref{eq:W1}, and \eqref{eq:W2} holds because nobody on the $c$-side objects.
+So \cref{prop:last} applies.
+\end{proofof}

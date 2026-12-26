@@ -1,0 +1,64 @@
+\section{The formal proof}\label{sec:lean}
+
+\Cref{thm:main} has been formalized in Lean~4~\cite{dMU21}, version \lean{v4.37.0-rc2}, using Mathlib~\cite{mathlib20}, version \lean{v4.37.0-rc2}. The proof consists of 27 modules with 10{,}510 lines. It will be made available together with this paper at \todo{repository URL}. The precise statement and instructions for checking it are in \cref{app:statement}.
+
+\subsection{What has been checked}
+
+The formal statement is
+\begin{lstlisting}
+theorem EFX.Clock.three_types {n : $\mathbb{N}$} (hn : 0 < n) (sizes : Fin 3 $\to$ $\mathbb{N}$)
+    (w : Fin n $\to$ Fin 3 $\to$ $\mathbb{R}$) (hw : $\forall$ i t, 0 $\le$ w i t) :
+    $\exists$ owner : EFX.Goods sizes $\to$ Fin n,
+      EFX.IsEFX0 (fun i g => w i g.1) owner
+\end{lstlisting}
+Here \lean{sizes t} is the number of goods of type $t$, a good is a pair \lean{g} whose first component \lean{g.1} is its type, and \lean{w i t} is the value of a good of type $t$ for agent $i$. An allocation is a function \lean{owner} that assigns an agent to every good, so it is automatically complete. The definition of \lean{IsEFX0} is given in \cref{app:statement} and says the same as \cref{thm:main}. A second theorem, \lean{three\_types\_goods}, states
+the result for an arbitrary finite set of goods on which the valuations have at most three different columns.
+
+\paragraph{What this guarantees.} Every step from the axioms to the two statements has been checked by the kernel of Lean. The proof contains no gaps (\lean{sorry}), and its only axioms are the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} of Lean and Mathlib. It does not use \lean{native\_decide}, and it does not rely on certificates found by a computer search. The compiled modules have been replayed with the tool \lean{leanchecker}, and
+the two theorems have been exported with everything they depend on and checked by two more programs, \lean{nanoda}~\cite{nanoda} and \lean{con-leche}~\cite{conleche}. The same procedure rejects versions of the proof into which an error, a \lean{sorry} or an additional axiom has been inserted on purpose. We note that \lean{con-leche} is itself written in Lean and, according to its documentation, was implemented by the AI system Claude under human
+supervision; \lean{nanoda} is written in Rust.
+
+\paragraph{What this does not guarantee.} No program can check that the formal statement is the one that we want to prove. For this the reader has to compare the statement and the few definitions in \cref{app:statement} with the usual definitions. This can be done without reading any part of the proof. The formal proof also says nothing about the correctness of the \emph{text} in \cref{sec:prelim,sec:clocks,sec:insertion,sec:one,sec:two-regimes,sec:second,sec:exchange,sec:last,sec:assembly} and
+\cref{app:K1,app:K2b,app:table}. This text follows the same line of argument, but it was written for human readers, and it deviates from the formal proof in some places, which are listed below. Finally, the formal proof does not support any claims beyond the existence of the allocation, for instance about algorithms.
+
+\subsection{How the text and the formal proof correspond}
+
+\Cref{tab:lean} lists the main steps. All names have the prefix \lean{EFX.}, and the names of the modules are given in the last column.
+
+\begin{table}[t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+step & in the text & Lean & module\\
+\midrule
+generic values, limits & \cref{sec:generic} & \lean{Clock.exists\_gen}, \lean{Clock.good\_generic}, \lean{Clock.goodAt\_closed} & \lean{ThreeTypes}\\
+rounds of favourites & \cref{lem:rounds} & \lean{Rounds.top\_round}, \lean{Reduce.goodAt\_of\_contested} & \lean{Rounds}, \lean{Reduce}\\
+two types & \cref{thm:two} & \lean{TwoTypes.two\_types\_efx0} (different proof) & \lean{TwoTypes}\\
+every state is \EFXo & \cref{lem:price,lem:level} & \lean{Clock.acc\_price}, \lean{Clock.acc\_level} & \lean{Clock}\\
+trichotomy, critical pairs & \cref{lem:tri,lem:pair} & \lean{Sched.tri}, \lean{Sched.critical\_pair} & \lean{Sched}\\
+first regime, renaming & \cref{prop:first,prop:rename} & \lean{Clock.stage1}, \lean{Clock.adjacent}, \lean{Clock.contested} & \lean{Stage1}, \lean{Stage1Top}, \lean{Top}\\
+second regime & \cref{lem:level2,prop:second} & \lean{Clock.acc\_level2}, \lean{Clock.event2}, \lean{Clock.stage2} & \lean{Stage2}, \lean{Stage2Top}\\
+insertion, covering lemma & \cref{lem:procedure,lem:cover} & \lean{Insert.insertion}, \lean{Insert.cover\_point}, \lean{Insert.cover\_sum} & \lean{Insert}\\
+blocked sources & \cref{lem:blocked} & \lean{Clock.blocked\_cost} & \lean{Clock}\\
+one-agent event & \cref{prop:one} & \lean{Clock.single\_event} & \lean{Single}\\
+case analysis & \cref{prop:exchange} & \lean{Clock.Ev.table} & \lean{Table}\\
+window 1 & \cref{prop:K1} & \lean{Clock.K1\_window} & \lean{K1}\\
+windows 2 and 3 & \cref{prop:K2b} & \lean{Clock.K2b\_window}, \lean{Clock.direct\_b} & \lean{K2b}\\
+inserting goods $c$ & \cref{lem:M} & \lean{Clock.MH.good} & \lean{LemmaM}\\
+$r$-worlds, flip & \cref{lem:rworld,lem:rswitch,lem:flip} & \lean{Clock.good\_of\_lev}, \lean{Clock.r\_event}, \lean{Clock.flip} & \lean{Rworld}, \lean{Flip}\\
+the path & \cref{sec:path} & \lean{Clock.WLH.core}, \lean{Clock.WLH.good} & \lean{WL2b}\\
+main theorem & \cref{thm:main} & \lean{Clock.exchange\_solved}, \lean{Clock.goodAt\_three}, \lean{Clock.three\_types} & \lean{ThreeTypes}\\
+\bottomrule
+\end{tabularx}
+\caption{The main steps of the proof in this paper and in the formal proof.}
+\label{tab:lean}
+\end{table}
+
+The most important differences are the following.
+\begin{itemize}
+\item \emph{Two types.} The formal proof of \cref{thm:two} follows the algorithm of Gorantla, Marwaha and Velusamy~\cite{GMV23}. The proof in \cref{sec:one} has not been formalized separately. (The one-agent event has been, for the case with three types.)
+\item \emph{Conditions \textup{(P)} and \textup{(Q)}.} In the formal proof they are not expressed by the times $\tau_b,\tau_c$ but by the states: every state at any level that contains at least $N_b$ goods $b$ contains at least $N_c+1$ goods $c$, and similarly for (Q).
+\item \emph{The order of cases.} In \cref{app:table} the cases of an exchange event are sorted by the last moments at which $\Conem$ and $\Ctwo$ hold. The formal proof considers the last state at which at least one of the two conditions holds, and distinguishes cases there. The inequalities are the same.
+\item \emph{Window 1.} The two alternatives in \cref{prop:K1} are one statement with a parameter in the formal proof, similar to $\delta$ in \cref{app:K1}.
+\end{itemize}

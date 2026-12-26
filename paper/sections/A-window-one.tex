@@ -1,0 +1,113 @@
+\section{Window 1}\label{app:K1}
+
+In this appendix we prove \cref{prop:K1}. We use the notation of \cref{sec:exchange}. Let $\delta=0$ in the first alternative of the proposition and $\delta=1$ in the second one. Since $f=h+\by$ and $v=w-\bx$, both alternatives say that
+\begin{equation}\label{eq:H3d}
+ h+\by+\rho_g(w-\delta-\bx)\le U_g(t)\qquad\text{for all $g$ on the $b$-side,}
+\end{equation}
+and we have $w\ge\max(\bx,1)$ by \cref{lem:short}, and $w\ge\bx+\delta$ because $v\ge1$ if $\delta=1$.
+
+\subsection{Preparations}
+
+We start from the base of window~1. First we give a good $b$ to every agent who is due to buy $b$ at time $t$ and has not done so, including $i_0$ with her token bundle. The bundles of these agents have price exactly $t$, so by \cref{lem:due} nobody objects. The goods are taken from the $h-p$ leftover goods, and if these are used up, we have a complete \EFXo{} allocation. If $\delta=1$, there is nothing to do, since the goods $b$ are bought before the
+goods $c$. From now on the \emph{base} is the allocation after these purchases, and $h$ and $\by$ denote the numbers after them. The number $\Lambda=h-p$ of leftover goods and the left-hand sides of \eqref{eq:H2} and~\eqref{eq:H3d} have not increased, so these inequalities still hold; note that $h+\by$ does not change if $i_0$ gets a good. By \cref{lem:valid} and its proof
+\begin{equation}\label{eq:A3}
+ h+\rho_l(w-1)\le U_l(t)\qquad\text{for all $l$ who are poor or on the $c$-side.}
+\end{equation}
+For $l=l_0$, where $U_{l_0}(t)=\lambda_{l_0}t$, this gives
+\begin{equation}\label{eq:A2}
+ E(w-1)\le t .
+\end{equation}
+
+\step{The base.} Now all $b$-stacks have the same number $y_0$ of goods, where $y_0-1\le t<y_0$. If $t\ge D$, all $b$-tokens (including that of $i_0$) have the same number $o=\by\ge1$ of goods $b$, where $D+o-1\le t<D+o$. If $t<D$, then $o=\by=0$. A $c$-token has $m\in\{\bx,\bx+1\}$ goods $c$, and $m=\bx+1$ is only possible if $t=D+E\bx$, because the virtual token buys after all others. For a base bundle $X$ let
+$e_X=\pi(X)-t$. In particular $e_W=Ew+p-t$. We have $e_X\ge0$ for all $X$; for $W$ this follows from $p\ge U_\kappa(t)-\rho_\kappa w\geq\lambda_\kappa(t-Ew)$. For $t\ge D$ let
+\[ e_b=y_0-t,\qquad e_a=D+o-t;\qquad 0<e_b\le1,\quad0<e_a\le1 . \]
+These are the values of $e_X$ for the $b$-stacks and the $b$-tokens.
+
+\step{Counting.} Suppose that the insertion of the $\Lambda$ goods $b$ is stuck. Every base owner $r\ne\kappa$ of a bundle $X$ has utility exactly $\lambda_r(t+e_X)+u_r$, and by \cref{lem:price} every bundle $X'$ satisfies $V_r(X')\le\lambda_r(t+e_{X'})+u_r$. So \cref{lem:cover} can be applied with $X_0=W$; the condition \eqref{eq:cover-cond} is not needed for $r=\kappa$. Let $Y$ be a source with minimal $e_Y$. As
+at least one good is left, we get
+\begin{equation}\label{eq:A1count}
+ h=p+\Lambda\ \ge\ p+1+q_Y+\pos{e_Y-e_W} .
+\end{equation}
+For every source $Z$ we have $h\ge p+1+q_Z$ and, by \cref{lem:blocked},
+\begin{equation}\label{eq:A2block}
+ 1+q_Z+e_Z>E .
+\end{equation}
+
+\subsection{Only \texorpdfstring{$c$}{c}-tokens can be sources}
+
+\step{(i) $W$ is not blocked.} An agent $l$ who does not see $W=c^wb^p$ is poor. If she objects to $W$ with one more good $b$, then $\rho_l(w-1)+p+q_W+1>U_l(t)$. But $p+q_W+1\le h$, so this contradicts \eqref{eq:A3}.
+
+\step{(ii) A $c$-stack is not blocked.} Suppose that the source $Z=c^x$ is blocked by $l$. Then $l$ is poor, $x\ge1$, and
+\[ \rho_l(x-1)+q_Z+1>U_l(t)\ge h+\rho_l(w-1)\ge p+1+q_Z+\rho_l(w-1), \]
+so $p<\rho_l(x-w)<x-w$ and in particular $x-w\ge1$. We also know $E(x-1)\le t$. If $x-w\ge2$, then $t>Ew$ and $p\ge U_\kappa(t)-\rho_\kappa w\ge t-Ew\ge E(x-w-1)>x-w-1$, so $p\ge x-w$, a contradiction. If $x-w=1$, then $p=0$. So $\kappa$ needs no goods $b$, that is, $\lambda_\kappa t\le U_\kappa(t)\le\rho_\kappa w=\lambda_\kappa Ew$, and with $Ew=E(x-1)\le t$ we get $t=Ew$. Moreover the displayed inequality gives $h+\rho_l(w-1)<\rho_lw+q_Z+1$, so $h\le q_Z+1$. This means
+that all goods inserted so far are in $Z$, and $W=c^w$ has not received any. Every agent $r$ has utility at least $U_r(t)\ge\lambda_rEw\ge\rho_rw$, so nobody envies $W$, and $W$ is a source. By (i) it is not blocked, which contradicts the assumption that we are stuck.
+
+\step{(iii) $b$-tokens, and $c$-tokens without goods $c$, are not blocked.} Suppose that $Z=ab^{o'}$ is a base bundle with $o'\in\{0,o\}$ and that it is blocked by $l$. Then $\alpha_l<1$ and $o'+q_Z+1>U_l(t)\ge t$. But \eqref{eq:H3d} for $g=i_0$ gives $t\ge h+\by\ge p+1+q_Z+o$, a contradiction.
+
+A $b$-stack is seen by everybody, so it is not blocked. Therefore \emph{all sources are $c$-tokens with at least one good $c$}. In particular $t\ge D$ and $o=\by\ge1$. Let $Y=ac^m$ with $m\ge1$, so
+\[ e_Y=D+Em-t . \]
+
+\subsection{The number of goods \texorpdfstring{$c$}{c} in \texorpdfstring{$W$}{W}}
+
+\step{(iv) We have $w\ge m'+1$ for the number $m'$ of goods $c$ in any $c$-token.} By \eqref{eq:A1count} and $p-e_W=t-Ew$, and then by \eqref{eq:H3d} for $g=i_0$ and by \eqref{eq:A2block}
+\begin{equation}\label{eq:A4}
+ E<1+q_Y+e_Y\le h-p+e_W=h+Ew-t\le Ew-\by-\rho_{i_0}(w-\delta-\bx) .
+\end{equation}
+If $w=\bx$, then $\delta=0$, $\bx\ge1$, and the right-hand side is $E\bx-\by\le E$ by \eqref{eq:counts}, a contradiction. So $w\ge\bx+1$. This is the claim if $m'=\bx$. If $m'=\bx+1$, then $t=D+E\bx$ and therefore $\by\ge t-D=E\bx$. If we had $w=\bx+1$, the right-hand side of \eqref{eq:A4} would be at most $E(\bx+1)-E\bx=E$. So $w\ge\bx+2$.
+
+\step{(v) $Y$ is not blocked by an agent $l$ on the $c$-side.} Otherwise $\alpha_l<1$, the good $a$ is the cheapest one for $l$, and $\rho_lm+q_Y+1>U_l(t)\ge h+\rho_l(w-1)\ge p+1+q_Y+\rho_l(w-1)$. So $m>w-1$, which contradicts (iv).
+
+\step{(vi) Some agent on the $c$-side uses a bundle without goods $c$.} In the base every bundle with a good $c$ belongs to an agent on the $c$-side. So the number of such bundles is at most the number of agents on the $c$-side. Poor agents do not see these bundles, so they never hold one. The bundle of $i_0$ in the base, a $b$-token, is not a source. We go from it to an agent who envies it, then to an agent who envies the bundle of this
+agent and so on, until we reach a source, which contains a good $c$. So somewhere on this way an agent $r$ who holds a bundle with a good $c$ envies a bundle without $c$. If $r$ is on the $c$-side, we are done. Otherwise $r$ is flexible. Since she holds one of the bundles with a good $c$, at least one agent on the $c$-side does not hold such a bundle, so she holds one without $c$.
+
+\step{(vii) $Y$ is not blocked by a flexible agent $l$.} Suppose that it is. Then $\alpha_l<1$, $u_l=0$ and $\rho_lm+q_Y+1>U_l(t)=t$. We insert \eqref{eq:A1count} in \eqref{eq:H3d} for $g=l$, and use $p-e_W=t-Ew$, $e_Y=D+Em-t$ and $\by\ge t-D$:
+\[ t\ge p+1+q_Y+e_Y-e_W+\by+\rho_l(w-\delta-\bx)\ge t+1+q_Y-E(w-m)+\rho_l(w-\delta-\bx) . \]
+So $1+q_Y\le E(w-m)-\rho_l(w-\delta-\bx)$, and therefore $t<\rho_lm+q_Y+1\le E(w-m)+\rho_l(m+\bx+\delta-w)$. With \eqref{eq:A2} we obtain
+\[ E(m-1)<\rho_l(m+\bx+\delta-w) . \]
+The left-hand side is not negative, so the bracket on the right is positive, and since $\rho_l<E$ we get $m-1<m+\bx+\delta-w$, that is, $w\le\bx+\delta$. By (iv) this is impossible for $\delta=0$. So $\delta=1$, $w=\bx+1$, and again by (iv) all $c$-tokens have exactly $\bx=m\ge1$ goods~$c$.
+
+The agent $l$ is not a holder because $\alpha_l<1$, so she has a $b$-stack in the base. Her utility is at least $y_0$, and hence
+\begin{equation}\label{eq:star}
+ \rho_lm+q_Y+1>y_0 .
+\end{equation}
+By \eqref{eq:H3d} for $g=i_0$ we have $h+o\le t<y_0$, so $h+o+1\le y_0$. By (vi) there is an agent $g$ on the $c$-side who uses a bundle $X$ without goods $c$. Since $t\ge D>0$ and $m\ge1$, all base bundles of agents on the $c$-side contain a good $c$. So $X$ is not the base bundle of $g$, and by \cref{lem:uses} its present value for her is larger than $U_g(t)$. All $c$-tokens contain a good $c$, so $X$ is a $b$-stack or a $b$-token. Also $h\ge1+q_Y+q_X$.
+
+If $X$ is a $b$-stack, then by \eqref{eq:A3} $y_0+q_X>U_g(t)\ge h+\rho_g(w-1)\ge1+q_Y+q_X+\rho_gm$, so $y_0>1+q_Y+\rho_gm>1+q_Y+\rho_lm$, which contradicts \eqref{eq:star}. If $X$ is a $b$-token, then $g$ sees the good $a$, so she also sees the source $Y$. She does not envy it, and her utility is at most the present value of $X$. Hence $o+q_X\ge\rho_gm+q_Y>Em+q_Y$, and
+\[ y_0\ge h+o+1\ge2+q_Y+q_X+o>2+2q_Y+Em>\rho_lm+q_Y+1 , \]
+which again contradicts \eqref{eq:star}.
+
+\subsection{A poor agent blocks \texorpdfstring{$Y$}{Y}}
+
+By (v) and (vii) the source $Y$ is blocked by a poor agent $i$. Let $v_i$ be her present utility. For her the cheapest good of $ac^mb^{q_Y+1}$ is $a$ or $c$, so
+\begin{equation}\label{eq:vi}
+ v_i<\max(\alpha_i,\rho_i)+\rho_i(m-1)+q_Y+1 .
+\end{equation}
+
+\step{(viii) We have}
+\begin{equation}\label{eq:A8}
+ 1+q_Y+e_Y\ge E+\max(e_a,e_b)\qquad\text{and}\qquad 1+q_Y+e_Y>E+e_b .
+\end{equation}
+Agent $i$ does not see any good $c$. So now she holds a $b$-stack, a $b$-token or a $c$-token without goods $c$. We distinguish two cases.
+
+\emph{Case 1: her base bundle is a $b$-token, or she now holds a bundle with the good $a$.} We claim that $\alpha_i\ge1$ and $v_i\ge\alpha_i+o$. This is clear if her base bundle is a $b$-token, and also if she sees and holds a $b$-token. Otherwise she has a $b$-stack in the base and now holds a $c$-token $ab^{q_X}$ without goods $c$. This is only possible for $t=D$, and then $o=1$. She sees the good $a$, so $\alpha_i\ge1$, and by \cref{lem:uses}
+$\alpha_i+q_X>y_0>D\ge\alpha_i$, so $q_X\ge1=o$. This proves the claim. By \eqref{eq:vi} $o<\rho_i(m-1)+q_Y+1$. If $m=1$, this means $o\le q_Y$; if $m\ge2$, it implies $o<m+q_Y$ because $\rho_i<1$. In both cases $q_Y+m\ge o+1$. Hence
+\[ 1+q_Y+e_Y=(D+o-t)+1+(q_Y+m-o)+(E-1)m\ge e_a+2+(E-1)=E+1+e_a, \]
+which is larger than $E+\max(e_a,e_b)$.
+
+\emph{Case 2: in the base and now she holds a $b$-stack.} Then $v_i\ge y_0$ and $\max(\alpha_i,\rho_i)\le D$, because she is not a holder. So \eqref{eq:vi} gives $y_0<D+\rho_i(m-1)+q_Y+1$, and
+\[ 1+q_Y+e_Y>y_0-D-\rho_i(m-1)+D+Em-t\ge e_b+E . \]
+Moreover $q_Y+m\ge q_Y+1+\rho_i(m-1)>y_0-D>t-D\ge o-1$, so $q_Y+m\ge o$ and $1+q_Y+e_Y=(D+o-t)+1+(q_Y+m-o)+(E-1)m\ge e_a+E$.
+
+\step{(ix) No agent $j$ who is not poor uses a bundle of the form $ab^y$,} where $y$ includes the inserted goods. Suppose that $j$ uses such a bundle $X$. Then $\alpha_j\ge1$, because $j$ sees $X$ or is a holder in the base. So $j$ sees $Y$ as well and does not envy it. Her utility is at most the present value of $X$, hence $y\ge\rho_jm+q_Y>m+q_Y$, that is, $y-q_Y\ge m+1$. On the other hand $i$ holds $X$ or does not object to $X$, so
+$v_i\ge\tr i{ab^y}=\max(\alpha_i,1)+y-1$. With \eqref{eq:vi} we get $y-q_Y<2+\rho_i(m-1)$, and so $y-q_Y\le m$, a contradiction.
+
+\step{(x) The contradiction.} By (vi) and (ix) some agent on the $c$-side uses a $b$-stack. For an agent $g$ on the $c$-side let $e(g)$ be the number $e_X$ of her base bundle $X$ if $g\ne\kappa$, and let $e(\kappa)=0$. Among the agents on the $c$-side who use a $b$-stack we choose $g$ such that $e(g)$ is maximal. She uses $X=b^{y_0}$ with $q_X$ additional goods. Her utility in the base is at least $U_g(t)+e(g)$, so by \cref{lem:uses} and \eqref{eq:A3}
+\[ y_0+q_X>U_g(t)+e(g)\ge h+\rho_g(w-1)+e(g) . \]
+Let $R=\sum_{Z\ne X,Y}q_Z$. Then $h\ge p+1+q_Y+q_X+R$. Moreover $p+\rho_g(w-1)\ge p+E(w-1)=t+e_W-E$. So
+\begin{equation}\label{eq:A7}
+ 1+q_Y+R+e_W+e(g)<E+e_b .
+\end{equation}
+Let $\mu=\max(e_W,e(g))\le e_W+e(g)$. For $\theta\in(\mu,e_Y]$ \cref{lem:cover}, with $X_0=W$, gives a base bundle $X_1$ whose base owner $r$ uses a bundle $X'$ such that $e_{X'}<\theta\le e_{X_1}$ and $\theta<e_{X'}+q_{X'}$. We have $X'\ne Y$. Suppose that $X'=X$, the $b$-stack from above. If $r$ were on the $c$-side, then $r\neq\kappa$ because $e_{X_1}\ge\theta>e_W$, and $e(r)=e_{X_1}\ge\theta>e(g)$ would contradict the choice of $g$. So $r$ is on the $b$-side, and her base bundle has
+$e_{X_1}\in\{e_a,e_b\}$. Since $e_{X_1}\ge\theta>e_X=e_b$, it is a $b$-token, and $\theta\le e_a$. This shows that all $\theta\in(\mu,e_Y]$ outside the interval $(\max(\mu,e_b),e_a]$ are covered by the intervals $(e_{X'},e_{X'}+q_{X'})$ with $X'\ne X,Y$. Therefore
+\[ R\ge e_Y-\mu-\pos{e_a-\max(\mu,e_b)} . \]
+Together with \eqref{eq:A7} this gives $1+q_Y+e_Y<E+e_b+\pos{e_a-\max(\mu,e_b)}$. If $e_a\le\max(\mu,e_b)$, the right-hand side is $E+e_b$; otherwise it is at most $E+e_a$. Both contradict \eqref{eq:A8}. So the procedure is never stuck, and \cref{prop:K1} is proved.\qed

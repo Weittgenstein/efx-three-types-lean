@@ -1,0 +1,136 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem and the result}
+
+A set of indivisible goods is to be divided among $n$ agents. Every agent has a nonnegative value for every good, and
+values add up over the goods of a bundle. An allocation is \emph{envy-free up to any good} (EFX) if, whenever an agent
+prefers the bundle of somebody else to her own, this preference disappears as soon as a single good, no matter which
+one, is removed from the other bundle. The notion was introduced by Caragiannis et al.~\cite{CKMPSW19}, who
+left open whether an EFX allocation that hands out all the goods always exists. For additive valuations this is known for
+three agents~\cite{CGM24} and for any number of agents with at most three different valuations~\cite{HGNV25}; for four
+agents with arbitrary additive valuations it is open.
+
+This paper is about a restriction on the goods instead of the agents. The goods are of $t$ \emph{types}, and goods of
+the same type are identical for everybody. Think of a stock of apples, a stock of pears and a stock of plums: each
+agent has her own three prices in mind, and there may be any number of each fruit. Gorantla, Marwaha and
+Velusamy~\cite{GMV23} introduced this model, proved that complete EFX allocations exist for $t\le 2$ and any number of
+agents, and asked: ``Do complete EFX allocations exist for $t\ge3$ when agents have additive valuations?'' We answer
+this question for $t=3$.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $n\ge1$ agents have additive nonnegative valuations on a finite set of goods of three types, with any number of
+goods of each type. Then there is an allocation of all the goods that is \EFXo: for all agents $i\ne j$ and every good
+$g$ in the bundle $A_j$ of agent $j$,
+\[ v_i(A_j\setminus\{g\})\le v_i(A_i). \]
+\end{theorem}
+
+The subscript in \EFXo{} emphasizes that $g$ may be any good of $A_j$, including one of value zero to agent~$i$; this
+is the strong form of the definition used by Plaut and Roughgarden~\cite{PR20}. The definition
+in~\cite{CKMPSW19} only considers goods with $v_i(g)>0$, so \EFXo{} implies EFX in either convention.
+
+Three types are a natural place to look at. For additive \emph{chores} (items that everybody dislikes), complete EFX
+allocations exist for two types~\cite{ALRS23}, but He and Tao~\cite{HT26} recently constructed, for every $n\ge4$,
+instances with only three types of chores and two types of agents that have no EFX allocation. \Cref{thm:main} shows
+that the picture for goods is different at exactly this point.
+
+\subsection{The idea of the proof}\label{sec:idea}
+
+We describe the proof informally; all notions are defined precisely later.
+
+\paragraph{Prices and clocks.}
+By removing rounds in which everybody receives a favourite good, we may assume that one type, called $a$, is
+\emph{contested}: more agents like it best than there are goods of it. So a good $a$ is a scarce prize, and nobody
+will receive two of them. The other two types are given prices: a good $b$ costs $1$ and a good $c$ costs $E$. At these
+prices each agent has a preferred type among $b$ and $c$, the one that gives her more value per unit of money. Let
+$T$ be the number of goods $a$. The $T$ agents who are willing to pay most for a good $a$ receive one each, as a
+\emph{token}, and $D$ denotes the price at which exactly $T$ agents still want it. Now start a clock. An agent without
+a token buys the next good of her preferred type as soon as the money spent so far is at most the time on the clock. An
+agent with a token has already spent $D$, so she pauses until time $D$ and then does the same.
+
+At any time all agents have spent about the same amount, everybody has spent it well, and the last good of every bundle
+was bought recently. This makes the allocation \EFXo{} at any time and for (almost) any price~$E$
+(\cref{lem:level}). The only problem is to use up all the goods: the clock hands out goods $b$ and $c$ at certain rates,
+and the two stocks need not run out at the same time.
+
+\paragraph{Changing the price.}
+If $c$ runs out first, then $c$ is too cheap, and we raise $E$. If at some price both stocks run out together, we are
+done. Otherwise there is a critical price at which the type that runs out first jumps from $c$ to $b$. The timetable
+depends continuously on $E$ except when an agent changes her preferred type, or when an agent with a token and an agent
+without one change roles. So at the critical price there are two timetables that differ only for one agent or for two
+agents; under the first one $c$ runs out first, under the second one $b$ does.
+
+\paragraph{Repairing a critical price.}
+Take out the one or two agents concerned and let the others follow the timetable, which is the same for both. At some
+moment the goods that are left are just enough for the agents who were taken out. They receive what they need, and then
+fewer than $E$ goods $b$ may be left over. We hand these out one at a time by the envy-cycle procedure of Lipton et al.~\cite{LMMS04}. This procedure may get stuck, because
+some agent values $a$ or $c$ less than $b$ and then objects to a bundle although she does not envy it. The
+\emph{covering lemma} (\cref{lem:cover}) says that it can only get stuck late: the bundles that have received goods
+must cover, on the scale of prices, the whole way up to the cheapest bundle that nobody envies. This costs more than
+$E$ goods, so the procedure finishes first. \Cref{fig:cover} shows the picture.
+
+For a single agent who changes type this is a short argument, and it also gives a new proof for two types of goods
+(\cref{thm:two}). The exchange of a token is much harder and takes up the larger part of the paper: there are two agents to
+satisfy, the leftover goods can be divided in several ways, and in one last case (\cref{sec:last}) the price of $c$ has
+to be lowered again, for some agents only.
+
+\subsection{Formal verification and the use of AI}
+
+\Cref{thm:main} has been formalized and proved in Lean~4~\cite{dMU21} on top of the library Mathlib~\cite{mathlib20}.
+The paper contains a complete proof that does not refer to the formalization, and \cref{sec:lean} explains how the two
+are related and what exactly the formal proof guarantees. The theorem, the proof, the formalization and the text of
+this paper were produced by an AI system, Claude, developed by Anthropic; \cref{sec:ai} describes what was done by the
+system and what was done by the human author. As far as we know the paper proof has not been checked line by line by a
+human, and it has not been peer reviewed. This is why we consider the formal proof an essential part of this work.
+
+\subsection{Related work}\label{sec:related}
+
+\paragraph{EFX for additive goods.}
+Plaut and Roughgarden~\cite{PR20} proved existence for two agents and for agents with identical valuations, even for
+general valuations. Chaudhury, Garg and Mehlhorn~\cite{CGM24} proved it for three additive agents. For any number of
+agents, complete EFX allocations are known to exist for two~\cite{Mah23} and for three~\cite{HGNV25} different additive
+valuations, for goods that take at most two different values~\cite{ABFHV21}, and for at most $n+3$ goods~\cite{Mah24}. For four
+agents, computer-assisted proofs cover at most nine goods~\cite{AFM26} and, in a recent preprint, at most ten
+goods~\cite{Li26}. Beyond additive valuations existence fails: Akrami et al.~\cite{AMMMSSW26} give a counterexample with
+three agents and eight goods, which can be realized with submodular valuations. For arbitrary additive valuations the
+best approximation factor we are aware of is $1/\sqrt2$~\cite{AAAHST26}; an earlier bound is $(\sqrt5-1)/2$~\cite{AMN20}.
+
+\paragraph{Few types of goods.}
+Gorantla, Marwaha and Velusamy~\cite{GMV23} introduced the parameter $t$. They also show by an example that the main lemma of their second, geometric proof is no longer true for $t\ge3$. Besides EFX for $t\le2$, they show that an
+envy-free allocation exists if every type has sufficiently many goods and at least one agent has a unique valuation;
+explicit bounds for the number of goods needed are given by Gagushin, Mertzanidis and Psomas~\cite{GMP25}. Davidiuk,
+Dementiev, Ignatiev and Sagunov~\cite{DDIS26} show that for two types and positive valuations there are EFX allocations
+that are also Pareto optimal, computable in quasilinear time, and they list three types of goods as an open case. The most direct predecessor of our result is the work of
+Atashbar~\cite{Ata26}, who proves the existence of \EFXo{} allocations for three types of goods and a fixed number of
+goods: at most $15$ goods for four agents, $12$ goods for five agents and $10$ goods for six agents. The proof consists of
+exact certificates found and checked by computer; the case of arbitrary multiplicities is explicitly left open there.
+To the best of our knowledge, \cref{thm:main} is the first existence result for three types of goods that holds for
+arbitrary $n$ and arbitrary multiplicities. The theorem of~\cite{HGNV25} on three types of \emph{agents} concerns the
+transposed situation; neither result implies the other.
+
+\paragraph{Prices.}
+Prices are a well-known tool for fair and efficient allocations of indivisible goods. Barman, Krishnamurthy and Vaish~\cite{BKV18} work
+with equilibria of Fisher markets, in which every agent only buys goods of maximum value per unit of money, and
+observe that such an allocation is envy-free up to one good if the \emph{amounts spent} are equal up to one good. The
+first half of our proof rests on the same observation, for the stronger notion EFX. What is different, and why our
+allocations are not equilibria in general, is discussed in \cref{sec:market}.
+
+\paragraph{Machine-checked proofs.}
+Proof assistants have been used for EFX before. The three main theorems of He and Tao~\cite{HT26} on chores, among them an existence
+theorem for four agents with bi-valued costs, are reported to be formalized in Lean. Akrami et
+al.~\cite{AMMMSSW26} describe a Lean verification of the encoding that led to their first counterexample, and a Lean
+formalization of the existence of complete $\alpha$-EFX allocations with $\alpha\approx0.647$ is
+available~\cite{PHVlean26}. We are not aware of an earlier machine-checked proof of the existence of (exact) EFX
+allocations of goods for an unbounded number of agents, but we have not searched for this systematically.
+
+\subsection{Organization}
+
+\Cref{sec:prelim} contains the definitions and two reductions. \Cref{sec:clocks} introduces prices and clocks,
+\cref{sec:insertion} the insertion procedure and the covering lemma. \Cref{sec:one} treats a single agent who changes
+type and completes the proof for two types. \Cref{sec:two-regimes,sec:second} organize the search for the
+price when a third, contested type is present. \Cref{sec:exchange} analyses the exchange of a token and reduces it to
+three constructions, called windows, and one last case, which is solved in \cref{sec:last}. \Cref{sec:assembly}
+assembles the proof. The longer verifications are in \cref{app:K1,app:K2b,app:table}. \Cref{sec:lean,app:statement}
+are about the formalization, \cref{sec:ai} is about the use of AI, and \cref{sec:discussion} contains open problems.
+
+A reader who wants to see the method at work without the technical part can read
+\cref{sec:prelim,sec:clocks,sec:insertion,sec:one}, which contain a complete proof for two types of goods.

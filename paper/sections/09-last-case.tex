@@ -1,0 +1,288 @@
+\section{The last case}\label{sec:last}
+
+In this section we prove \cref{prop:last}. The level of the given moment is called $t_0$, and the numbers of leftover goods are $f_0$ and $v_0$; so the assumptions are $f_0\ge1$, $v_0\ge1$ and
+\begin{align}
+ f_0-1+\rho_gv_0&<U_g(t_0)\quad\text{for all $g$ on the $b$-side,}\tag{\ref{eq:W1}}\\
+ f_0-1+\rho_lv_0&\le U_l(t_0)\quad\text{for all $l$ on the $c$-side,}\tag{\ref{eq:W2}}\\
+ f_0+\rho_k(v_0-1)&>U_k(t_0)\quad\text{for some poor agent $k$.}\tag{\ref{eq:W3}}
+\end{align}
+As in window~2, agent $l_0$ has the token bundle $ac^{\bx}$, agent $i_0$ has no bundle at first, and the other agents have their common positions. The $f_0$ goods $b$ and $v_0$ goods $c$ that are left are called the \emph{pool}. By \eqref{eq:W1} for $g=i_0$ we have
+$t_0=U_{i_0}(t_0)>0$.
+
+\paragraph{What is the difficulty?} A poor agent considers the pool as too good for the others, because she would remove a good $c$, which she does not like, before looking at it. So the goods $c$ of the pool have to be distributed
+among more agents. If the goods $c$ are inserted one by one, this works as long as no flexible agent has a bundle with goods $b$ (\cref{sec:lemmaM}). Flexible agents, who prefer $b$ to $c$ at the price $E$, would be
+willing to buy $c$ if $c$ were cheaper. So otherwise we lower the price of $c$ until this happens (\cref{sec:rworlds,sec:path}).
+
+\begin{lemma}\label{lem:flexible-holders}
+All flexible agents are holders. The agent $i_0$ and all agents with a $b$-stack are poor.
+\end{lemma}
+\begin{proof}
+Let $j$ be flexible. Since $\rho_j>1>\rho_k$ and $v_0\ge1$, we have $f_0-1+\rho_jv_0-(f_0+\rho_k(v_0-1))=(\rho_j-\rho_k)(v_0-1)+\rho_j-1>0$. With \eqref{eq:W1} and \eqref{eq:W3} we get
+$U_j(t_0)>U_k(t_0)\ge t_0$. So $u_j>0$, that is, $\alpha_j>D$, and $j$ is a holder. The second claim follows, because $u_{i_0}=0$.
+\end{proof}
+
+\subsection{Inserting goods of type \texorpdfstring{$c$}{c}}\label{sec:lemmaM}
+
+The following lemma is about an allocation that need not come from a timetable. Poor and non-poor agents play very different roles in it.
+
+\begin{lemma}\label{lem:M}
+Let $t>0$ and let $U_l\ge t$ be a number for each agent $l$. Suppose that $i_0$ is poor and has no bundle, that every other agent has a bundle of one of the following four kinds,
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $b^y$ with $1\le y\le t+1$, and the owner is poor;
+\item $c^x$ with $x<t+1$, and the owner is not poor;
+\item $ac^x$ with $0\le x<t$, and the owner is poor or has $\alpha_l>\rho_l$;
+\item $ab^o$ with $1\le o\le t-D+1$, and the owner is poor;
+\end{enumerate}
+and that at least one of the bundles contains no good $b$. Suppose that every owner $l$ has utility at least $U_l$, that the bundle of every poor owner is worth at least $U_{i_0}$ to $i_0$, and that $\tr lX\le U_l$ for every agent $l$ \textup(including $i_0$\textup) and every bundle
+$X$. Let $f\ge1$ goods $b$ and $v\ge0$ goods $c$ be left over, such that $v<D$ if there is a bundle of kind \textup{(4)} with $o\ge f$, and such that
+\begin{align}
+ f-1+\rho_lv&\le U_l\quad\text{for all agents } l,\label{eq:INQ}\\
+ f+\rho_lv&\ge U_l\quad\text{for some poor agent } l.\label{eq:C3}
+\end{align}
+Then there is a complete \EFXo{} allocation.
+\end{lemma}
+\begin{proof}
+Let $z\ge0$ be the smallest integer such that $f+\rho_\kappa z\ge U_\kappa$ for some poor agent $\kappa$. By \eqref{eq:C3} $z\le v$. Agent $\kappa$ receives $W=b^fc^z$, and if $\kappa\ne i_0$, then $i_0$ receives the previous bundle of $\kappa$. Now every agent $l$ has utility at least $U_l$.
+Nobody objects to $W$: without a good $b$ it is worth $f-1+\rho_lz\le U_l$ by \eqref{eq:INQ}. Without a good $c$ (if $z\ge1$) it is worth $f+\rho_l(z-1)$. This is less than $U_l$ for poor agents by the choice of $z$, and at most $f-1+\rho_lz\le U_l$
+for the other agents. So we have an \EFXo{} allocation. We insert the remaining $v-z$ goods $c$ with the procedure of \cref{sec:insertion}, where now $g=c$.
+
+Suppose that the procedure is stuck, and let $q_X$ be the number of goods $c$ added to $X$. At least one good is left, so
+\begin{equation}\label{eq:M-count}
+ \sum_Xq_X+z+1\le v,\qquad\text{and}\qquad t\le U_\kappa\le f+\rho_\kappa z\le f+z .
+\end{equation}
+An agent sees a bundle if all its goods are worth at least as much to her as a good $c$. So an agent who is not poor does not see bundles that contain a good $b$. As her base bundle does not contain $b$ either, she never uses a bundle that contains~$b$. A poor agent sees $b$ and $c$, and she sees $a$ if and only if
+$\alpha_l\ge\rho_l$. We will show that no bundle is a source. This is a contradiction, because there is no cycle of envy. We use the following consequence of \eqref{eq:INQ}:
+\begin{equation}\label{eq:M0}
+ \text{if $l$ is poor and $\rho_lm>U_l$ for an integer $m$, then } m\ge v+f .
+\end{equation}
+Indeed, $\rho_l(m-v)>f-1\ge0$ and $\rho_l<1$ imply $m-v>f-1$.
+
+\step{(a) $W$ is not a source.} If $W$ is a source, it is blocked by an agent $l$ who does not see it. She is not poor, and $f-1+\rho_l(z+q_W+1)>U_l$. But $z+q_W+1\le v$, so this contradicts \eqref{eq:INQ}.
+
+\step{(b) A bundle $X=b^y$ of kind \textup{(1)} is not a source.} Suppose that it is blocked by $l$. She is not poor. With \eqref{eq:INQ} and \eqref{eq:M-count}
+\[ y-1+\rho_l(q_X+1)>U_l\ge f-1+\rho_l(q_X+q_W+z+1), \]
+so $y>f+q_W+z$. On the other hand $y\le t+1\le f+\rho_\kappa z+1$. Hence $q_W+z\le\rho_\kappa z$, which is only possible for $z=q_W=0$, and then $f\le y-1\le t$. So $W=b^f$ is worth at most $t$ to everybody, nobody envies $W$, and $W$ is a source. This contradicts~(a).
+
+\step{(c) A bundle of kind \textup{(2)} is not a source,} because everybody sees it, so it cannot be blocked.
+
+\step{(d) A poor agent $j$ never uses a bundle $X=c^x$ of kind \textup{(2)}.} Otherwise $\rho_j(x+q_X)>U_j$ by \cref{lem:uses}. By \eqref{eq:M0} and \eqref{eq:M-count} $x+q_X\ge v+f\ge q_X+z+1+f$, so $x\ge f+z+1\ge t+1$, a contradiction.
+
+\step{(e) A bundle $X=ac^x$ of kind \textup{(3)} is not a source.} Suppose that it is blocked by $l$. Then $\alpha_l<\rho_l$, and $\rho_l(x+q_X+1)$ is larger than the utility of $l$. If $l$ is poor, then \eqref{eq:M0} and \eqref{eq:M-count} give $x\ge f+z\ge t$, a contradiction. So $l$ is not poor. Then she holds a bundle of kind (2) or (3). A non-poor agent who holds a bundle of kind (3) has $\alpha\ge\rho$, by assumption if it is
+her base bundle and because she sees it otherwise. So $l$ holds a bundle of kind (2) with at most $x+q_X$ goods. Let $X_1$ be a bundle of kind (2) with the smallest present number $m_1\le x+q_X$ of goods. By (c) somebody envies it. By~(d) she is not poor, and she does not hold a bundle of kind (2) by the choice of $X_1$. So she is an agent $j$ with a bundle $ac^m$, and $\alpha_j+\rho_jm<\rho_jm_1$, so $m<m_1$. But
+$j$ sees the source $X$ and does not envy it, so $x+q_X\le m<m_1\le x+q_X$, a contradiction.
+
+\step{(f) A bundle $X=ab^o$ of kind \textup{(4)} is not a source.} Suppose that it is blocked by $l$. First let $l$ be poor. Then $\alpha_l<\rho_l$ and
+\[ o+\rho_l(q_X+1)>U_l\ge f-1+\rho_l(q_X+z+1), \]
+so $o>f-1$, that is, $o\ge f$, and hence $v<D$. But $t\le f+z\le o+z\le t-D+1+z$, so $v\ge z+1\ge D$, a contradiction.
+
+So $l$ is not poor. Since she objects to $X$ with one more good $c$,
+\begin{equation}\label{eq:Mstar}
+ \text{the utility of $l$ is smaller than }\max(\alpha_l,1)+o-1+\rho_l(q_X+1) .
+\end{equation}
+Consider all bundles that do not contain a good $b$. Since there is no cycle of envy, one of them, say $Z$, is not envied by any agent who holds a bundle without $b$. By (c) and (e) $Z$ is not a source, so it is envied by an agent $j$ who holds a bundle with a good $b$; thus $j$ is poor. By (d) $Z$ is not of kind~(2). So $Z=ac^m$, where $m$ includes the added goods, and
+$\alpha_j\ge\rho_j$. Agent $j$ also sees the source $X$ and does not envy it. Hence $\alpha_j+o+\rho_jq_X<\alpha_j+\rho_jm$, and so $m-q_X\ge o+1$.
+
+If $l$ holds $Z$, then $\alpha_l\ge\rho_l>1$, and \eqref{eq:Mstar} gives $\rho_l(m-q_X-1)<o-1$, a contradiction. If she does not hold $Z$, then she does not object to it, because the present allocation is \EFXo. So her utility is at least $\rho_lm$ and at least $\alpha_l+\rho_l(m-1)$. If $\alpha_l\le1$, the first bound and \eqref{eq:Mstar} give $\rho_l(m-q_X-1)<o$. If $\alpha_l\ge1$, the second bound gives
+$\rho_l(m-q_X-2)<o-1$. Both contradict $m-q_X\ge o+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:easy}
+\Cref{prop:last} holds if $t_0<D$ or if there are no flexible agents.
+\end{corollary}
+\begin{proof}
+We apply \cref{lem:M} with $t=t_0$, $U_l=U_l(t_0)$, $f=f_0$, $v=v_0$. The bundles belong to a state at level $t_0$ of $S_2$, so by \cref{lem:level} the owners have utility at least $U_l$, and nobody objects. Conditions \eqref{eq:INQ} and \eqref{eq:C3} follow from \eqref{eq:W1}--\eqref{eq:W3}. The bundles are of the four kinds:
+
+A $b$-stack has a poor owner by \cref{lem:flexible-holders}, and $t_0\le y\le t_0+1$ with $t_0>0$. So it is of kind (1). A $c$-stack is of kind (2) because $x\le t_0/E+1<t_0+1$. A bundle $ac^x$ or $a$ is of kind (3): if $x\ge1$, then $x\le(t_0-D)/E+1<t_0$ because $D>1$; a holder $l$ on the $c$-side has $\alpha_l\ge\lambda_lD>\rho_l$, and a flexible holder has $\alpha_l\ge D>E>\rho_l$. A bundle $ab^o$ with
+$o\ge1$ exists only if $t_0\ge D$. Then by assumption there are no flexible agents, so the owner is poor, and $o\le t_0-D+1$. So it is of kind (4).
+
+Let $ab^o$ be a bundle of kind (4) with $o\ge f_0$. In $S_1$ agent $i_0$ has a $b$-token and may have $o$ goods $b$ at level $t_0$ as well. So there is a state of $S_1$ at level $t_0$ with at least $N_b-f_0+o\ge N_b$ goods $b$, and $\tau_b(N_b)\le t_0$ in $S_1$. As in the proof of \cref{lem:PQ}~(i), we get $v_0+\bx+1\le\ceil{t_0/E}$ from (P). Since $\bx\ge(t_0-D)/E$ this implies
+$v_0<D/E<D$.
+
+The bundles of poor owners are $b^y$ and $ab^o$ with $o\ge0$. Their values for $i_0$ are $y$ and $D+o$, so at least $t_0=U_{i_0}(t_0)$. The bundle of $l_0$ contains no good $b$.
+\end{proof}
+
+\emph{From now on we assume that $t_0\ge D$ and that there is at least one flexible agent.} So \cref{lem:M} does not apply directly, because a flexible agent has a bundle $ab^o$.
+
+\subsection{Lowering the price for some agents}\label{sec:rworlds}
+
+Let $d=D/E$; so $1<d<D$. We now consider timetables in which goods $c$ have a price $r$ with $1\le r\le E$, but the holders stay the same as in $S_2$, and the starting times of the $c$-stacks are changed.
+
+\begin{definition}\label{def:rworld}
+Let $1\le r\le E$. An \emph{$r$-world} is given as follows. Poor agents buy $b$, and the agents on the $c$-side \textup(that is, with $\rho_l>E$\textup) buy $c$. A flexible agent $j$ buys $b$, which is allowed if $\rho_j\le r$, or $c$, which is allowed if $\rho_j\ge r$. The holders are the same as in $S_2$ and have the starting time $D$. The
+other agents who buy $b$ start at time $0$. The other agents who buy $c$ start at time $D-rd$. The unit prices are $1$ for $b$ and $r$ for $c$. States are defined by \eqref{eq:state}.
+\end{definition}
+
+For $r=E$ no flexible agent is allowed to buy $c$, the $c$-stacks start at time $0$, and the only $E$-world is $S_2$. The starting time $D-rd\ge0$ is chosen such that at time $D$ an agent with a $c$-stack has spent an amount of about $rd$, which is the price of ``$d$ goods $c$'', whatever the price $r$ is. For a bundle $X$ let
+\[ \sigma(b^y)=y,\qquad \sigma(c^x)=D-rd+rx,\qquad\sigma(ab^qc^x)=D+q+rx . \]
+So in a state at level $t$ all bundles have $\sigma(X)\ge t$. For $t\ge D$ let
+\[ U_l^r(t)=\begin{cases} t+\pos{\alpha_l-D} & \text{if $l$ buys $b$,}\\ \rho_l\bigl(d+\tfrac{t-D}r\bigr)+\pos{\alpha_l-\rho_ld} &\text{if $l$ buys $c$.}\end{cases} \]
+For a flexible agent $j$ with $\rho_j=r$ both formulas give $\alpha_j+t-D$, since $\alpha_j\ge D\ge\rho_jd$.
+
+\begin{lemma}\label{lem:rworld}
+Consider an $r$-world, and let $t\ge D$.
+\begin{enumerate}
+\item The function $U_l^r$ has slope at least $1$, and $U_l^r(t)\ge\max(t,U_l(t))$. For poor agents $U_l^r(t)=U_l(t)$.
+\item The owner $l$ of a bundle $X$ in a state at level $t$ has utility exactly $U_l^r(\sigma(X))\ge U^r_l(t)$. For all other bundles $X'$ with at most one good $a$ and $\sigma(X')\ge D$ we have $V_l(X')\le U_l^r(\sigma(X'))$, if $X'$ is of the form $b^y$, $c^x$ or $ab^qc^x$.
+\item The trimmed value of the following bundles is at most $U^r_l(t)$ for every agent $l$: $b^y$ with $y-1\le t$; $c^x$ with $D-rd+r(x-1)\le t$; $ab^qc^x$ with $q\ge1$ and $D+(q-1)+rx\le t$; $ac^x$ with $x=0$ or $D+r(x-1)\le t$.
+\end{enumerate}
+In particular every state at level $t\ge D$ is \EFXo.
+\end{lemma}
+\begin{proof}
+First let $l$ buy $b$, and let $u=\pos{\alpha_l-D}$. We have $\rho_l\le r$, $\alpha_l\le D+u$, with equality if $l$ is a holder, and $u=0$ otherwise. Since $\lambda_l=1$, $U_l^r(t)=t+u=U_l(t)$. This shows (i). (ii) is clear for bundles $b^y$ and $ab^qc^x$, and $\rho_lx\le rx\le\sigma(c^x)$ because $D\ge rd$. For (iii) we check what remains if a good is removed: $b^{y-1}$ is worth
+$y-1\le t$, and $c^{x-1}$ at most $r(x-1)\le t-D+rd\le t$. If $a$ is removed from $ab^qc^x$, the rest is worth at most $q+rx\le t-D+\max(1,r)\le t$. If a good $b$ is removed, the rest is worth at most $D+u+(q-1)+rx\le t+u$. If a good $c$ is removed, the rest is worth at most $D+u+q+r(x-1)\le t+u$, where we use $r\ge1$ if $q\ge1$.
+
+Now let $l$ buy $c$, and let $u=\pos{\alpha_l-\rho_ld}$. We have $\rho_l\ge r$ and
+\begin{equation}\label{eq:cbuyer}
+ \alpha_l\le\rho_ld+u,\qquad D\le\rho_ld+u .
+\end{equation}
+The second inequality is clear for agents on the $c$-side, since $\rho_ld>Ed=D$. A flexible agent is a holder and has $\alpha_l\geq D$, so it follows from the first one. For holders we have equality in the first inequality: on the $c$-side $\alpha_l\ge\lambda_lD=\rho_ld$, and for flexible agents $\alpha_l\ge D>\rho_ld$. If $l$ is not a holder, she is on the $c$-side, $\alpha_l\le\lambda_lD=\rho_ld$ and $u=0$.
+
+(i) The slope is $\rho_l/r\ge1$, and by \eqref{eq:cbuyer} $U_l^r(t)\ge D+(t-D)=t$. For $l$ on the $c$-side $U_l(t)=\lambda_lt+u=\rho_l(d+\frac{t-D}E)+u\le U_l^r(t)$. For a flexible agent $U_l(t)=\alpha_l+t-D\le\alpha_l+\rho_l\frac{t-D}r=U_l^r(t)$.
+
+(ii) For the bundles $c^x$ and $ac^x$ of owners the equation follows from the definition and the remarks above. For the second claim, $V_l(b^y)=y\le U_l^r(y)$ for $y\ge D$ by (i), $V_l(c^x)=\rho_lx\le U_l^r(\sigma(c^x))$, and
+$V_l(ab^qc^x)\le\rho_ld+u+\rho_l(\frac qr+x)=U_l^r(D+q+rx)$ by \eqref{eq:cbuyer} and $1\le\rho_l/r$.
+
+(iii) Let $\eta=(t-D)/r$. The bundle $b^{y-1}$ is worth at most $t\le U_l^r(t)$, and $c^{x-1}$ is worth $\rho_l(x-1)\le\rho_l(\eta+d)$. In $ab^qc^x$ the goods $b$ are worth $q\le\rho_lq/r$. If $q\ge1$, then $\frac{q-1}r+x\le\eta$, so $\frac qr+x-1\le\eta+\frac1r-1\le\eta$; if $q=0$ and $x\geq 1$, then $x-1\le\eta$. So if a good $b$ or $c$ is removed, the rest is worth at most $\rho_ld+u+\rho_l\eta$. If $a$ is removed, the rest is worth at most
+$\rho_l(\frac qr+x)\le\rho_l(\eta+1)\le\rho_l(\eta+d)$.
+\end{proof}
+
+In an $r$-world agent $i_0$ has a $b$-stack. The conditions (P) and (Q) and compatible worlds are defined as in \cref{sec:trichotomy}. The $E$-world $S_2$ satisfies (Q).
+
+\begin{lemma}\label{lem:rcompatible}
+If an $r$-world with $1\le r\le E$ is compatible, there is a complete \EFXo{} allocation.
+\end{lemma}
+\begin{proof}
+By \cref{lem:tri} there is a state with exactly $N_b$ goods $b$ and $N_c$ goods $c$. If its level $t$ is at least $D$, we use \cref{lem:rworld}. Suppose that $t<D$. Then no holder has bought a good $c$, and an agent with a $c$-stack has at most $\ceil d$ goods $c$, since $D-rd+r(x-1)\le t<D$ implies $x-1<d$. But in $S_2$ at level $t_0\ge D$ each $c$-stack has at least $t_0/E\ge d$ goods $c$, so at least $\ceil d$. Hence
+all agents together have at most as many goods $c$ as at level $t_0$ in $S_2$, that is, at most $N_c-v_0<N_c$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:rswitch}
+Let $1\le r\le E$, and let two $r$-worlds differ only for one flexible agent $j$ with $\rho_j=r$. If the $r$-world in which $j$ buys $c$ satisfies \textup{(P)} and the one in which she buys $b$ satisfies \textup{(Q)}, then there is a complete \EFXo{} allocation.
+\end{lemma}
+\begin{proof}
+The proof is similar to that of \cref{prop:one}. We take $j$ out; she is a holder. Let the others buy according to the timetable, with $f$ goods $b$ and $w$ goods $c$ left, and consider the condition $f+rw\ge t-D$. As in the proof of \cref{prop:one}, (P) and (Q) imply that nobody wants to buy a good that is not there as long as it holds. Consider the last state in which it holds, and let $t$ be its level. Clearly $t\ge D$.
+
+\emph{If we have equality or a purchase of $b$ is due}, then $j$ receives $ab^fc^w$. This is worth $\alpha_j+f+rw\ge\alpha_j+t-D=U_j^r(t)$ to her. In the first case $f+rw=t-D$, in the second case $f\ge1$ and $f-1+rw<t-D$. So nobody objects by \cref{lem:rworld}~(iii).
+
+\emph{If a purchase of $c$ is due}, then $w\ge1$ and $f+rw\ge t-D>f+r(w-1)$. Agent $j$ receives $W=ab^qc^w$ with $q=\cceil{t-D-rw}\le f$, and $\Lambda=f-q<r$ goods $b$ are left. Again nobody objects to $W$ by \cref{lem:rworld}~(iii). We insert the $\Lambda$ goods $b$. For base bundles $X$ let $e_X=\sigma(X)-t\ge0$. By \cref{lem:rworld}~(i) and (ii), condition \eqref{eq:cover-cond} holds
+for all pairs of bundles; for $j$ this is true since $V_j(W)=\alpha_j+q+rw=U_j^r(\sigma(W))$. The position that is due to buy $c$ has $e=0$.
+
+We claim that a blocked source $Y$ satisfies $1+q_Y+e_Y>r$. Let $l$ be the agent who objects to $Y+b$ and does not see it. If a good $c$ is the cheapest good for $l$, then she is poor. By \cref{lem:rworld} and its proof, the base bundle $Y$ without one good $c$ is worth at most $\sigma(Y)-r+\pos{\alpha_l-D}$ to her, so
+\[ U_l^r(t)=t+\pos{\alpha_l-D}<t+e_Y-r+\pos{\alpha_l-D}+q_Y+1 . \]
+If a good $a$ is the cheapest good for $l$, then $\alpha_l<1$, she is not a holder, and $Y=ab^qc^x$ in the base. So $q+\rho_lx+q_Y+1>U_l^r(t)$. If $l$ buys $b$, then $\rho_l\le r$, and we get $t<q+rx+q_Y+1=t+e_Y-D+q_Y+1$, so $1+q_Y+e_Y>D\ge r$. If $l$ buys $c$, then with $\eta=(t-D)/r$ we have $q+\rho_lx+q_Y+1>\rho_l(\eta+d)$. In a state at level $t$, and
+also for $W$, we have $x\le\eta+1$. So $q+q_Y+1>\rho_l(\eta+1-x)\ge r(\eta+1-x)=t-D+r-rx$, that is, $1+q_Y+e_Y>r$.
+
+If the procedure is stuck, then \cref{lem:cover} gives $\Lambda\ge1+q_Y+e_Y>r$ for a source $Y$ with minimal $e_Y$, a contradiction. So the procedure ends with a complete \EFXo{} allocation.
+\end{proof}
+
+\begin{lemma}[Flip]\label{lem:flip}
+Suppose that for some $r_1\in[1,E]$ there is an $r_1$-world, in which $i_0$ has a $b$-stack, with a state at a level $t\ge D$ that contains at least $N_c$ goods $c$ and at most $N_b$ goods $b$. Then there is a complete \EFXo{} allocation.
+\end{lemma}
+\begin{proof}
+By \cref{lem:rcompatible} we may assume that there is no compatible $r$-world for $r\in[r_1,E]$. The given state shows $\tau_c(N_c)\le t\le\tau_b(N_b+1)$. So this $r_1$-world does not satisfy (Q), and hence it satisfies (P). The $E$-world $S_2$ satisfies (Q). For each choice of the types that the flexible agents buy, the set of prices $r$ at which it is allowed is closed, for each $r$ there is an allowed choice, and the starting times and prices are
+continuous in $r$. So \cref{lem:pair} gives an $r\in[r_1,E]$ with an $r$-world that satisfies (P) and one that satisfies (Q). They differ only for agents with $\rho_j=r$, and by \eqref{eq:gen} there is only one such agent. If she buys $c$ instead of $b$, then $c$ is bought earlier and $b$ later, so (P) is preserved. Therefore she buys $c$ in the world with (P) and $b$ in the world with (Q). Now \cref{lem:rswitch} applies.
+\end{proof}
+
+\subsection{States with a pool}\label{sec:pool}
+
+In the rest of this section $i_0$ has no bundle. A \emph{pool state} at price $r\in[1,E]$ and level $t\ge t_0$ consists of a choice of the types that the flexible agents buy, and a state at level $t$ for all agents except $i_0$, in which every agent on the $c$-side has at least as many goods as at the beginning (that is, in the given moment at level $t_0$ and price $E$). The remaining goods, $f\ge0$ goods $b$ and $v\ge0$
+goods $c$, form the pool. At the beginning no flexible agent has a good $c$. So
+\begin{equation}\label{eq:v}
+ v\le v_0,\qquad\text{and}\quad v\le v_0-1 \ \text{ if some flexible agent has a good $c$.}
+\end{equation}
+We say that a poor agent $l$ is \emph{satisfied} by the pool if $f+\rho_lv\ge U_l(t)$, and that she \emph{objects} to the pool if $v\ge1$ and $f+\rho_l(v-1)>U_l(t)$.
+
+\begin{lemma}\label{lem:pool}
+For every pool state the following holds.
+\begin{enumerate}
+\item If $v\ge1$, no poor agent objects to the pool, and some poor agent is satisfied, then there is a complete \EFXo{} allocation.
+\item If at the same price and level, for some allowed choice of the types that the flexible agents buy, the agents other than $i_0$ have a state with at least $N_c$ goods $c$ and at most $N_b-t$ goods $b$, then there is a complete \EFXo{} allocation. \textup(This state need not respect the stock of $c$.\textup)
+\item If $o\geq f$ for an integer $o\ge0$ with $t\le D+o$, and with $D+o-1\le t$ in case $o\ge1$, then $v<d$.
+\item If some poor agent is satisfied by the pool, then $f\ge1$.
+\item Suppose that $f-1+\rho_lv<U_l(t)$ for all poor agents $l$, and that $v\le v_0-1$ or $(v,t)=(v_0,t_0)$. Then $f-1+\rho_lv\le U_l(t)$ for all agents $l$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $k$ be the agent from \eqref{eq:W3}. For poor agents $U_l(t)=U_l(t_0)+(t-t_0)$, and for all agents $U_l(t)\ge U_l(t_0)+(t-t_0)$.
+
+(i) Since $k$ does not object, $f+\rho_k(v-1)\le U_k(t_0)+(t-t_0)<f_0+\rho_k(v_0-1)+(t-t_0)$. So for agents $l$ who are not poor, by \eqref{eq:W1}, \eqref{eq:W2} and $v\le v_0$
+\[ f-1+\rho_lv\le(f_0-1+\rho_lv_0)+(t-t_0)-(\rho_l-\rho_k)(v_0-v)\le U_l(t) . \]
+Thus also these agents do not object to the bundle $b^fc^v$. (If $f=0$, use $\rho_l(v-1)\le\rho_lv-1$.) The poor agent who is satisfied receives the whole pool, and $i_0$ receives her bundle, which is of the form $b^y$ with $y\ge t$ or $ab^o$ with $D+o\ge t$. This is worth at least $t=U_{i_0}(t)$ to $i_0$. By \cref{lem:rworld} the allocation is \EFXo.
+
+(ii) Give $i_0$ the $b$-stack $b^{\ceil t}$. The other agents have at most $N_b-\ceil t$ goods $b$, so at most $N_b$ goods $b$ are used, and \cref{lem:flip} applies, because $t\ge t_0\ge D$.
+
+(iii) We compare the pool state with the world $S_1$ at level $t$, in which the price is $E$, all flexible agents buy $b$, $i_0$ has a $b$-token and $l_0$ a $c$-stack. If $i_0$ has $o$ goods $b$, then there is a state of $S_1$ at level $t$ with at least $N_b-f+o\ge N_b$ goods $b$. So by (P) at least $N_c+1$ goods $c$ are due before time $t$ in $S_1$. For an agent with a $c$-stack these are $\ceil{t/E}$ goods, for an agent with a
+$c$-token $\ceil{(t-D)/E}$ goods. In the pool state the $c$-stacks have at least $d+(t-D)/r\ge t/E$ goods, and the $c$-tokens, including the one of $l_0$, have at least $(t-D)/r\ge(t-D)/E$ goods. So the agents on the $c$-side other than $l_0$ have at least as many goods $c$ in the pool state as are due for them before time $t$ in $S_1$. Therefore
+\[ N_c+1\le N_c-v-\tfrac{t-D}E+\ceil{t/E}<N_c-v-\tfrac{t-D}E+\tfrac tE+1, \]
+that is, $v<D/E=d$.
+
+(iv) Suppose that $f=0$ and that $l$ is satisfied. There is an integer $o\ge0$ as in (iii), so $v<d$. Hence $U_l(t)\le\rho_lv\le v<d<D\le t\le U_l(t)$, a contradiction.
+
+(v) By assumption and \eqref{eq:W3}, $f-1+\rho_kv<U_k(t)<f_0+\rho_k(v_0-1)+(t-t_0)$. Let $l$ be an agent who is not poor. If $v\le v_0-1$, then
+\begin{align*}
+ f-1+\rho_lv&<f_0+(t-t_0)+\rho_k(v_0-1-v)+\rho_lv\le f_0+(t-t_0)+\rho_l(v_0-1)\\ &<(f_0-1+\rho_lv_0)+(t-t_0)\le U_l(t) .
+\end{align*}
+If $v=v_0$ and $t=t_0$, we get $f-1<f_0-\rho_k<f_0$, so $f\le f_0$, and the claim follows from \eqref{eq:W1} and \eqref{eq:W2}.
+\end{proof}
+
+\subsection{The path}\label{sec:path}
+
+We now move along a path in the plane of prices and levels. First the price $r$ goes down from $E$ to $1$ while the level is $t_0$, and then the level goes up while the price is $1$. We parametrize the path by $\theta\ge0$:
+\[ r(\theta)=\max(1,E-\theta),\qquad t(\theta)=t_0+\max(0,\theta-(E-1)) . \]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=0.95cm,>=Stealth]
+ \draw[->] (0,0) -- (4.6,0) node[right,font=\small] {price $r$ of $c$};
+ \draw[->] (0,0) -- (0,3.5) node[above,font=\small] {level $t$};
+ \draw (1,0.07) -- (1,-0.07); \node[below,font=\small] at (1,-0.05) {$1$};
+ \draw (3.6,0.07) -- (3.6,-0.07); \node[below,font=\small] at (3.6,-0.05) {$E$};
+ \draw (0.05,1) -- (-0.05,1); \node[left,font=\small] at (-0.05,1) {$t_0$};
+ \draw[very thick,blue!60!black,->] (3.6,1) -- (1.03,1);
+ \draw[very thick,blue!60!black,->] (1,1) -- (1,3.2);
+ \fill (3.6,1) circle (2pt); \node[above right,font=\small] at (3.6,1) {start: $S_2$ at level $t_0$};
+ \foreach \x/\l in {2.9/{\rho_{j}},1.9/{\rho_{j'}}} {\draw[dashed] (\x,0) -- (\x,1); \node[below,font=\small] at (\x,-0.05) {$\l$};}
+ \node[font=\small,align=left] at (2.5,1.75) {flexible agents change\\ from $b$ to $c$};
+ \node[font=\small,align=left,anchor=west] at (1.1,2.75) {everybody goes on buying};
+\end{tikzpicture}
+\caption{The path used in the last case. While the price of $c$ is lowered, flexible agents become interested in $c$, and more goods $c$ leave the pool.}
+\label{fig:path}
+\end{figure}
+
+We consider pool states at price $r(\theta)$ and level $t(\theta)$ that satisfy
+\begin{equation}\label{eq:C3m}
+ v\ge1,\quad\text{and}\quad f+\rho_l(v-1)\ge U_l(t)\ \text{ for some poor agent } l .
+\end{equation}
+For $\theta=0$ the state at the beginning is an example, by \eqref{eq:W3}. There are only finitely many choices of types and numbers of goods, and for each of them the set of suitable $\theta$ is closed. It is also bounded, because \eqref{eq:C3m} implies $t(\theta)\le U_l(t)\le f+v$. So there is a maximal $\theta$ for which a pool state with \eqref{eq:C3m} exists. Among these states for the maximal $\theta$ we
+choose one for which the following number, its \emph{progress}, is as large as possible: the number of agents who buy $c$, plus the number of goods $b$ and $c$ that have been bought by agents other than the flexible agents who buy $b$. Let $r$ and $t$ be the price and the level of this state, let $(f,v)$ be its pool and let $l$ be an agent as in \eqref{eq:C3m}. We show that one of the
+Steps~1 to 4 gives a complete \EFXo{} allocation.
+
+\step{Step 1: no poor agent objects to the pool.} Then \cref{lem:pool}~(i) gives a solution, since $l$ is satisfied.
+
+\step{Step 2: some flexible agent $j$ who buys $b$ has $\rho_j=r$.} She has a bundle $ab^m$ with $m\ge t-D$. Let her buy $c$ instead, that is, she gives back the $m$ goods $b$ and wants $x$ goods $c$, where $t-D\le rx$, and $r(x-1)\le t-D$ if $x\ge1$. Then $\rho_l(x-1)\le\max(0,t-D)\le m$, and hence
+\[ (f+m)+\rho_l(v-x)\ge f+\rho_l(v-1)\ge U_l(t) . \]
+If $x\ge v$, then $f+m\ge U_l(t)\ge t$, so the state in which $j$ has $x$ goods $c$ contains at least $N_c$ goods $c$ and at most $N_b-t$ goods $b$, and \cref{lem:pool}~(ii) gives a solution. If $x<v$, we get a new pool state with pool $(f+m,v-x)$, $v-x\ge1$, and larger progress.
+By the choice of our state it does not satisfy \eqref{eq:C3m}, so no poor agent objects to the new pool. But $l$ is satisfied by it, and \cref{lem:pool}~(i) gives a solution.
+
+\step{Step 3: some agent is due to buy a good $c$ at time $t$.} We give her a good $c$. By \eqref{eq:C3m} $l$ is satisfied by the new pool $(f,v-1)$. If $v=1$, then $f\ge U_l(t)\ge t$, and the new state contains all $N_c$ goods $c$ and at most $N_b-t$ goods $b$, so \cref{lem:pool}~(ii) gives a solution. If $v\ge2$, the new state has larger progress, and we conclude as in Step~2.
+
+\step{Step 4: $r=1$ and some agent is due to buy a good $b$ at time $t$.} All flexible agents buy $c$, since $\rho_j>1=r$. So the agent who wants to buy $b$ is poor. By \cref{lem:pool}~(iv) $f\ge1$. If she gets a good $b$, we have a pool state with pool $(f-1,v)$ and larger progress. As before, no poor agent objects to this pool. If some poor agent is satisfied by it, we are done by \cref{lem:pool}~(i). Otherwise
+\[ f-1+\rho_{l'}v<U_{l'}(t)\qquad\text{for all poor agents } l' . \]
+In this case we apply \cref{lem:M} to the pool state \emph{before} this purchase, with $U_{l'}=U^1_{l'}(t)$. We check the assumptions. \Cref{lem:rworld} shows that $U^1_{l'}(t)\ge t$, that all owners have sufficient utility and that nobody objects to a bundle. The bundles $b^y$ and $ab^o$ of poor agents are worth at least $t=U^1_{i_0}(t)$ to $i_0$. \eqref{eq:C3} follows from \eqref{eq:C3m}. For \eqref{eq:INQ}
+we use \cref{lem:pool}~(v) and $U_{l'}(t)\le U^1_{l'}(t)$. This is possible: if $t>t_0\ge D$, then all flexible agents have at least one good $c$, and there is at least one flexible agent, so $v\le v_0-1$ by \eqref{eq:v}; if $t=t_0$, then $v\le v_0-1$ or $(v,t)=(v_0,t_0)$. The bundles are of the four kinds:
+\begin{itemize}
+\item $b$-stacks have poor owners and are of kind (1).
+\item $c$-stacks have owners on the $c$-side, and $x\le t-D+d+1<t+1$. So they are of kind (2).
+\item Bundles $a$ and $ac^x$ are of kind (3): $x\le t-D+1<t$ if $x\ge1$, and as in the proof of \cref{cor:easy} the owner is poor or satisfies $\alpha_{l'}>\rho_{l'}$.
+\item Bundles $ab^o$ with $o\ge1$ belong to poor agents, and $o\le t-D+1$. So they are of kind (4), and if $o\ge f$, then $v<d<D$ by \cref{lem:pool}~(iii).
+\end{itemize}
+The bundle of $l_0$ contains no good $b$. So \cref{lem:M} gives a solution.
+
+\step{Step 5: none of the above.} We show that this contradicts the choice of $\theta$, because the same choice of types and the same numbers of goods also give a pool state with \eqref{eq:C3m} for slightly larger $\theta$. Some poor agent objects to the pool, that is, a strict inequality holds, and this remains true for slightly larger~$\theta$.
+
+Suppose first that $r>1$. Then the level stays the same and $r$ becomes slightly smaller. The choice of types is still allowed, since $\rho_j<r$ for all flexible agents $j$ who buy $b$. Nothing changes for the agents who buy $b$. Consider an agent who buys $c$, with starting time $s$ and $m$ goods. She is not due to buy, so $t<s+rm$, and this remains true. If $m\ge1$, we also need $s+r(m-1)\le t$. This is clear if $s=D$. For a $c$-stack
+$s+r(m-1)=D+r(m-1-d)$. If $m-1\ge d$, this decreases with $r$; otherwise it is at most $D\le t$.
+
+Now suppose that $r=1$. Then the price stays the same and the level $t$ becomes slightly larger. The inequalities $s+p(m-1)\le t$ remain true, and $t<s+pm$ holds for all agents, because nobody is due to buy. So it remains true as well.
+
+This completes the proof of \cref{prop:last}.\qed

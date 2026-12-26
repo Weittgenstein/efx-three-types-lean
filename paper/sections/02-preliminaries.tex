@@ -1,0 +1,73 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Bundles and trimmed values}
+
+There are $n\ge1$ agents, numbered $1,\dots,n$, and three types of goods, $a$, $b$ and $c$, with $N_a,N_b,N_c\ge0$ goods.
+Agent $l$ values a good of these types at $A_l,B_l,C_l\ge0$. Since goods of the same type are identical, a bundle is
+described by three numbers; we write $a^sc^xb^q$ for the bundle of $s$ goods $a$, $x$ goods $c$ and $q$ goods $b$.
+An allocation assigns a bundle $X_l$ to each agent $l$, and it is \emph{complete} if the bundles contain $N_a$, $N_b$
+and $N_c$ goods of the three types in total.
+
+Let $V_l(X)$ be the value of the bundle $X$ for agent $l$, and let $\tr lX$ be its \emph{trimmed value}, the value of
+$X$ for $l$ after removing the good of $X$ that is cheapest for $l$; we set $\tr l\emptyset=0$. The trimmed value
+of a bundle with one good is $0$. If $\tr l{X}>u$ we say that an agent $l$ with utility $u$ \emph{objects} to $X$.
+By definition, an allocation is \EFXo{} if and only if no agent objects to the bundle of another agent, that is,
+\begin{equation}\label{eq:efx}
+ \tr l{X_k}\le V_l(X_l)\qquad\text{for all agents } l\ne k .
+\end{equation}
+
+\subsection{Generic values}\label{sec:generic}
+
+For fixed numbers $N_a,N_b,N_c$ there are only finitely many allocations, and for each of them \eqref{eq:efx} is a
+finite set of non-strict linear inequalities in the values, one for every ordered pair of agents $l\ne k$ and every type of goods present in
+$X_k$. So the set of values $(A_l,B_l,C_l)_l\in\R_{\ge0}^{3n}$ for which a complete \EFXo{} allocation
+exists is a finite union of closed sets, hence closed. Therefore it suffices to prove \cref{thm:main} for a dense set
+of values. We use the following one.
+
+\begin{definition}\label{def:generic}
+The values are \emph{generic} if all $3n$ of them are positive and the following holds: if a product of at most three
+of them (with repetitions allowed) equals another product of the same number of them, then the two products
+consist of the same factors.
+\end{definition}
+
+The values that are not generic lie in the zero set of finitely many nonzero polynomials, which has a dense complement
+in $\R_{\ge0}^{3n}$. \emph{From now on the values are generic.} We use a good $b$ as the unit of value for every agent and set
+\[ \alpha_l=A_l/B_l,\qquad \rho_l=C_l/B_l,\qquad V_l(a^sc^xb^q)=\alpha_ls+\rho_lx+q . \]
+Dividing the values of an agent by a positive number does not affect~\eqref{eq:efx}. Genericity is
+used only through the following consequences:
+\begin{equation}\label{eq:gen}
+\begin{gathered}
+\rho_l\ne1,\quad \alpha_l\ne1,\quad \alpha_l\ne\rho_l\ \text{ for all } l;\qquad
+\rho_j\ne\alpha_k \text{ for all }j,k;\\
+\alpha_i\ne\alpha_l,\quad \rho_i\ne\rho_l,\quad \alpha_i\rho_l\ne\alpha_l,\quad
+\alpha_i\rho_l\ne\alpha_l\rho_i\ \text{ for } i\ne l;\\
+\rho_j\alpha_l\ne\alpha_i\rho_l\ \text{ for } i\ne l \text{ and all } j .
+\end{gathered}
+\end{equation}
+For example, $\rho_j\alpha_l=\alpha_i\rho_l$ means $C_jA_lB_i=A_iC_lB_j$, and the two sides have different factors
+if $i\neq l$. The conditions in \cref{def:generic} do not change if the types are renamed.
+
+\subsection{Removing rounds of favourites}
+
+\begin{lemma}\label{lem:rounds}
+Let $(X_l)$ be an \EFXo{} allocation, and give each agent $l$ one more good of a type $g_l$ that is most valuable to
+her. The new allocation is \EFXo.
+\end{lemma}
+\begin{proof}
+Let $l\ne k$ and let $m$ be the value of $g_l$ for $l$. Agent $l$ now has utility $V_l(X_l)+m$. If $X_k$ is empty, the new
+bundle of $k$ has trimmed value $0$. Otherwise remove a good from the new bundle $X_k\cup\{g_k\}$. If it is
+the new good, the rest is $X_k$, whose value is $\tr l{X_k}$ plus the value of one good, so at most $V_l(X_l)+m$. If
+it is a good of $X_k$, the rest consists of $X_k$ without this good and $g_k$, so again its value is at most
+$V_l(X_l)+m$.
+\end{proof}
+
+If every type has at least as many goods as there are agents whose favourite it is, we take away one favourite good for each
+agent; by \cref{lem:rounds} it suffices to find a complete \EFXo{} allocation of the remaining goods. We repeat this as
+often as possible. When it stops, either some type has no goods left, or all three types have goods left and some
+type is \emph{contested}: there are fewer goods of this type than agents whose favourite it is. In the first case we have an
+instance with at most two types, which is treated in \cref{sec:one}. In the second case we call the
+contested type $a$. Agent $l$ likes $a$ best if and only if $\alpha_l>\max(1,\rho_l)$. So with $T:=N_a$ we have
+\begin{equation}\label{eq:contested}
+ 1\le T<\#\{l:\alpha_l>\max(1,\rho_l)\},\qquad N_b\ge1,\quad N_c\ge1 .
+\end{equation}
+In particular $n\ge2$. The condition is symmetric in $b$ and $c$.

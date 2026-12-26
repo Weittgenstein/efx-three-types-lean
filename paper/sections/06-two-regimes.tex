@@ -1,0 +1,99 @@
+\section{A contested type: the search for the price}\label{sec:two-regimes}
+
+From now on there are three types and $a$ is contested, that is, \eqref{eq:contested} holds. In this section we let the price
+of $c$ grow from $1$ upwards. As long as $E\le D$, \cref{lem:level} applies. We will see that this covers a first regime $1\le E\le F$. Then
+either we change the names of two types and start again, or we enter a second regime, in which the timetable is modified and which is the subject of
+\cref{sec:second}.
+
+\subsection{The first regime}\label{sec:first}
+
+At $E=1$ there is exactly one world, because $\rho_l\ne1$ for all $l$ and no two agents have the same bid, by~\eqref{eq:gen}. If it satisfies (Q), we
+exchange the names of $b$ and $c$. This does not change the timetable at price $1$, but (Q) becomes (P); condition~\eqref{eq:contested} is symmetric in $b$ and $c$. So we may assume that the world at $E=1$ is compatible or
+satisfies (P).
+
+Let $F$ be the $T$-th largest number in the family $\{\alpha_l:\alpha_l>\rho_l\}$. By~\eqref{eq:contested} more than $T$
+agents have $\alpha_l>\max(1,\rho_l)$, hence $F>1$.
+
+\begin{lemma}\label{lem:first}
+\begin{enumerate}
+\item For $1\le E<F$ we have $D>E$.
+\item At $E=F$ there is exactly one world. In it $D=F$, the holders are the $T$ agents in
+ \[ H=\{l:\alpha_l\ge F,\ \alpha_l>\rho_l\}, \]
+ and the $c$-stacks belong to the agents in $C=\{l:\rho_l>\max(F,\alpha_l)\}$. The agents outside $H\cup C$ satisfy $\max(\alpha_l,\rho_l)<F$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The $T$ agents in $H$ have $\alpha_l\ge F>E$ and $E\alpha_l/\rho_l>E$, so their bids are larger than $E$.
+
+(ii) No $\rho_j$ is equal to $F$, since $F$ is one of the $\alpha_k$; so the sides are determined. The bid
+$\min(\alpha_l,F\alpha_l/\rho_l)$ is at least $F$ if and only if $l\in H$, with equality only for the agent with $\alpha_l=F$. So $D=F$ and $H$ is
+the set of holders. An agent $l\notin H$ on the $c$-side has $\rho_l>F$, and $\alpha_l<F$ or $\alpha_l<\rho_l$; in both
+cases $\rho_l>\max(F,\alpha_l)$. Conversely an agent in $C$ is on the $c$-side and not in $H$. Finally let $l\notin H\cup C$. If $\alpha_l\ge F$, then $\alpha_l<\rho_l$ because $l\notin H$, but
+then $l\in C$. So $\alpha_l<F$, and then $\rho_l<F$ because $l\notin C$.
+\end{proof}
+
+\begin{proposition}\label{prop:first}
+One of the following holds.
+\begin{enumerate}
+\item There is a compatible world at some price $E\in[1,F]$, and hence a complete \EFXo{} allocation.
+\item There is a one-agent event or an exchange event at some price $E$ with $1<E<F$, and $D>E$.
+\item The world at $E=F$ satisfies \textup{(P)}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If the first and the third statement are false, then the world at $E=1$ satisfies (P) and the world at $E=F$ satisfies (Q). \Cref{lem:pair,lem:events} give an event
+at a price $E\in[1,F]$. There are two worlds at this price, so $E\ne1$ and $E\ne F$. By \cref{lem:first} $D>E$.
+\end{proof}
+
+One-agent events are solved by \cref{prop:one}, and exchange events will be solved in \cref{sec:exchange,sec:last}. So let us assume that the third case holds. We will see in \cref{sec:second} that then the price can be
+raised further, provided that the $c$-stacks can really get their first good, that is, if $N_c\ge|C|$.
+
+\subsection{If $c$ is too scarce, rename}\label{sec:rename}
+
+Suppose that the world at $E=F$ satisfies (P) and $N_c<|C|$. Then there are fewer goods $c$ than agents who like $c$ best and
+value it at more than $F$, so $c$ is contested as well, and we exchange the names of $a$ and $c$. Quantities with respect to the new names are marked with a prime:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+& new names & in terms of the old names\\
+\midrule
+types & $a'$, $b'$, $c'$ & $c$, $b$, $a$\\
+values & $\alpha'_l$, $\rho'_l$ & $\rho_l$, $\alpha_l$\\
+number of tokens & $T'=N_{a'}$ & $N_c$\\
+stock of the priced type & $N_{c'}$ & $T$\\
+threshold & $F'$ & $T'$-th largest number in $\{\rho_l:\rho_l>\alpha_l\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:rename}
+In this situation condition \eqref{eq:contested} holds for the new names, $F'>F$, and one of the following holds with respect to the new names.
+\begin{enumerate}
+\item There is a compatible world at a price $E'\in[F,F']$ with $D'\ge E'$, and hence a complete \EFXo{} allocation.
+\item There is a one-agent event or an exchange event at a price $E'$ with $F\le E'<F'$ and $D'>E'$.
+\item The world at price $F'$ satisfies \textup{(P)}, and $N_{c'}\ge|C'|$, where $C'=\{l:\rho'_l>\max(F',\alpha'_l)\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The $|C|>T'$ agents in $C$ have $\alpha'_l=\rho_l>\max(F,\alpha_l)\ge\max(1,\rho'_l)$, and $T'=N_c\ge1$, so \eqref{eq:contested} holds. They also show that $F'>F$. \Cref{lem:first} holds for
+the new names; in particular $D'>E'$ for $F\le E'<F'$.
+
+Consider the price $E'=F$ and a world in which all agents with $\rho'_l=\alpha_l\ge F$ are on the $c'$-side. (Only the agent with $\alpha_l=F$ has a choice.) We claim that it does not satisfy (Q).
+An agent whose bid $\min(\rho_l,F\rho_l/\alpha_l)$ is larger than $F$ belongs to $C$. As $D'>F$, all holders are in $C$, and so no agent in $H$ is a holder.
+Therefore the $T$ agents in $H$ have $c'$-stacks, and each of them buys a good $c'$ at time $0$. There are only $N_{c'}=T$ goods $c'$. So $\tau_{c'}(N_{c'})=0\le\tau_b(N_b+1)$, and (Q) does not hold.
+
+If the first statement is false, then this world satisfies (P). If the world at price $F'$ satisfies (Q), then \cref{lem:pair,lem:events} give an event
+at a price $E'\in[F,F']$, and $E'\ne F'$ because there is only one world at price $F'$. If it satisfies (P), we have the third case, because
+\[ |C'|=\#\{l:\alpha_l>\max(F',\rho_l)\}\le\#\{l:\alpha_l>F,\ \alpha_l>\rho_l\}=T-1<N_{c'}.\qedhere \]
+\end{proof}
+
+We summarize what remains to be done.
+
+\begin{corollary}\label{cor:remaining}
+Suppose that $a$ is contested. Then there is a complete \EFXo{} allocation if, for all choices of the names of the types for which $a$ is contested, there is one
+in each of the following two situations.
+\begin{enumerate}
+\item There is an exchange event at a price $E>1$, and $D>E$.
+\item The world at price $F$ satisfies \textup{(P)} and $N_c\ge|C|$.
+\end{enumerate}
+\end{corollary}

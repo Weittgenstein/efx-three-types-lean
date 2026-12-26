@@ -1,0 +1,17 @@
+\section{The role of AI and the history of the proof}\label{sec:ai}
+
+This section describes how the result was obtained. It is based on the records of the project.
+
+\paragraph{What was done by the AI system.} The work was done with Claude, a family of AI models developed by Anthropic, used through the command-line tool Claude Code. The models were Claude Opus~5.5 (from 14 to 23 December 2026) and Claude Opus~5.6 (from 23 December 2026). The system proposed the statement as a goal, found the idea of prices and clocks and the covering lemma, wrote the proof, wrote programs for experiments, wrote the complete Lean formalization and the scripts for checking it, searched the
+literature, and wrote the text of this paper, including this section. The proof was found and formalized between 24 and 26 December 2026.
+
+\paragraph{What was done by the human author.} The author set the goal of the project and the rules for the work, provided the computer and approved the use of computing time, agreed to the directions proposed by the system, arranged for critical reviews in separate AI sessions and passed on their reports, and decided that the proof should be formalized and that this paper should be written. According to the records, the author did not write parts of the proof, the programs or the formalization, and did not check
+the proof line by line. The author takes responsibility for this publication. \todo{to be confirmed by the author}
+
+\paragraph{Reviews by AI.} There were nine rounds of critical review by separate AI sessions (\todo{model used for the reviews}), two of which concerned the theorem of this paper. They found real defects: an early version of \cref{lem:M} was false as stated because assumptions were missing, the argument for another lemma was incorrect, a test program did not follow the written proof, and a checking script could be circumvented. All of them were repaired, and none of them affected the truth of the theorem. These reviews are not a
+substitute for peer review by humans, which has not taken place.
+
+\paragraph{Errors on the way.} The first version of the proof was tested by a program that followed the case analysis on $82.9$ million cases. In 22 of them it failed. Four failures were caused by exact ties, which generic values exclude, but the other 18 revealed a real gap in the argument. More gaps were found when the proof was written down in detail and when it was formalized; in particular the treatment of the last case (\cref{sec:last}) was replaced by a new argument. We mention this because it illustrates why we
+do not consider numerical experiments or an informal proof by an AI system as sufficient evidence. The experiments are not part of the proof, and they tested an older version of it.
+
+\paragraph{Why the result can be trusted.} In our opinion the main reason is the formal proof. A reader who wants to be sure that \cref{thm:main} is true does not have to trust the AI system or the author. It is enough to compare the formal statement with the intended one and to run the checks described in \cref{app:statement}, which rely on the correctness of the proof checkers. The text of the proof is meant to explain \emph{why} the theorem is true, and we are grateful for reports of errors or unclear passages in it.
