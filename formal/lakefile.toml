@@ -19,3 +19,7 @@ rev = "v4.37.0-rc2"
 [[lean_lib]]
 name = "Formal"
 globs = ["Formal.+"]
+
+# the statements without proofs, for `lake comparator`; not a default target
+[[lean_lib]]
+name = "Challenge"

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Machine-readable description of the formalization, see https://github.com/mathlib-initiative/formalization.yaml
+version: "v0.4"
+
+project:
+  name: "EFX allocations exist for three types of goods"
+  description: >-
+    For any number n ≥ 1 of agents with additive nonnegative real valuations and any finite set of goods of three types, with
+    any number of goods of each type, there is an allocation of all the goods that is envy-free up to any good in the strong
+    sense (EFX₀): no agent prefers the bundle of another agent after the removal of any single good from it, even a good of
+    value zero. This answers a question of Gorantla, Marwaha and Velusamy (SODA 2023) for three types of goods.
+  authors: ["Linwei Song"]
+  responsible_maintainers: ["Linwei Song"]
+  license: "NOASSERTION"
+
+sources:
+  - title: "EFX Allocations Exist for Three Types of Goods"
+    authors: ["Linwei Song"]
+    type: "original-proof"
+    location: "Theorem 1.1; LaTeX sources in the folder paper"
+    relationship: "other"
+    note: "The theorem is first presented in this repository, by the paper and the formal proof together."
+  - title: "Fair allocation of a multiset of indivisible items"
+    authors: ["Pranay Gorantla", "Kunal Marwaha", "Santhoshini Velusamy"]
+    id: "https://doi.org/10.1137/1.9781611977554.ch13"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves existence for at most two types of goods and asks about three or more. The formal proof for two types
+      (Formal/TwoTypes.lean) follows its algorithm.
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24852984"
+    relationship: "independent"
+    note: "efx-goods-lean by Nakamoto Umaru: exact EFX₀ allocations for two types of goods and any number of agents."
+
+classification:
+  arxiv: ["cs.GT"]
+  msc2020: ["91B32", "68V20"]
+
+status:
+  scope: >-
+    The main theorem is formalized completely. Nothing is claimed about four or more types of goods, algorithms, running time or
+    Pareto optimality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - name: "EFX₀ allocations for three types of goods, given the number of goods of each type"
+      declaration: "EFX.Clock.three_types"
+      file: "formal/Formal/ThreeTypes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "formal/comparator.json"
+    - name: "The same for an arbitrary finite set of goods"
+      declaration: "EFX.Clock.three_types_goods"
+      file: "formal/Formal/ThreeTypes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "formal/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "The AI system found the proof and wrote the complete formalization, the scripts and the paper."
+  notes: >-
+    The human author set the goal and the rules for the work, agreed to the directions proposed by the system and decided
+    that the proof should be formalized. The author did not write parts of the formalization and did not check the proof line by line. Section 12 of the
+    paper gives the full account.
+
+fidelity:
+  divergences: >-
+    The formal statement corresponds to Theorem 1.1 of the paper; no divergence is known. The formal proof deviates from the written proof in some places,
+    which are listed in Section 11 of the paper.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Gemini 4 Neon"]
+  notes: >-
+    Nine rounds of critical review by separate AI sessions during the project, two of them about this theorem. There has been no peer review by
+    humans.

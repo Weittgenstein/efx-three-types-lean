@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the theorem or the formal proof, please cite this work and the commit you used."
+type: software
+title: "EFX Allocations Exist for Three Types of Goods"
+authors:
+  - family-names: Song
+    given-names: Linwei
+    affiliation: "University of New South Wales (UNSW Sydney)"
+repository-code: "https://github.com/Weittgenstein/efx-three-types-lean"
+abstract: >-
+  Paper and formal proof in Lean 4 of the following theorem: for any number of agents with additive nonnegative valuations
+  and any finite set of goods of three types, with any number of goods of each type, there is an allocation of all the goods
+  that is envy-free up to any good in the strong sense (EFX₀).
+keywords:
+  - fair division
+  - envy-freeness up to any good
+  - EFX
+  - indivisible goods
+  - algorithmic game theory
+  - Lean 4
+  - formal verification

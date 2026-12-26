@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" width="880" height="318" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Prices and clocks: a timetable that ends in an EFX allocation</title>
+<desc id="d">Four agents, one good a, eight goods b at price 1 and two goods c at price 5/2. Agent 1 holds a and pauses until time 5. Agents 2 and 4 buy a good b at times 0, 1, 2, 3. Agent 3 buys a good c at times 0 and 2.5. After the purchases at time 3 all goods are handed out and the bundles are a; b b b b; c c; b b b b.</desc>
+<rect x="0.5" y="0.5" width="879" height="317" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="20" y="36" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold" font-style="normal">Everybody buys when the clock reaches the amount already spent</text>
+<text x="723" y="36" font-size="14" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">bundles at time 3</text>
+<text x="20" y="85" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-style="normal">agent 1</text>
+<text x="20" y="101" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">holds the token</text>
+<line x1="215" y1="86" x2="697" y2="86" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="20" y="135" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-style="normal">agent 2</text>
+<text x="20" y="151" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">prefers b</text>
+<line x1="215" y1="136" x2="697" y2="136" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="20" y="185" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-style="normal">agent 3</text>
+<text x="20" y="201" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">prefers c</text>
+<line x1="215" y1="186" x2="697" y2="186" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="20" y="235" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-style="normal">agent 4</text>
+<text x="20" y="251" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">prefers b</text>
+<line x1="215" y1="236" x2="697" y2="236" stroke="#d1d9e0" stroke-width="1.5"/>
+<line x1="215" y1="86" x2="605" y2="86" stroke="#8a6a00" stroke-width="4" opacity="0.45"/>
+<rect x="294.56" y="75" width="150" height="22" fill="#ffffff"/>
+<text x="369.56" y="91" font-size="13" fill="#8a6a00" text-anchor="middle" font-weight="normal" font-style="normal">pauses until time 5</text>
+<line x1="468.5" y1="58" x2="468.5" y2="268" stroke="#1f2328" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M215 71 L230 86 L215 101 L200 86 Z" fill="#fff1c2" stroke="#8a6a00" stroke-width="1.6"/>
+<text x="215" y="91" font-size="14" fill="#8a6a00" text-anchor="middle" font-weight="bold" font-style="normal">a</text>
+<circle cx="605" cy="86" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="605" y="91" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="683" cy="86" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="683" y="91" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="215" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="215" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="293" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="293" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="371" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="371" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="449" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="449" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="527" cy="136" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="527" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="605" cy="136" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="605" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="683" cy="136" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="683" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="215" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="215" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="293" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="293" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="371" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="371" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="449" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="449" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="527" cy="236" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="527" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="605" cy="236" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="605" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="683" cy="236" r="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="683" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<rect x="203" y="174" width="24" height="24" rx="3" fill="#fde3d3" stroke="#b5480f" stroke-width="1.6"/>
+<text x="215" y="191" font-size="14" fill="#b5480f" text-anchor="middle" font-weight="bold" font-style="normal">c</text>
+<rect x="398" y="174" width="24" height="24" rx="3" fill="#fde3d3" stroke="#b5480f" stroke-width="1.6"/>
+<text x="410" y="191" font-size="14" fill="#b5480f" text-anchor="middle" font-weight="bold" font-style="normal">c</text>
+<rect x="593" y="174" width="24" height="24" rx="3" fill="#ffffff" stroke="#b5480f" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text x="605" y="191" font-size="14" fill="#b5480f" text-anchor="middle" font-weight="bold" font-style="normal">c</text>
+<line x1="215" y1="268" x2="697" y2="268" stroke="#59636e" stroke-width="1.2"/>
+<line x1="215" y1="264" x2="215" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="215" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<line x1="293" y1="264" x2="293" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="293" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="371" y1="264" x2="371" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="371" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="449" y1="264" x2="449" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="449" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="527" y1="264" x2="527" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="527" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="605" y1="264" x2="605" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="605" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="683" y1="264" x2="683" y2="272" stroke="#59636e" stroke-width="1.2"/>
+<text x="683" y="288" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="20" y="288" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">time = money spent</text>
+<text x="20" y="307" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal" font-style="normal">prices: b costs 1, c costs 5/2; solid = bought, dashed = due later</text>
+<path d="M735 71 L750 86 L735 101 L720 86 Z" fill="#fff1c2" stroke="#8a6a00" stroke-width="1.6"/>
+<text x="735" y="91" font-size="14" fill="#8a6a00" text-anchor="middle" font-weight="bold" font-style="normal">a</text>
+<circle cx="735" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="735" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="764" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="764" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="793" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="793" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="822" cy="136" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="822" y="141" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<rect x="723" y="174" width="24" height="24" rx="3" fill="#fde3d3" stroke="#b5480f" stroke-width="1.6"/>
+<text x="735" y="191" font-size="14" fill="#b5480f" text-anchor="middle" font-weight="bold" font-style="normal">c</text>
+<rect x="752" y="174" width="24" height="24" rx="3" fill="#fde3d3" stroke="#b5480f" stroke-width="1.6"/>
+<text x="764" y="191" font-size="14" fill="#b5480f" text-anchor="middle" font-weight="bold" font-style="normal">c</text>
+<circle cx="735" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="735" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="764" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="764" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="793" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="793" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+<circle cx="822" cy="236" r="12" fill="#dbe9fb" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="822" y="241" font-size="14" fill="#1f5fa8" text-anchor="middle" font-weight="bold" font-style="normal">b</text>
+</svg>
