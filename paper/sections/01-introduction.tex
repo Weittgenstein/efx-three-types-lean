@@ -88,7 +88,9 @@ human, and it has not been peer reviewed. This is why we consider the formal pro
 Plaut and Roughgarden~\cite{PR20} proved existence for two agents and for agents with identical valuations, even for
 general valuations. Chaudhury, Garg and Mehlhorn~\cite{CGM24} proved it for three additive agents. For any number of
 agents, complete EFX allocations are known to exist for two~\cite{Mah23} and for three~\cite{HGNV25} different additive
-valuations, for goods that take at most two different values~\cite{ABFHV21}, and for at most $n+3$ goods~\cite{Mah24}. For four
+valuations, for goods that take at most two different values~\cite{ABFHV21}, for at most $n+3$ goods~\cite{Mah24}, recently improved to $n+4$
+goods~\cite{CWW26} and in a manuscript to $n+5$ goods~\cite{Bra26}, and for agents who assign a positive value to at most two,
+three or four goods each~\cite{LO26,Lin26a,Lin26b}. For four
 agents, computer-assisted proofs cover at most nine goods~\cite{AFM26} and, in a recent preprint, at most ten
 goods~\cite{Li26}. Beyond additive valuations existence fails: Akrami et al.~\cite{AMMMSSW26} give a counterexample with
 three agents and eight goods, which can be realized with submodular valuations. For arbitrary additive valuations the
@@ -103,7 +105,10 @@ that are also Pareto optimal, computable in quasilinear time, and they list thre
 Atashbar~\cite{Ata26}, who proves the existence of \EFXo{} allocations for three types of goods and a fixed number of
 goods: at most $15$ goods for four agents, $12$ goods for five agents and $10$ goods for six agents. The proof consists of
 exact certificates found and checked by computer; the case of arbitrary multiplicities is explicitly left open there.
-To the best of our knowledge, \cref{thm:main} is the first existence result for three types of goods that holds for
+Peng~\cite{Peng26} studies abundant goods for any number of types: for fixed nonnegative valuations there is a type such that
+\EFXo{} allocations exist whenever there are sufficiently many goods of this type, whatever the numbers of the other goods are.
+The number needed depends on the valuations, and existence for all multiplicities is said to be open there as well.
+To the best of our knowledge (as of December 2026), \cref{thm:main} is the first existence result for three types of goods that holds for
 arbitrary $n$ and arbitrary multiplicities. The theorem of~\cite{HGNV25} on three types of \emph{agents} concerns the
 transposed situation; neither result implies the other.
 
@@ -119,8 +124,10 @@ Proof assistants have been used for EFX before. The three main theorems of He an
 theorem for four agents with bi-valued costs, are reported to be formalized in Lean. Akrami et
 al.~\cite{AMMMSSW26} describe a Lean verification of the encoding that led to their first counterexample, and a Lean
 formalization of the existence of complete $\alpha$-EFX allocations with $\alpha\approx0.647$ is
-available~\cite{PHVlean26}. We are not aware of an earlier machine-checked proof of the existence of (exact) EFX
-allocations of goods for an unbounded number of agents, but we have not searched for this systematically.
+available~\cite{PHVlean26}. There are also Lean proofs of the existence of exact \EFXo{} allocations for an unbounded number of
+agents: for agents who assign a positive value to at most two, three or four goods each~\cite{LO26,Lin26a,Lin26b}, for at most $n+4$ goods~\cite{CWW26},
+and for two types of goods~\cite{Uma26}. We have read the descriptions of these projects and, for two types of goods, the
+formal statement, but we have not checked the proofs ourselves. We are not aware of an earlier machine-checked proof for three types of goods.
 
 \subsection{Organization}
 
