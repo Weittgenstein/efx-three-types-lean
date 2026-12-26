@@ -71,10 +71,11 @@ lake build
 lake comparator
 ```
 
-This program is part of Lean. It checks that the theorems that were proved are exactly those in `Challenge.lean`, that the
-proof uses only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`, and that Lean's kernel accepts it.
-It builds the proof itself in a sandbox. For the strongest guarantee run it in a fresh copy of this repository, after
-`lake exe cache get` and before step 2.
+This program is part of Lean. It checks that the theorems that were proved are exactly those in `Challenge.lean`, that
+the proof uses only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`, and that Lean's kernel
+accepts it. It builds the proof itself in a sandbox. (Some versions of Ubuntu restrict such sandboxes; the
+[workflow](.github/workflows/lean.yml) that we run on GitHub shows the setting that is needed there.) For the strongest
+guarantee run it in a fresh copy of this repository, after `lake exe cache get` and before step 2.
 
 **4. Run all checks.** In the main folder, with Python 3 and no further packages:
 
@@ -82,10 +83,11 @@ It builds the proof itself in a sandbox. For the strongest guarantee run it in a
 python3 scripts/check_lean.py
 ```
 
-This takes a few minutes. The compiled proof is replayed, exported with everything it depends on, and checked by two more
-programs, `nanoda` (written in Rust) and `con-leche`. Damaged proofs, a proof with `sorry` and a proof from an additional
-axiom must be rejected. The output should contain `RESULT: all checks passed`. [`formal/README.md`](formal/README.md) has
-the details and the hash of the exported proof.
+This takes a few minutes. The compiled proof is replayed, exported with everything it depends on, and checked by two
+more programs, `nanoda` (written in Rust) and `con-leche`. Damaged proofs, a proof with `sorry` and a proof from an
+additional axiom must be rejected. The output should contain `RESULT: all checks passed`. This script does not compare
+the theorem with `Challenge.lean`: that the statement itself has not been changed is checked in step 3.
+[`formal/README.md`](formal/README.md) has the details and the hash of the exported proof.
 
 | this is checked by programs | this is not |
 |---|---|
@@ -97,7 +99,7 @@ the details and the hash of the exported proof.
 
 | path | content |
 |---|---|
-| [`paper/`](paper/) | LaTeX sources of the paper; `main.tex` compiles with any recent LaTeX distribution, for example with `tectonic main.tex` |
+| [`paper/`](paper/) | LaTeX sources of the paper; `main.tex` compiles with any recent LaTeX distribution, for example with `tectonic main.tex` in this folder |
 | [`formal/Challenge.lean`](formal/Challenge.lean) | the statement without the proof |
 | [`formal/Formal/`](formal/Formal/) | the proof: 27 modules, about 10,500 lines; the final theorems are in [`ThreeTypes.lean`](formal/Formal/ThreeTypes.lean) |
 | [`scripts/check_lean.py`](scripts/check_lean.py) | all checks of the formal proof |
@@ -108,11 +110,11 @@ Section 11 of the paper lists, step by step, where each part of the written proo
 
 ## The role of AI
 
-The proof, its formalization, the scripts and the text of the paper were produced by an AI system (Claude, Anthropic). The
-human author set the goal and the rules, arranged for critical reviews by another AI model, decided what to formalize and
-publish, and takes responsibility for the publication, but did not check the proof line by line. The paper has not been peer
-reviewed. This is why the formal proof and the ways to check it have so much weight here. Section 12 of the paper gives the
-full account, including the errors that were found on the way.
+The proof, its formalization, the scripts and the text of the paper were produced by an AI system (Claude, Anthropic).
+The human author set the goal and the rules, arranged for critical reviews by AI models of another company, decided what
+to formalize and publish, and takes responsibility for the publication, but did not check the proof line by line. The
+paper has not been peer reviewed. This is why the formal proof and the ways to check it have so much weight here.
+Section 12 of the paper gives the full account, including the errors that were found on the way.
 
 ## Citation
 

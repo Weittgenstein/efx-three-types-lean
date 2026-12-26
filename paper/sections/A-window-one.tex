@@ -1,15 +1,40 @@
 \section{Window 1}\label{app:K1}
 
-In this appendix we prove \cref{prop:K1}. We use the notation of \cref{sec:exchange}. Let $\delta=0$ in the first alternative of the proposition and $\delta=1$ in the second one. Since $f=h+\by$ and $v=w-\bx$, both alternatives say that
+In this appendix we prove \cref{prop:K1}. We use the notation of \cref{sec:exchange}.
+
+\subsection{Who can object to \texorpdfstring{$W$}{W}?}
+
+We begin with a lemma that tells us who can object to the bundle $W$ of window~1. It will also be used in \cref{app:table}.
+
+\begin{lemma}\label{lem:valid}
+Suppose that $\Cone$ and \eqref{eq:H2} hold, and that one of the two alternatives in \cref{prop:K1} is satisfied. Then
+\begin{equation}\label{eq:poorH2}
+ h+\rho_i(w-1)\le U_i(t)\qquad\text{for all poor agents } i,
+\end{equation}
+and only flexible agents can object to the bundle $W=c^wb^p$ of window~1. If \eqref{eq:H3} holds, a flexible agent $g$ objects if and only if $p\ge1$ and $\rho_gw+p-1>U_g(t)$.
+\end{lemma}
+\begin{proof}
+Let $i$ be poor. If \eqref{eq:H3} holds, then, since $f+\rho_iv=h+\by+\rho_i(w-\bx)$,
+\[ h+\rho_i(w-1)\le U_i(t)+\rho_i(\bx-1)-\by\le U_i(t) \]
+by \eqref{eq:counts}. In the second alternative we get in the same way $h+\rho_i(w-1)\le U_i(t)+\rho_i\bx-\by$. We have to show $\rho_i\bx\le\by$, and we may assume $\bx\ge1$. The virtual purchase of $c$ is the last one at any given time, and the next purchase at time $t$ belongs to a common agent. So the last virtual
+purchase of $c$ happened before time $t$, that is, $D+E(\bx-1)<t$, and hence $\by\ge t-D>E(\bx-1)\ge\bx-1$. Since $\by$ and $\bx$ are integers, $\by\ge\bx\ge\rho_i\bx$. This proves \eqref{eq:poorH2}.
+
+By \cref{lem:short}~(iii) $w\ge1$, so $W$ contains a good $c$. For a poor agent $i$ the cheapest good of $W$ is $c$, and $\tr iW=\rho_i(w-1)+p\le\rho_i(w-1)+h\le U_i(t)$. For an agent $l$ on the $c$-side the cheapest good is $b$ if there is one. If $p\ge1$, then
+$p-1<U_\kappa(t)-\rho_\kappa w\le U_l(t)-\rho_lw$ by the choice of $\kappa$, so $\tr lW=\rho_lw+p-1<U_l(t)$. If $p=0$, then $\tr lW=\rho_l(w-1)\le U_l(t)$ by \eqref{eq:H2}.
+
+Let $g$ be flexible. If $p\ge1$, then $\tr gW=\rho_gw+p-1$. If $p=0$ and \eqref{eq:H3} holds, then $\tr gW=\rho_g(w-1)\le U_g(t)-f+\rho_g(\bx-1)\le U_g(t)$, since $f\ge\by\ge\rho_g(\bx-1)$.
+\end{proof}
+
+\subsection{Preparations}
+
+From now on we assume that window~1 is valid. Let $\delta=0$ in the first alternative of the proposition and $\delta=1$ in the second one. Since $f=h+\by$ and $v=w-\bx$, both alternatives say that
 \begin{equation}\label{eq:H3d}
  h+\by+\rho_g(w-\delta-\bx)\le U_g(t)\qquad\text{for all $g$ on the $b$-side,}
 \end{equation}
 and we have $w\ge\max(\bx,1)$ by \cref{lem:short}, and $w\ge\bx+\delta$ because $v\ge1$ if $\delta=1$.
 
-\subsection{Preparations}
-
 We start from the base of window~1. First we give a good $b$ to every agent who is due to buy $b$ at time $t$ and has not done so, including $i_0$ with her token bundle. The bundles of these agents have price exactly $t$, so by \cref{lem:due} nobody objects. The goods are taken from the $h-p$ leftover goods, and if these are used up, we have a complete \EFXo{} allocation. If $\delta=1$, there is nothing to do, since the goods $b$ are bought before the
-goods $c$. From now on the \emph{base} is the allocation after these purchases, and $h$ and $\by$ denote the numbers after them. The number $\Lambda=h-p$ of leftover goods and the left-hand sides of \eqref{eq:H2} and~\eqref{eq:H3d} have not increased, so these inequalities still hold; note that $h+\by$ does not change if $i_0$ gets a good. By \cref{lem:valid} and its proof
+goods $c$. From now on the \emph{base} is the allocation after these purchases, and $h$ and $\by$ denote the numbers after them. The number $\Lambda=h-p$ of leftover goods and the left-hand sides of \eqref{eq:poorH2}, \eqref{eq:H2} and~\eqref{eq:H3d} have not increased, so these inequalities still hold; note that $h+\by$ does not change if $i_0$ gets a good. The first two of them say that
 \begin{equation}\label{eq:A3}
  h+\rho_l(w-1)\le U_l(t)\qquad\text{for all $l$ who are poor or on the $c$-side.}
 \end{equation}
@@ -19,7 +44,7 @@ For $l=l_0$, where $U_{l_0}(t)=\lambda_{l_0}t$, this gives
 \end{equation}
 
 \step{The base.} Now all $b$-stacks have the same number $y_0$ of goods, where $y_0-1\le t<y_0$. If $t\ge D$, all $b$-tokens (including that of $i_0$) have the same number $o=\by\ge1$ of goods $b$, where $D+o-1\le t<D+o$. If $t<D$, then $o=\by=0$. A $c$-token has $m\in\{\bx,\bx+1\}$ goods $c$, and $m=\bx+1$ is only possible if $t=D+E\bx$, because the virtual token buys after all others. For a base bundle $X$ let
-$e_X=\pi(X)-t$. In particular $e_W=Ew+p-t$. We have $e_X\ge0$ for all $X$; for $W$ this follows from $p\ge U_\kappa(t)-\rho_\kappa w\geq\lambda_\kappa(t-Ew)$. For $t\ge D$ let
+$e_X=\pi(X)-t$. In particular $e_W=Ew+p-t$. We have $e_X\ge0$ for all $X$; for $W$ this follows from $p\ge0$ if $t\le Ew$, and from $p\ge U_\kappa(t)-\rho_\kappa w\ge\lambda_\kappa(t-Ew)\ge t-Ew$ if $t>Ew$. For $t\ge D$ let
 \[ e_b=y_0-t,\qquad e_a=D+o-t;\qquad 0<e_b\le1,\quad0<e_a\le1 . \]
 These are the values of $e_X$ for the $b$-stacks and the $b$-tokens.
 
@@ -53,7 +78,7 @@ A $b$-stack is seen by everybody, so it is not blocked. Therefore \emph{all sour
 \begin{equation}\label{eq:A4}
  E<1+q_Y+e_Y\le h-p+e_W=h+Ew-t\le Ew-\by-\rho_{i_0}(w-\delta-\bx) .
 \end{equation}
-If $w=\bx$, then $\delta=0$, $\bx\ge1$, and the right-hand side is $E\bx-\by\le E$ by \eqref{eq:counts}, a contradiction. So $w\ge\bx+1$. This is the claim if $m'=\bx$. If $m'=\bx+1$, then $t=D+E\bx$ and therefore $\by\ge t-D=E\bx$. If we had $w=\bx+1$, the right-hand side of \eqref{eq:A4} would be at most $E(\bx+1)-E\bx=E$. So $w\ge\bx+2$.
+If $w=\bx$, then $\delta=0$ and $\bx\ge1$, since $w\ge\bx+\delta$ and $w\ge1$, and the right-hand side is $E\bx-\by\le E$ by \eqref{eq:counts}, a contradiction. So $w\ge\bx+1$. This is the claim if $m'=\bx$. If $m'=\bx+1$, then $t=D+E\bx$ and therefore $\by\ge t-D=E\bx$. If we had $w=\bx+1$, the right-hand side of \eqref{eq:A4} would be at most $E(\bx+1)-E\bx=E$. So $w\ge\bx+2$.
 
 \step{(v) $Y$ is not blocked by an agent $l$ on the $c$-side.} Otherwise $\alpha_l<1$, the good $a$ is the cheapest one for $l$, and $\rho_lm+q_Y+1>U_l(t)\ge h+\rho_l(w-1)\ge p+1+q_Y+\rho_l(w-1)$. So $m>w-1$, which contradicts (iv).
 

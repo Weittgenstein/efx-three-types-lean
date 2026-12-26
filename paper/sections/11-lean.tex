@@ -39,7 +39,7 @@ rounds of favourites & \cref{lem:rounds} & \lean{Rounds.top\_round}, \lean{Reduc
 two types & \cref{thm:two} & \lean{TwoTypes.two\_types\_efx0} (different proof) & \lean{TwoTypes}\\
 every state is \EFXo & \cref{lem:price,lem:level} & \lean{Clock.acc\_price}, \lean{Clock.acc\_level} & \lean{Clock}\\
 trichotomy, critical pairs & \cref{lem:tri,lem:pair} & \lean{Sched.tri}, \lean{Sched.critical\_pair} & \lean{Sched}\\
-first regime, renaming & \cref{prop:first,prop:rename} & \lean{Clock.stage1}, \lean{Clock.adjacent}, \lean{Clock.contested} & \lean{Stage1}, \lean{Stage1Top}, \lean{Top}\\
+first regime, renaming & \cref{prop:first,prop:rename} & \lean{Clock.stage1}, \lean{Clock.adjacent}, \lean{Clock.contested} & \lean{Stage1Top}, \lean{Top}\\
 second regime & \cref{lem:level2,prop:second} & \lean{Clock.acc\_level2}, \lean{Clock.event2}, \lean{Clock.stage2} & \lean{Stage2}, \lean{Stage2Top}\\
 insertion, covering lemma & \cref{lem:procedure,lem:cover} & \lean{Insert.insertion}, \lean{Insert.cover\_point}, \lean{Insert.cover\_sum} & \lean{Insert}\\
 blocked sources & \cref{lem:blocked} & \lean{Clock.blocked\_cost} & \lean{Clock}\\
@@ -61,6 +61,8 @@ The most important differences are the following.
 \begin{itemize}
 \item \emph{Two types.} The formal proof of \cref{thm:two} follows the algorithm of Gorantla, Marwaha and Velusamy~\cite{GMV23}. The proof in \cref{sec:one} has not been formalized separately. (The one-agent event has been, for the case with three types.)
 \item \emph{Conditions \textup{(P)} and \textup{(Q)}.} In the formal proof they are not expressed by the times $\tau_b,\tau_c$ but by the states: every state at any level that contains at least $N_b$ goods $b$ contains at least $N_c+1$ goods $c$, and similarly for (Q).
+\item \emph{Critical events and genericity.} In the text, genericity is used in \cref{lem:events,prop:second,lem:flip} to show that the two worlds at a critical price differ only for one or two agents. The formal proof does not need this. It connects two worlds with (P) and (Q) at the same price by a path on which, in each step, one agent changes her type or two agents exchange a token, and finds two consecutive worlds with (P) and (Q) on this path (\lean{Clock.adjacent}, \lean{Clock.stage2}, \lean{Clock.flip}). Genericity is still used in other places, for instance at the price~$F$ (\lean{Clock.exists\_F}, \lean{Clock.at\_F}) and for the exchange events (\lean{Clock.exchange\_solved}). The formal condition (\lean{Clock.GenW}) is weaker than \cref{def:generic}: two products of three values must be different if one of them has a factor that does not occur in the other.
+\item \emph{Goods that are due at the same time.} In \cref{sec:two-worlds} we only require that all goods $b$ are bought before the goods $c$ and that the virtual purchase of $c$ is the last one. The formal proof (\lean{Clock.prio}) also fixes an order among the goods $b$: first the token of $i_0$, then the $b$-tokens of poor agents, then the other agents who buy $b$.
 \item \emph{The order of cases.} In \cref{app:table} the cases of an exchange event are sorted by the last moments at which $\Conem$ and $\Ctwo$ hold. The formal proof considers the last state at which at least one of the two conditions holds, and distinguishes cases there. The inequalities are the same.
 \item \emph{Window 1.} The two alternatives in \cref{prop:K1} are one statement with a parameter in the formal proof, similar to $\delta$ in \cref{app:K1}.
 \end{itemize}

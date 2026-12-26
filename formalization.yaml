@@ -77,7 +77,8 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  reviewers: ["Gemini 4 Neon"]
+  reviewers: ["Gemini 4 Neon", "Google Gemini (exact version not recorded)"]
   notes: >-
-    Nine rounds of critical review by separate AI sessions during the project, two of them about this theorem. There has
-    been no peer review by humans.
+    Ten rounds of critical review by separate AI sessions during the project. Two of the first nine were about this
+    theorem; the tenth covered the complete paper, the formal proof and the repository. There has been no peer review by
+    humans.

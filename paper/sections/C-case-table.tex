@@ -1,25 +1,6 @@
 \section{The cases of an exchange event}\label{app:table}
 
-In this appendix we prove \cref{prop:exchange}, assuming \cref{prop:K1,prop:K2b,prop:last}. We use the notation of \cref{sec:exchange}; $l$ always denotes an agent on the $c$-side and $g$ an agent on the $b$-side. We begin with the question who can object to the bundle $W$ of window~1.
-
-\begin{lemma}\label{lem:valid}
-Suppose that $\Cone$ and \eqref{eq:H2} hold, and that one of the two alternatives in \cref{prop:K1} is satisfied. Then
-\begin{equation}\label{eq:poorH2}
- h+\rho_i(w-1)\le U_i(t)\qquad\text{for all poor agents } i,
-\end{equation}
-and only flexible agents can object to the bundle $W=c^wb^p$ of window~1. If \eqref{eq:H3} holds, a flexible agent $g$ objects if and only if $p\ge1$ and $\rho_gw+p-1>U_g(t)$.
-\end{lemma}
-\begin{proof}
-Let $i$ be poor. If \eqref{eq:H3} holds, then, since $f+\rho_iv=h+\by+\rho_i(w-\bx)$,
-\[ h+\rho_i(w-1)\le U_i(t)+\rho_i(\bx-1)-\by\le U_i(t) \]
-by \eqref{eq:counts}. In the second alternative we get in the same way $h+\rho_i(w-1)\le U_i(t)+\rho_i\bx-\by$. We have to show $\rho_i\bx\le\by$, and we may assume $\bx\ge1$. The virtual purchase of $c$ is the last one at any given time, and the next purchase at time $t$ belongs to a common agent. So the last virtual
-purchase of $c$ happened before time $t$, that is, $D+E(\bx-1)<t$, and hence $\by\ge t-D>E(\bx-1)\ge\bx-1$. Since $\by$ and $\bx$ are integers, $\by\ge\bx\ge\rho_i\bx$. This proves \eqref{eq:poorH2}.
-
-By \cref{lem:short}~(iii) $w\ge1$, so $W$ contains a good $c$. For a poor agent $i$ the cheapest good of $W$ is $c$, and $\tr iW=\rho_i(w-1)+p\le\rho_i(w-1)+h\le U_i(t)$. For an agent $l$ on the $c$-side the cheapest good is $b$ if there is one. If $p\ge1$, then
-$p-1<U_\kappa(t)-\rho_\kappa w\le U_l(t)-\rho_lw$ by the choice of $\kappa$, so $\tr lW=\rho_lw+p-1<U_l(t)$. If $p=0$, then $\tr lW=\rho_l(w-1)\le U_l(t)$ by \eqref{eq:H2}.
-
-Let $g$ be flexible. If $p\ge1$, then $\tr gW=\rho_gw+p-1$. If $p=0$ and \eqref{eq:H3} holds, then $\tr gW=\rho_g(w-1)\le U_g(t)-f+\rho_g(\bx-1)\le U_g(t)$, since $f\ge\by\ge\rho_g(\bx-1)$.
-\end{proof}
+In this appendix we prove \cref{prop:exchange}, assuming \cref{prop:K1,prop:K2b,prop:last}. We use the notation of \cref{sec:exchange}; $l$ always denotes an agent on the $c$-side and $g$ an agent on the $b$-side. The question who can object to the bundle $W$ of window~1 has been answered in \cref{lem:valid}.
 
 We will use the following remark without further mention. Suppose that $\Cone$ holds at some moment. Then $h\ge0$ and $w\ge1$ and $v\geq0$ by \cref{lem:short}, and also $f\ge h\ge0$. So if $\Conem$ does not hold at this moment, or ends tightly at it, then \eqref{eq:H2} holds; and if $\Ctwo$ does not hold at this moment, or ends tightly at it, then
 \eqref{eq:H3} holds.

@@ -112,9 +112,9 @@ Let $1\le r\le E$. An \emph{$r$-world} is given as follows. Poor agents buy $b$,
 other agents who buy $b$ start at time $0$. The other agents who buy $c$ start at time $D-rd$. The unit prices are $1$ for $b$ and $r$ for $c$. States are defined by \eqref{eq:state}.
 \end{definition}
 
-For $r=E$ no flexible agent is allowed to buy $c$, the $c$-stacks start at time $0$, and the only $E$-world is $S_2$. The starting time $D-rd\ge0$ is chosen such that at time $D$ an agent with a $c$-stack has spent an amount of about $rd$, which is the price of ``$d$ goods $c$'', whatever the price $r$ is. For a bundle $X$ let
-\[ \sigma(b^y)=y,\qquad \sigma(c^x)=D-rd+rx,\qquad\sigma(ab^qc^x)=D+q+rx . \]
-So in a state at level $t$ all bundles have $\sigma(X)\ge t$. For $t\ge D$ let
+For $r=E$ no flexible agent is allowed to buy $c$, the $c$-stacks start at time $0$, and the only $E$-world is $S_2$. The starting time $D-rd\ge0$ is chosen such that at time $D$ an agent with a $c$-stack has spent an amount of about $rd$, which is the price of ``$d$ goods $c$'', whatever the price $r$ is. For nonempty bundles of the following forms let
+\[ \sigma(b^y)=y\ \ (y\ge1),\qquad \sigma(c^x)=D-rd+rx\ \ (x\ge1),\qquad\sigma(ab^qc^x)=D+q+rx\ \ (q,x\ge0) . \]
+Let $t\ge D$. In a state at level $t$ no bundle is empty, because the $b$-stacks and the $c$-stacks start before time $D$, and all bundles have $\sigma(X)\ge t$ by \eqref{eq:state}. Let
 \[ U_l^r(t)=\begin{cases} t+\pos{\alpha_l-D} & \text{if $l$ buys $b$,}\\ \rho_l\bigl(d+\tfrac{t-D}r\bigr)+\pos{\alpha_l-\rho_ld} &\text{if $l$ buys $c$.}\end{cases} \]
 For a flexible agent $j$ with $\rho_j=r$ both formulas give $\alpha_j+t-D$, since $\alpha_j\ge D\ge\rho_jd$.
 
@@ -169,8 +169,8 @@ for all pairs of bundles; for $j$ this is true since $V_j(W)=\alpha_j+q+rw=U_j^r
 
 We claim that a blocked source $Y$ satisfies $1+q_Y+e_Y>r$. Let $l$ be the agent who objects to $Y+b$ and does not see it. If a good $c$ is the cheapest good for $l$, then she is poor. By \cref{lem:rworld} and its proof, the base bundle $Y$ without one good $c$ is worth at most $\sigma(Y)-r+\pos{\alpha_l-D}$ to her, so
 \[ U_l^r(t)=t+\pos{\alpha_l-D}<t+e_Y-r+\pos{\alpha_l-D}+q_Y+1 . \]
-If a good $a$ is the cheapest good for $l$, then $\alpha_l<1$, she is not a holder, and $Y=ab^qc^x$ in the base. So $q+\rho_lx+q_Y+1>U_l^r(t)$. If $l$ buys $b$, then $\rho_l\le r$, and we get $t<q+rx+q_Y+1=t+e_Y-D+q_Y+1$, so $1+q_Y+e_Y>D\ge r$. If $l$ buys $c$, then with $\eta=(t-D)/r$ we have $q+\rho_lx+q_Y+1>\rho_l(\eta+d)$. In a state at level $t$, and
-also for $W$, we have $x\le\eta+1$. So $q+q_Y+1>\rho_l(\eta+1-x)\ge r(\eta+1-x)=t-D+r-rx$, that is, $1+q_Y+e_Y>r$.
+If a good $a$ is the cheapest good for $l$, then $\alpha_l<1$, she is not a holder, and $Y=ab^mc^x$ in the base, with some $m,x\ge0$. So $m+\rho_lx+q_Y+1>U_l^r(t)$. If $l$ buys $b$, then $\rho_l\le r$, and we get $t<m+rx+q_Y+1=t+e_Y-D+q_Y+1$, so $1+q_Y+e_Y>D\ge r$. If $l$ buys $c$, then with $\eta=(t-D)/r$ we have $m+\rho_lx+q_Y+1>\rho_l(\eta+d)$. In a state at level $t$, and
+also for $W$, we have $x\le\eta+1$. So $m+q_Y+1>\rho_l(\eta+1-x)\ge r(\eta+1-x)=t-D+r-rx$, that is, $1+q_Y+e_Y>r$.
 
 If the procedure is stuck, then \cref{lem:cover} gives $\Lambda\ge1+q_Y+e_Y>r$ for a source $Y$ with minimal $e_Y$, a contradiction. So the procedure ends with a complete \EFXo{} allocation.
 \end{proof}
@@ -211,7 +211,7 @@ Thus also these agents do not object to the bundle $b^fc^v$. (If $f=0$, use $\rh
 
 (ii) Give $i_0$ the $b$-stack $b^{\ceil t}$. The other agents have at most $N_b-\ceil t$ goods $b$, so at most $N_b$ goods $b$ are used, and \cref{lem:flip} applies, because $t\ge t_0\ge D$.
 
-(iii) We compare the pool state with the world $S_1$ at level $t$, in which the price is $E$, all flexible agents buy $b$, $i_0$ has a $b$-token and $l_0$ a $c$-stack. If $i_0$ has $o$ goods $b$, then there is a state of $S_1$ at level $t$ with at least $N_b-f+o\ge N_b$ goods $b$. So by (P) at least $N_c+1$ goods $c$ are due before time $t$ in $S_1$. For an agent with a $c$-stack these are $\ceil{t/E}$ goods, for an agent with a
+(iii) We compare the pool state with the world $S_1$ at level $t$, in which the price is $E$, all flexible agents buy $b$, $i_0$ has a $b$-token and $l_0$ a $c$-stack. The agents who buy $b$ in the pool state have the same positions in $S_1$ and can keep their goods. The flexible agents who buy $c$ in the pool state buy $b$ in $S_1$, which can only add goods $b$. So if $i_0$ has $o$ goods $b$, then there is a state of $S_1$ at level $t$ with at least $N_b-f+o\ge N_b$ goods $b$. By (P) at least $N_c+1$ goods $c$ are due before time $t$ in $S_1$. For an agent with a $c$-stack these are $\ceil{t/E}$ goods, for an agent with a
 $c$-token $\ceil{(t-D)/E}$ goods. In the pool state the $c$-stacks have at least $d+(t-D)/r\ge t/E$ goods, and the $c$-tokens, including the one of $l_0$, have at least $(t-D)/r\ge(t-D)/E$ goods. So the agents on the $c$-side other than $l_0$ have at least as many goods $c$ in the pool state as are due for them before time $t$ in $S_1$. Therefore
 \[ N_c+1\le N_c-v-\tfrac{t-D}E+\ceil{t/E}<N_c-v-\tfrac{t-D}E+\tfrac tE+1, \]
 that is, $v<D/E=d$.
@@ -255,13 +255,13 @@ We consider pool states at price $r(\theta)$ and level $t(\theta)$ that satisfy
 \end{equation}
 For $\theta=0$ the state at the beginning is an example, by \eqref{eq:W3}. There are only finitely many choices of types and numbers of goods, and for each of them the set of suitable $\theta$ is closed. It is also bounded, because \eqref{eq:C3m} implies $t(\theta)\le U_l(t)\le f+v$. So there is a maximal $\theta$ for which a pool state with \eqref{eq:C3m} exists. Among these states for the maximal $\theta$ we
 choose one for which the following number, its \emph{progress}, is as large as possible: the number of agents who buy $c$, plus the number of goods $b$ and $c$ that have been bought by agents other than the flexible agents who buy $b$. Let $r$ and $t$ be the price and the level of this state, let $(f,v)$ be its pool and let $l$ be an agent as in \eqref{eq:C3m}. We show that one of the
-Steps~1 to 4 gives a complete \EFXo{} allocation.
+Steps~1 to 4 gives a complete \EFXo{} allocation. Recall that $i_0$ has no bundle in a pool state; so the agents who buy goods in the following steps are different from $i_0$.
 
 \step{Step 1: no poor agent objects to the pool.} Then \cref{lem:pool}~(i) gives a solution, since $l$ is satisfied.
 
 \step{Step 2: some flexible agent $j$ who buys $b$ has $\rho_j=r$.} She has a bundle $ab^m$ with $m\ge t-D$. Let her buy $c$ instead, that is, she gives back the $m$ goods $b$ and wants $x$ goods $c$, where $t-D\le rx$, and $r(x-1)\le t-D$ if $x\ge1$. Then $\rho_l(x-1)\le\max(0,t-D)\le m$, and hence
 \[ (f+m)+\rho_l(v-x)\ge f+\rho_l(v-1)\ge U_l(t) . \]
-If $x\ge v$, then $f+m\ge U_l(t)\ge t$, so the state in which $j$ has $x$ goods $c$ contains at least $N_c$ goods $c$ and at most $N_b-t$ goods $b$, and \cref{lem:pool}~(ii) gives a solution. If $x<v$, we get a new pool state with pool $(f+m,v-x)$, $v-x\ge1$, and larger progress.
+If $x\ge v$, then $f+m\ge U_l(t)\ge t$, so the state in which $j$ has $x$ goods $c$ contains at least $N_c$ goods $c$ and at most $N_b-t$ goods $b$, and \cref{lem:pool}~(ii) gives a solution. If $x<v$, we get a new pool state with pool $(f+m,v-x)$, $v-x\ge1$, and larger progress, even if $m=x=0$, because $j$ now buys $c$.
 By the choice of our state it does not satisfy \eqref{eq:C3m}, so no poor agent objects to the new pool. But $l$ is satisfied by it, and \cref{lem:pool}~(i) gives a solution.
 
 \step{Step 3: some agent is due to buy a good $c$ at time $t$.} We give her a good $c$. By \eqref{eq:C3m} $l$ is satisfied by the new pool $(f,v-1)$. If $v=1$, then $f\ge U_l(t)\ge t$, and the new state contains all $N_c$ goods $c$ and at most $N_b-t$ goods $b$, so \cref{lem:pool}~(ii) gives a solution. If $v\ge2$, the new state has larger progress, and we conclude as in Step~2.

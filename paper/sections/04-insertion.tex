@@ -8,8 +8,7 @@ study what happens if they are handed out one at a time.
 We start from an \EFXo{} allocation, called the \emph{base}, and $\Lambda$ further goods of type $g$. During the procedure
 the bundles of the base grow and change hands. A bundle keeps its identity: if $X$ is a bundle of the base,
 we write $q_X$ for the number of goods that have been added to it so far, and we speak of its \emph{base owner}
-and its present \emph{holder}.\footnote{A holder of a bundle has nothing to do with the holders of tokens in \cref{def:world}; the meaning will always
-be clear from the context.} When we need to distinguish, $X$ denotes the base bundle and $X+q_Xg$ the present one.
+and its \emph{present owner}. When we need to distinguish, $X$ denotes the base bundle and $X+q_Xg$ the present one.
 
 Agent $j$ \emph{sees} a bundle if every good in it is worth at least as much to $j$ as a good $g$. Adding goods $g$
 does not change this. If $j$ sees $X$, then $g$ is a cheapest good of $X+g$ for $j$, and hence
@@ -22,7 +21,7 @@ repeat the following step until all goods are handed out.
 \begin{itemize}
 \item If there is a cycle of agents, each of whom envies the bundle of the next one, then each of them receives the
  bundle that she envies.
-\item Otherwise, if there is a bundle $X$ such that no agent except its holder objects to $X+g$, add a good $g$ to such a bundle.
+\item Otherwise, if there is a bundle $X$ such that no agent except its present owner objects to $X+g$, add a good $g$ to such a bundle.
 \item Otherwise we are \emph{stuck}.
 \end{itemize}
 
@@ -59,7 +58,7 @@ the smallest example of a base for which ours is stuck.
 Two agents have $\alpha_1=1/2$, $\rho_1=2/5$ and $\alpha_2=10$, $\rho_2=2$. In the base agent~1 has a good $a$, agent~2
 has a good $c$, and one good $b$ is to be added. Agent~2 envies the bundle $a$, and agent~1 does not envy the bundle
 $c$, so there is no cycle, and $c$ is the only source. It is blocked: agent~1 does not see it, because $c$ is worth less to
-her than $b$, and $\tr1{cb}=1$ is larger than her utility $1/2$. If the two agents start with the bundles of each other, there is no problem. So whether the
+her than $b$, and $\tr1{cb}=1$ is larger than her utility $1/2$. If the two agents start with each other's bundles, there is no problem. So whether the
 procedure succeeds depends on a good base, and this is what the timetables provide.
 \end{example}
 
@@ -120,7 +119,7 @@ Now let the base be, up to one exceptional bundle, a state of a timetable. The n
 counting argument. It says that a blocked source has a high price, or has already received many goods.
 
 \begin{lemma}\label{lem:blocked}
-Let $E\ge1$, and let $T=0$ or $D\ge E$. Consider the insertion of goods $b$ into a base in which every bundle has at most one good $a$ and every
+Let $E\ge1$, and let $T=0$ or $D\ge E$. Consider the insertion of goods $b$ into a base in which every bundle has at most one good $a$ (and no good $a$ if $T=0$) and every
 agent $l$ has utility at least $U_l(t)$. If the source $Y$ is blocked and has base price $t+e_Y$, then
 \begin{equation}\label{eq:blocked}
  1+q_Y+e_Y>E .

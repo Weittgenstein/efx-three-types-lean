@@ -28,7 +28,7 @@ def bundle (owner : G → N) (j : N) : Finset G := univ.filter (fun g => owner g
 def val (v : N → G → ℝ) (owner : G → N) (i j : N) : ℝ := ∑ g ∈ bundle owner j, v i g
 
 /-- EFX₀, envy-freeness up to any good in the strong form: for all agents `i ≠ j` and *every* good `g` in the bundle of
-`j`, agent `i` values the bundle of `j` without `g` at most as much as the own bundle. The good `g` may have the value
+`j`, agent `i` values the bundle of `j` without `g` at most as much as her own bundle. The good `g` may have the value
 zero for `i`. -/
 def IsEFX0 (v : N → G → ℝ) (owner : G → N) : Prop :=
   ∀ i j, i ≠ j → ∀ g, owner g = j → val v owner i j - v i g ≤ val v owner i i

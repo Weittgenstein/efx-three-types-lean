@@ -1,11 +1,11 @@
 \section{Prices and clocks}\label{sec:clocks}
 
 In this section we define the timetables, show that all their states are \EFXo, and explain what happens when the price
-changes. We allow $T=0$; then there are only two types, $b$ and $c$, and everything concerning tokens is void.
+changes. There are $T$ goods $a$, where $0\le T\le n$. We allow $T=0$; then there are only two types, $b$ and $c$, no bundle contains a good $a$, and everything concerning tokens is void.
 
 \subsection{Prices, bids and tokens}
 
-A good $b$ has price $1$ and a good $c$ has price $E\ge1$. For an agent $l$ let
+A good $b$ has price $1$ and a good $c$ has price $E>0$. (Prices $E<1$ only occur in the proof of \cref{thm:two}.) For an agent $l$ let
 \[ \lambda_l=\max(1,\rho_l/E),\qquad \beta_l=\alpha_l/\lambda_l=\min(\alpha_l,\,E\alpha_l/\rho_l). \]
 So $\lambda_l$ is the best value per unit of money that $l$ can get from $b$ and $c$, and $\beta_l$, her \emph{bid},
 is the price up to which a good $a$ is at least as good a deal. If $T\ge1$, let $D$ be the $T$-th largest bid, and use $D$
@@ -49,7 +49,7 @@ $\pi(a^sc^xb^q)=sD+xE+q$, and by~\eqref{eq:state}, all bundles in a state at lev
 \[ U_l(t)=\lambda_lt+u_l . \]
 
 \begin{lemma}\label{lem:price}
-Let $D,E\ge1$ and let $X$ be a bundle with at most one good $a$. Then
+Let $E\ge1$, and suppose that either $T\ge1$, $D\ge1$ and the bundle $X$ contains at most one good $a$, or $T=0$ and $X$ contains no good $a$. Then
 $V_l(X)\le\lambda_l\pi(X)+u_l$, and if a good of price $p$ is removed from $X$, then the rest is worth at most
 $\lambda_l(\pi(X)-p)+u_l$ to $l$. In particular $\tr l{X}\le\lambda_l(\pi(X)-1)+u_l$ if $X\neq\emptyset$.
 \end{lemma}
@@ -90,6 +90,8 @@ At price $E=5/2$ only agent~3 is on the $c$-side; her value per unit of money is
 bids are $5$, $3$, $10/3$ and $5/2$, so agent~1 is the holder and $D=5$. \Cref{fig:clock} shows the timetable. If there
 are $N_b=8$ goods $b$ and $N_c=2$ goods $c$, then at level $t=3$ all of them have been handed out, and the bundles
 $a$, $b^4$, $c^2$, $b^4$ form a complete \EFXo{} allocation.
+
+We have chosen simple numbers for our examples, and they need not be generic; here $\rho_3=\alpha_2$. The computations in the examples do not use genericity.
 \end{example}
 
 \begin{figure}[t]
@@ -169,10 +171,10 @@ the bids and their $T$-th largest value $D$ are continuous functions of $E$. So 
 lemma describes the two worlds that it produces.
 
 \begin{lemma}[Critical events]\label{lem:events}
-Let $S_1$ and $S_2$ be worlds at the same price $E\geq 1$ such that $S_1$ satisfies \textup{(P)} and $S_2$ satisfies \textup{(Q)}. Then one of the following
+Let $S_1$ and $S_2$ be worlds at the same price $E>0$ such that $S_1$ satisfies \textup{(P)} and $S_2$ satisfies \textup{(Q)}. Then one of the following
 holds, and all agents who are not mentioned have the same position in $S_1$ and $S_2$.
 \begin{description}[leftmargin=1.2em]
-\item[One-agent event.] There is an agent $j$ with $\rho_j=E$ who buys $c$ in $S_1$ and $b$ in $S_2$; she is a holder in both worlds or in none of them.
+\item[One-agent event.] There is an agent $j$ with $\rho_j=E$ who buys $c$ in $S_1$ and $b$ in $S_2$; she is a holder in both worlds or in neither.
 \item[Exchange event.] There are agents $i_0$ and $l_0$ with $\rho_{i_0}<E<\rho_{l_0}$ and
  $\beta_{i_0}=\beta_{l_0}=D$. In $S_1$ agent $i_0$ has a $b$-token and $l_0$ a $c$-stack; in $S_2$ agent $i_0$ has a
  $b$-stack and $l_0$ a $c$-token.

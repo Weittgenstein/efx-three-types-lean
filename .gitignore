@@ -1,5 +1,3 @@
-# pinned read-only copy of the research repository (never commit)
-/efx-lab-fixed/
 # LaTeX build outputs
 /paper/main.pdf
 /paper/*.aux
