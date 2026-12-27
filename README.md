@@ -1,6 +1,7 @@
 # EFX allocations exist for three types of goods
 
 [![Lean proof](https://github.com/Weittgenstein/efx-three-types-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Weittgenstein/efx-three-types-lean/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25682466.svg)](https://doi.org/10.5281/zenodo.25682466)
 
 **[Paper (PDF)](https://github.com/Weittgenstein/efx-three-types-lean/releases/latest/download/efx-three-types.pdf)** · **[Formal statement](formal/Challenge.lean)** · **[Lean proof](formal/)** · **[Check it yourself](#check-it-yourself)** · **[Cite](#citation)**
 
@@ -123,13 +124,15 @@ Section 12 of the paper gives the full account, including the errors that were f
   author       = {Song, Linwei},
   title        = {{EFX} Allocations Exist for Three Types of Goods},
   year         = {2026},
-  howpublished = {\url{https://github.com/Weittgenstein/efx-three-types-lean}},
-  note         = {Paper and formal proof in Lean 4, version 1.0.0}
+  howpublished = {Zenodo, \url{https://doi.org/10.5281/zenodo.25682467}},
+  note         = {Paper and formal proof in Lean 4, version 1.0.0, \url{https://github.com/Weittgenstein/efx-three-types-lean}}
 }
 ```
 
-Please give the version that you used; the [releases](https://github.com/Weittgenstein/efx-three-types-lean/releases) list all versions. GitHub offers the same data under
-"Cite this repository".
+Please give the version that you used; the [releases](https://github.com/Weittgenstein/efx-three-types-lean/releases) list
+all versions. Each version is archived on Zenodo with a DOI of its own; the DOI
+[10.5281/zenodo.25682466](https://doi.org/10.5281/zenodo.25682466) always leads to the latest one. GitHub offers citation data
+under "Cite this repository".
 
 ## Questions and errors
 

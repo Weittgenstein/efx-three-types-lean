@@ -11,6 +11,13 @@ authors:
 # The paper (folder paper) is licensed under CC BY 4.0, everything else under Apache-2.0.
 license: Apache-2.0
 repository-code: "https://github.com/Weittgenstein/efx-three-types-lean"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25682467
+    description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.25682466
+    description: "All versions; leads to the latest one"
 abstract: >-
   Paper and formal proof in Lean 4 of the following theorem: for any number of agents with additive nonnegative valuations
   and any finite set of goods of three types, with any number of goods of each type, there is an allocation of all the goods
