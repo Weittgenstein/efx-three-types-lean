@@ -22,6 +22,13 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+% These environments share one counter. Since TeX Live 2025 cleveref has to be told their names.
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
 \numberwithin{equation}{section}
 \setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em}
 \setlist[itemize]{leftmargin=1.6em}
@@ -72,6 +79,8 @@
 \input{sections/12-ai}
 \input{sections/13-discussion}
 \appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{subappendix}
 \input{sections/A-window-one}
 \input{sections/B-window-two}
 \input{sections/C-case-table}
