@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use the theorem or the formal proof, please cite this work and the version you used."
 type: software
 version: "1.0.0"
+date-released: "2026-12-27"
 title: "EFX Allocations Exist for Three Types of Goods"
 authors:
   - family-names: Song
