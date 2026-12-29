@@ -1,9 +1,10 @@
 # EFX allocations exist for three types of goods
 
 [![Lean proof](https://github.com/Weittgenstein/efx-three-types-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Weittgenstein/efx-three-types-lean/actions/workflows/lean.yml)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.43424-b31b1b.svg)](https://arxiv.org/abs/2612.43424)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25682466.svg)](https://doi.org/10.5281/zenodo.25682466)
 
-**[Paper (PDF)](https://github.com/Weittgenstein/efx-three-types-lean/releases/latest/download/efx-three-types.pdf)** · **[Formal statement](formal/Challenge.lean)** · **[Lean proof](formal/)** · **[Check it yourself](#check-it-yourself)** · **[Cite](#citation)**
+**[Paper (arXiv)](https://arxiv.org/abs/2612.43424)** · **[PDF](https://github.com/Weittgenstein/efx-three-types-lean/releases/latest/download/efx-three-types.pdf)** · **[Formal statement](formal/Challenge.lean)** · **[Lean proof](formal/)** · **[Check it yourself](#check-it-yourself)** · **[Cite](#citation)**
 
 Some indivisible goods are to be divided among several people who value them differently. An allocation is *envy-free up to
 any good* (EFX) if nobody prefers the bundle of another person after the removal of any single good from it. For additive
@@ -26,7 +27,7 @@ Additive valuations, any number of agents, any number of goods of each type:
 | types | complete EFX allocations | source |
 |---|---|---|
 | goods, at most 2 types | always exist | Gorantla, Marwaha, Velusamy, [SODA 2023](https://doi.org/10.1137/1.9781611977554.ch13) |
-| **goods, 3 types** | **always exist (EFX₀)** | **this repository** |
+| **goods, 3 types** | **always exist (EFX₀)** | **this work, [arXiv:2612.43424](https://arxiv.org/abs/2612.43424)** |
 | goods, 4 or more types | open, as far as we know | |
 | chores, 3 types | can fail to exist for every `n ≥ 4` | He, Tao, [arXiv:2606.08872](https://arxiv.org/abs/2606.08872) |
 
@@ -121,6 +122,20 @@ Section 12 of the paper gives the full account, including the errors that were f
 
 ```bibtex
 @misc{Song2026EFX,
+  author        = {Song, Linwei},
+  title         = {{EFX} Allocations Exist for Three Types of Goods},
+  year          = {2026},
+  eprint        = {2612.43424},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.GT},
+  doi           = {10.48550/arXiv.2612.43424}
+}
+```
+
+If you use the formal proof, please cite the archived version as well:
+
+```bibtex
+@misc{Song2026EFXLean,
   author       = {Song, Linwei},
   title        = {{EFX} Allocations Exist for Three Types of Goods},
   year         = {2026},

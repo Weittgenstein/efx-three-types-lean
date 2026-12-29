@@ -16,10 +16,11 @@ project:
 sources:
   - title: "EFX Allocations Exist for Three Types of Goods"
     authors: ["Linwei Song"]
+    id: "https://arxiv.org/abs/2612.43424"
     type: "original-proof"
     location: "Theorem 1.1; LaTeX sources in the folder paper"
     relationship: "other"
-    note: "The theorem is first presented in this repository, by the paper and the formal proof together."
+    note: "The theorem is first presented by the paper and the formal proof in this repository together."
   - title: "Fair allocation of a multiset of indivisible items"
     authors: ["Pranay Gorantla", "Kunal Marwaha", "Santhoshini Velusamy"]
     id: "https://doi.org/10.1137/1.9781611977554.ch13"
